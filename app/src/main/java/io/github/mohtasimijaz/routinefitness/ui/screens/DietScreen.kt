@@ -48,6 +48,7 @@ import io.github.mohtasimijaz.routinefitness.ui.onboarding.planDate
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.shortName
 import io.github.mohtasimijaz.routinefitness.ui.plan.MacroCard
 import io.github.mohtasimijaz.routinefitness.ui.plan.MealRow
+import io.github.mohtasimijaz.routinefitness.ui.plan.NoPlanCard
 import io.github.mohtasimijaz.routinefitness.ui.plan.Pill
 import io.github.mohtasimijaz.routinefitness.ui.plan.PlanLoading
 import io.github.mohtasimijaz.routinefitness.ui.plan.SectionTitle
@@ -63,10 +64,16 @@ fun DietScreen(
     mealsFor: (PlanDay) -> DayMeals,
     isSwapped: (LocalDate, Int) -> Boolean,
     onOpenMeal: (LocalDate, Int) -> Unit,
+    hasPlan: Boolean = true,
+    onCreatePlan: () -> Unit = {},
 ) {
     val colors = RoutineFitnessTheme.colors
     TabScreenLayout {
         ScreenHeader(title = stringResource(R.string.diet_title))
+        if (!hasPlan) {
+            NoPlanCard(onCreatePlan)
+            return@TabScreenLayout
+        }
         if (plan == null) {
             PlanLoading(Modifier.height(280.dp))
             return@TabScreenLayout

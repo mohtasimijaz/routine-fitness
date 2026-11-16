@@ -47,6 +47,8 @@ import io.github.mohtasimijaz.routinefitness.ui.icons.RfIcons
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.currentLocale
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.planDate
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.shortName
+import io.github.mohtasimijaz.routinefitness.ui.plan.DeletePlanButton
+import io.github.mohtasimijaz.routinefitness.ui.plan.NoPlanCard
 import io.github.mohtasimijaz.routinefitness.ui.plan.Pill
 import io.github.mohtasimijaz.routinefitness.ui.plan.PlanLoading
 import io.github.mohtasimijaz.routinefitness.ui.plan.labelRes
@@ -57,11 +59,18 @@ import java.time.format.DateTimeFormatter
 
 /** The whole plan, week by week. The current week starts open. */
 @Composable
-fun PlanScreen(plan: FitnessPlan?, isDone: (LocalDate) -> Boolean, onOpenWorkout: (LocalDate) -> Unit) {
-    if (plan == null) {
+fun PlanScreen(
+    plan: FitnessPlan?,
+    isDone: (LocalDate) -> Boolean,
+    onOpenWorkout: (LocalDate) -> Unit,
+    hasPlan: Boolean,
+    onCreatePlan: () -> Unit,
+    onDeletePlan: () -> Unit,
+) {
+    if (plan == null || !hasPlan) {
         TabScreenLayout {
             ScreenHeader(title = stringResource(R.string.plan_title))
-            PlanLoading(Modifier.height(280.dp))
+            if (hasPlan) PlanLoading(Modifier.height(280.dp)) else NoPlanCard(onCreatePlan)
         }
         return
     }
@@ -116,6 +125,10 @@ fun PlanScreen(plan: FitnessPlan?, isDone: (LocalDate) -> Boolean, onOpenWorkout
                 onToggle = { openWeeks = if (open) openWeeks - week else openWeeks + week },
                 onOpenWorkout = onOpenWorkout,
             )
+        }
+        item(key = "delete") {
+            // Kept at the very end, away from everyday taps; it always asks first.
+            DeletePlanButton(onDeletePlan = onDeletePlan, modifier = Modifier.padding(top = 12.dp))
         }
     }
 }

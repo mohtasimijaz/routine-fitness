@@ -376,8 +376,13 @@
     <string name="settings_new_plan">نیا پلان شروع کریں</string>
     <string name="settings_new_plan_body">آج سے شروع ہوگا۔ آپ کی ورزشوں کا ریکارڈ اور وزن کا لاگ محفوظ رہیں گے۔</string>
     <string name="settings_delete_plan">پلان حذف کریں</string>
-    <string name="settings_delete_plan_body">اپنا پلان اور اس کا سارا ڈیٹا مٹا دیں، پھر نیا پلان بنائیں۔</string>
+    <string name="settings_delete_plan_body">یہ پلان ہٹا دیں۔ آپ کا نام، جسم کی تفصیلات، ترتیبات اور وزن کا لاگ محفوظ رہیں گے۔</string>
     <string name="delete_plan_title">اپنا پلان حذف کریں؟</string>
-    <string name="delete_plan_body">اس سے آپ کا پلان، آپ کے جوابات، تمام مکمل ورزشیں، وزن کا لاگ اور بدلے گئے کھانے حذف ہو جائیں گے۔ یہ واپس نہیں ہو سکتا۔ زبان اور ظاہری انداز ویسے ہی رہیں گے۔</string>
+    <string name="delete_plan_body">اس سے آپ کا موجودہ پلان، اس کی مکمل ورزشیں اور بدلے گئے کھانے حذف ہو جائیں گے، اور یاد دہانی بند ہو جائے گی۔ آپ کا نام، جسم کی تفصیلات، زبان، ظاہری انداز اور وزن کا لاگ محفوظ رہیں گے، اس لیے نیا پلان ایک منٹ میں بن جائے گا۔ یہ واپس نہیں ہو سکتا۔</string>
     <string name="delete_plan_confirm">حذف کریں</string>
+
+    <!-- No plan (after Delete plan) -->
+    <string name="no_plan_title">ابھی کوئی پلان نہیں</string>
+    <string name="no_plan_body">آپ کا نام، جسم کی تفصیلات اور وزن کا لاگ محفوظ ہیں۔ ایک منٹ میں نیا پلان بنائیں: بس جوابات دیکھیں اور شروع کریں۔</string>
+    <string name="action_create_new_plan">نیا پلان بنائیں</string>
 </resources>

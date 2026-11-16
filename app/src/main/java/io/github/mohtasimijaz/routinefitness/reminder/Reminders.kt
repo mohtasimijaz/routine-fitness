@@ -95,6 +95,7 @@ object Reminders {
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val profile = ProfileRepository(context).profile.value ?: return
+        if (!profile.planActive) return
         val time = profile.reminderTime ?: return
         val today = LocalDate.now()
         val inPlan = !today.isBefore(profile.startDate) && !today.isAfter(profile.endDate)
@@ -106,7 +107,7 @@ class ReminderReceiver : BroadcastReceiver() {
 /** Alarms are cleared when the phone restarts or the clock changes, so set the reminder again. */
 class ReminderRestoreReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        val time = ProfileRepository(context).profile.value?.reminderTime
-        Reminders.schedule(context, time)
+        val profile = ProfileRepository(context).profile.value
+        Reminders.schedule(context, profile?.reminderTime?.takeIf { profile.planActive })
     }
 }

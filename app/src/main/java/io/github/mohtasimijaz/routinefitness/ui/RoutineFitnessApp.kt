@@ -117,7 +117,7 @@ fun RoutineFitnessApp(
     onWorkoutSoundChange: (Boolean) -> Unit,
     onNotificationsAsked: () -> Unit,
     onSaveProfile: (UserProfile) -> Unit,
-    onDeleteAnswers: () -> Unit,
+    onEndPlan: () -> Unit,
 ) {
     // Shown once after setup, and again after "Change your answers".
     var showPlanReady by rememberSaveable { mutableStateOf(false) }
@@ -142,7 +142,9 @@ fun RoutineFitnessApp(
     }
 
     // Built in the background once per set of answers, then shared by every tab.
-    val plan = rememberPlan(profile)
+    // After "Delete plan" the person's details stay, but there is no plan until a new one is made.
+    val hasPlan = profile.planActive
+    val plan = if (hasPlan) rememberPlan(profile) else null
     val navController = rememberNavController()
     val openWorkout: (LocalDate) -> Unit = { date -> navController.navigate(Routes.workout(date)) }
     val startWorkout: (LocalDate) -> Unit = { date -> navController.navigate(Routes.player(date)) }
@@ -176,6 +178,20 @@ fun RoutineFitnessApp(
         scope.launch { swapDao.clear() }
     }
 
+    // "Delete plan": plan data goes, the person's details and weight log stay (see PlanEraser).
+    val createPlan: () -> Unit = { navController.navigate(Routes.NEW_PLAN) }
+    val deletePlan: () -> Unit = {
+        scope.launch {
+            PlanEraser(
+                deleteWorkouts = dao::deleteAll,
+                deleteMealSwaps = swapDao::clear,
+                cancelReminder = { Reminders.schedule(context, null) },
+                forgetActiveWorkout = ActiveWorkouts::reset,
+                endPlan = onEndPlan,
+            ).deletePlan()
+        }
+    }
+
     // Weight log for Progress.
     val weightDao = remember { AppDatabase.get(context).weightDao() }
     val weights by remember(weightDao) { weightDao.observeAll() }.collectAsState(initial = emptyList())
@@ -188,9 +204,9 @@ fun RoutineFitnessApp(
             notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
-    LaunchedEffect(profile.reminderTime) {
-        Reminders.schedule(context, profile.reminderTime)
-        if (profile.reminderTime != null && !settings.notificationsAsked) {
+    LaunchedEffect(profile.reminderTime, hasPlan) {
+        Reminders.schedule(context, profile.reminderTime.takeIf { hasPlan })
+        if (hasPlan && profile.reminderTime != null && !settings.notificationsAsked) {
             onNotificationsAsked()
             askForNotifications()
         }
@@ -248,12 +264,29 @@ fun RoutineFitnessApp(
                             restoreState = true
                         }
                     },
-                    onNewPlan = { navController.navigate(Routes.NEW_PLAN) },
+                    onNewPlan = createPlan,
+                    hasPlan = hasPlan,
                 )
             }
-            composable(Routes.PLAN) { PlanScreen(plan = plan, isDone = isDone, onOpenWorkout = openWorkout) }
+            composable(Routes.PLAN) {
+                PlanScreen(
+                    plan = plan,
+                    isDone = isDone,
+                    onOpenWorkout = openWorkout,
+                    hasPlan = hasPlan,
+                    onCreatePlan = createPlan,
+                    onDeletePlan = deletePlan,
+                )
+            }
             composable(Routes.DIET) {
-                DietScreen(plan = plan, mealsFor = mealsFor, isSwapped = isSwapped, onOpenMeal = openMeal)
+                DietScreen(
+                    plan = plan,
+                    mealsFor = mealsFor,
+                    isSwapped = isSwapped,
+                    onOpenMeal = openMeal,
+                    hasPlan = hasPlan,
+                    onCreatePlan = createPlan,
+                )
             }
             composable(
                 route = Routes.MEAL,
@@ -329,6 +362,9 @@ fun RoutineFitnessApp(
                     sessions = sessions,
                     weights = weights,
                     onLogWeight = { kg -> scope.launch { weightDao.save(WeightEntry(LocalDate.now().toEpochDay(), kg)) } },
+                    profile = profile,
+                    hasPlan = hasPlan,
+                    onCreatePlan = createPlan,
                 )
             }
             composable(Routes.SETTINGS) {
@@ -343,16 +379,8 @@ fun RoutineFitnessApp(
                     onReminderTurnedOn = askForNotifications,
                     onNewPlan = { navController.navigate(Routes.NEW_PLAN) },
                     onDeletePlan = {
-                        scope.launch {
-                            PlanEraser(
-                                deleteWorkouts = dao::deleteAll,
-                                deleteWeights = weightDao::deleteAll,
-                                deleteMealSwaps = swapDao::clear,
-                                cancelReminder = { Reminders.schedule(context, null) },
-                                forgetActiveWorkout = ActiveWorkouts::reset,
-                                deleteAnswers = onDeleteAnswers,
-                            ).eraseEverything()
-                        }
+                        deletePlan()
+                        navController.popBackStack()
                     },
                     onBack = { navController.popBackStack() },
                 )

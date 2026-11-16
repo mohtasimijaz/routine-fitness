@@ -42,14 +42,14 @@ class ProfileRepository(context: Context) {
             putInt(KEY_PLAN_WEEKS, profile.planWeeks)
             putInt(KEY_REMINDER_MINUTE, profile.reminderTime?.let { it.hour * 60 + it.minute } ?: NO_REMINDER)
             putLong(KEY_START_EPOCH_DAY, profile.startDate.toEpochDay())
+            putBoolean(KEY_PLAN_ACTIVE, profile.planActive)
         }
         _profile.value = profile
     }
 
-    /** Forgets all setup answers (used by "Delete plan"). */
-    fun clear() {
-        prefs.edit { clear() }
-        _profile.value = null
+    /** "Delete plan": keeps name, body details and preferences, but ends the plan. */
+    fun endPlan() {
+        _profile.value?.let { save(it.copy(planActive = false)) }
     }
 
     private companion object {
@@ -75,6 +75,7 @@ class ProfileRepository(context: Context) {
         const val KEY_PLAN_WEEKS = "plan_weeks"
         const val KEY_REMINDER_MINUTE = "reminder_minute_of_day"
         const val KEY_START_EPOCH_DAY = "start_epoch_day"
+        const val KEY_PLAN_ACTIVE = "plan_active"
 
         /** Returns null if setup was never finished or anything stored is unreadable. */
         fun SharedPreferences.readProfile(): UserProfile? {
@@ -107,6 +108,7 @@ class ProfileRepository(context: Context) {
                 } else {
                     return null
                 },
+                planActive = getBoolean(KEY_PLAN_ACTIVE, true),
             )
         }
     }

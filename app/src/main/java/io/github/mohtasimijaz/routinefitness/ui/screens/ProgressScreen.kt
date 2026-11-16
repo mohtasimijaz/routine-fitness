@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import io.github.mohtasimijaz.routinefitness.R
 import io.github.mohtasimijaz.routinefitness.data.log.WeightEntry
 import io.github.mohtasimijaz.routinefitness.data.log.WorkoutSession
+import io.github.mohtasimijaz.routinefitness.data.profile.UserProfile
 import io.github.mohtasimijaz.routinefitness.domain.plan.DayType
 import io.github.mohtasimijaz.routinefitness.domain.plan.FitnessPlan
 import io.github.mohtasimijaz.routinefitness.domain.progress.FinishedWorkout
@@ -32,6 +33,7 @@ import io.github.mohtasimijaz.routinefitness.ui.components.ScreenHeader
 import io.github.mohtasimijaz.routinefitness.ui.icons.RfIcons
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.currentLocale
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.planDate
+import io.github.mohtasimijaz.routinefitness.ui.plan.NoPlanCard
 import io.github.mohtasimijaz.routinefitness.ui.plan.PlanLoading
 import io.github.mohtasimijaz.routinefitness.ui.plan.SectionTitle
 import io.github.mohtasimijaz.routinefitness.ui.plan.groupedNumber
@@ -47,10 +49,19 @@ fun ProgressScreen(
     sessions: List<WorkoutSession>,
     weights: List<WeightEntry>,
     onLogWeight: (Double) -> Unit,
+    profile: UserProfile,
+    hasPlan: Boolean = true,
+    onCreatePlan: () -> Unit = {},
 ) = TabScreenLayout {
     val colors = RoutineFitnessTheme.colors
     val locale = currentLocale()
     ScreenHeader(title = stringResource(R.string.progress_title))
+    if (!hasPlan) {
+        // The weight log belongs to the person, not the plan, so it stays visible.
+        NoPlanCard(onCreatePlan)
+        WeightSection(profile, weights, onLogWeight)
+        return@TabScreenLayout
+    }
     if (plan == null) {
         PlanLoading(Modifier.height(280.dp))
         return@TabScreenLayout

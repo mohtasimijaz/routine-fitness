@@ -158,7 +158,7 @@ fun OnboardingFlow(
         BottomAction(
             page = page,
             draft = draft,
-            isEditing = isEditing,
+            isEditing = isEditing && !startFresh,
             editingFromReview = editingFromReview,
             onClick = ::goNext,
         )

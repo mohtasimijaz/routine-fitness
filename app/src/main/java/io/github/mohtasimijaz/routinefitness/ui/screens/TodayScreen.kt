@@ -44,6 +44,7 @@ import io.github.mohtasimijaz.routinefitness.ui.onboarding.currentLocale
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.fullName
 import io.github.mohtasimijaz.routinefitness.ui.plan.MacroCard
 import io.github.mohtasimijaz.routinefitness.ui.plan.MealRow
+import io.github.mohtasimijaz.routinefitness.ui.plan.NoPlanCard
 import io.github.mohtasimijaz.routinefitness.ui.plan.Pill
 import io.github.mohtasimijaz.routinefitness.ui.plan.PlanLoading
 import io.github.mohtasimijaz.routinefitness.ui.plan.SectionTitle
@@ -68,6 +69,7 @@ fun TodayScreen(
     onOpenMeal: (LocalDate, Int) -> Unit,
     onOpenDiet: () -> Unit,
     onNewPlan: () -> Unit,
+    hasPlan: Boolean = true,
 ) {
     val colors = RoutineFitnessTheme.colors
     val locale = currentLocale()
@@ -97,6 +99,7 @@ fun TodayScreen(
         )
 
         when {
+            !hasPlan -> NoPlanCard(onCreatePlan = onNewPlan)
             plan == null -> PlanLoading(Modifier.height(280.dp))
             plan.isFinished(today) -> PlanComplete(onNewPlan)
             else -> {

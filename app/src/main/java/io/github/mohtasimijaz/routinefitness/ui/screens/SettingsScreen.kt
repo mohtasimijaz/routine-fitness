@@ -44,6 +44,7 @@ import io.github.mohtasimijaz.routinefitness.ui.components.RfCard
 import io.github.mohtasimijaz.routinefitness.ui.components.RfIconButton
 import io.github.mohtasimijaz.routinefitness.ui.components.ScreenHorizontalPadding
 import io.github.mohtasimijaz.routinefitness.ui.icons.RfIcons
+import io.github.mohtasimijaz.routinefitness.ui.plan.DeletePlanDialog
 import io.github.mohtasimijaz.routinefitness.ui.theme.EnglishTypography
 import io.github.mohtasimijaz.routinefitness.ui.theme.RoutineFitnessTheme
 import io.github.mohtasimijaz.routinefitness.ui.theme.UrduTypography
@@ -157,27 +158,6 @@ fun SettingsScreen(
             onDismiss = { confirmDelete = false },
         )
     }
-}
-
-@Composable
-private fun DeletePlanDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
-    val colors = RoutineFitnessTheme.colors
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.delete_plan_title)) },
-        text = { Text(stringResource(R.string.delete_plan_body)) },
-        confirmButton = {
-            TextButton(onClick = onConfirm) {
-                Text(stringResource(R.string.delete_plan_confirm), color = MaterialTheme.colorScheme.error)
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.weight_cancel), color = colors.inkSecondary) }
-        },
-        containerColor = colors.surface,
-        titleContentColor = colors.ink,
-        textContentColor = colors.inkSecondary,
-    )
 }
 
 @Composable

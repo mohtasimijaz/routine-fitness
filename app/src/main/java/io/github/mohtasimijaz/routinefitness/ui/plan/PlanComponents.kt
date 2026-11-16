@@ -19,6 +19,16 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import io.github.mohtasimijaz.routinefitness.ui.components.RfPrimaryButton
+import io.github.mohtasimijaz.routinefitness.ui.components.EmptyStateCard
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,6 +52,72 @@ fun WeekPhase.labelRes(): Int = when (this) {
     WeekPhase.Build -> R.string.phase_build
     WeekPhase.Peak -> R.string.phase_peak
     WeekPhase.Recovery -> R.string.phase_recovery
+}
+
+/** Shown on Today, Plan, Diet and Progress after "Delete plan". */
+@Composable
+fun NoPlanCard(onCreatePlan: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        EmptyStateCard(
+            icon = RfIcons.Plan,
+            title = stringResource(R.string.no_plan_title),
+            body = stringResource(R.string.no_plan_body),
+        )
+        RfPrimaryButton(
+            text = stringResource(R.string.action_create_new_plan),
+            onClick = onCreatePlan,
+            trailingIcon = RfIcons.ArrowForward,
+        )
+    }
+}
+
+/** Red "Delete plan" button that asks before deleting. */
+@Composable
+fun DeletePlanButton(onDeletePlan: () -> Unit, modifier: Modifier = Modifier) {
+    var confirm by rememberSaveable { mutableStateOf(false) }
+    OutlinedButton(
+        onClick = { confirm = true },
+        modifier = modifier
+            .fillMaxWidth()
+            .heightIn(min = 52.dp),
+        shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.6f)),
+    ) {
+        Text(stringResource(R.string.settings_delete_plan), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.error)
+    }
+    if (confirm) {
+        DeletePlanDialog(
+            onConfirm = {
+                confirm = false
+                onDeletePlan()
+            },
+            onDismiss = { confirm = false },
+        )
+    }
+}
+
+/** "Delete your plan?" with what goes and what stays. */
+@Composable
+fun DeletePlanDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    val colors = RoutineFitnessTheme.colors
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.delete_plan_title)) },
+        text = { Text(stringResource(R.string.delete_plan_body)) },
+        confirmButton = {
+            TextButton(onClick = onConfirm) {
+                Text(stringResource(R.string.delete_plan_confirm), color = MaterialTheme.colorScheme.error)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.weight_cancel), color = colors.inkSecondary)
+            }
+        },
+        containerColor = colors.surface,
+        titleContentColor = colors.ink,
+        textContentColor = colors.inkSecondary,
+    )
 }
 
 /** Spinner shown for the second or two while the plan is being built. */

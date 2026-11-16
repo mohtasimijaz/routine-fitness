@@ -94,6 +94,8 @@ data class UserProfile(
     /** Daily reminder time, or null when reminders are off. */
     val reminderTime: LocalTime?,
     val startDate: LocalDate,
+    /** False after "Delete plan": the person's details stay, but there is no plan until a new one is made. */
+    val planActive: Boolean = true,
 ) {
     /** Last day of the plan (a 1-week plan started on a Monday ends on Sunday). */
     val endDate: LocalDate get() = startDate.plusDays(planWeeks * 7L - 1)

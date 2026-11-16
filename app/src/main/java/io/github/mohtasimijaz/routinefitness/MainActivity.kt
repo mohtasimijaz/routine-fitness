@@ -54,7 +54,7 @@ class MainActivity : ComponentActivity() {
                         onWorkoutSoundChange = settingsRepository::setWorkoutSound,
                         onNotificationsAsked = settingsRepository::setNotificationsAsked,
                         onSaveProfile = profileRepository::save,
-                        onDeleteAnswers = profileRepository::clear,
+                        onEndPlan = profileRepository::endPlan,
                     )
                 }
             }

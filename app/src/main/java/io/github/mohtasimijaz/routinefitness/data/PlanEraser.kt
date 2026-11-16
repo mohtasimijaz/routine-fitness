@@ -1,26 +1,26 @@
 package io.github.mohtasimijaz.routinefitness.data
 
 /**
- * "Delete plan": removes everything that belongs to the user's plan, so the app
- * starts again from the welcome screen. Language and theme settings are kept.
+ * "Delete plan": removes the plan and everything that belongs to it (finished
+ * workouts, meal swaps, the reminder, any workout in progress). The person's
+ * details stay: name, body measurements, units, language, theme and weight log,
+ * so a new plan can be made without typing them again.
  *
- * The answers (profile) are removed last: that is what switches the app back to
- * setup, so by then everything else is already gone.
+ * The plan is marked as ended last: that is what shows the "no plan" screens,
+ * so by then everything else is already gone.
  */
 class PlanEraser(
     private val deleteWorkouts: suspend () -> Unit,
-    private val deleteWeights: suspend () -> Unit,
     private val deleteMealSwaps: suspend () -> Unit,
     private val cancelReminder: () -> Unit,
     private val forgetActiveWorkout: () -> Unit,
-    private val deleteAnswers: () -> Unit,
+    private val endPlan: () -> Unit,
 ) {
-    suspend fun eraseEverything() {
+    suspend fun deletePlan() {
         forgetActiveWorkout()
         cancelReminder()
         deleteWorkouts()
-        deleteWeights()
         deleteMealSwaps()
-        deleteAnswers()
+        endPlan()
     }
 }
