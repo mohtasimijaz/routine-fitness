@@ -79,6 +79,10 @@ interface WorkoutLogDao {
     @Query("SELECT * FROM workout_sessions ORDER BY startedAtMillis DESC")
     fun observeSessions(): Flow<List<WorkoutSession>>
 
+    /** Deletes every workout; their sets go with them (foreign key cascade). */
+    @Query("DELETE FROM workout_sessions")
+    suspend fun deleteAll()
+
     @Insert
     suspend fun insertSet(set: SetLog): Long
 
@@ -97,17 +101,19 @@ interface WorkoutLogDao {
 }
 
 @Database(
-    entities = [WorkoutSession::class, SetLog::class, MealSwap::class],
-    version = 2,
+    entities = [WorkoutSession::class, SetLog::class, MealSwap::class, WeightEntry::class],
+    version = 3,
     exportSchema = true,
-    // Version 2 adds meal swaps; Room copies everything else across automatically.
-    autoMigrations = [AutoMigration(from = 1, to = 2)],
+    // Version 2 adds meal swaps, version 3 the weight log; Room copies everything else across automatically.
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
 )
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun workoutLogDao(): WorkoutLogDao
 
     abstract fun mealSwapDao(): MealSwapDao
+
+    abstract fun weightDao(): WeightDao
 
     companion object {
         @Volatile

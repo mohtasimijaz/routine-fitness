@@ -20,6 +20,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.mohtasimijaz.routinefitness.R
+import io.github.mohtasimijaz.routinefitness.data.log.WeightEntry
 import io.github.mohtasimijaz.routinefitness.data.log.WorkoutSession
 import io.github.mohtasimijaz.routinefitness.domain.plan.DayType
 import io.github.mohtasimijaz.routinefitness.domain.plan.FitnessPlan
@@ -41,7 +42,12 @@ import java.time.LocalDate
 
 /** Streak, totals, plan completion and recent workouts, from the workouts saved on the phone. */
 @Composable
-fun ProgressScreen(plan: FitnessPlan?, sessions: List<WorkoutSession>) = TabScreenLayout {
+fun ProgressScreen(
+    plan: FitnessPlan?,
+    sessions: List<WorkoutSession>,
+    weights: List<WeightEntry>,
+    onLogWeight: (Double) -> Unit,
+) = TabScreenLayout {
     val colors = RoutineFitnessTheme.colors
     val locale = currentLocale()
     ScreenHeader(title = stringResource(R.string.progress_title))
@@ -63,6 +69,7 @@ fun ProgressScreen(plan: FitnessPlan?, sessions: List<WorkoutSession>) = TabScre
             title = stringResource(R.string.progress_empty_title),
             body = stringResource(R.string.progress_empty_body),
         )
+        WeightSection(plan.profile, weights, onLogWeight)
         return@TabScreenLayout
     }
     val stats = Progress.stats(plan, finished, LocalDate.now())
@@ -88,6 +95,8 @@ fun ProgressScreen(plan: FitnessPlan?, sessions: List<WorkoutSession>) = TabScre
             )
         }
     }
+
+    WeightSection(plan.profile, weights, onLogWeight)
 
     SectionTitle(title = stringResource(R.string.progress_recent))
     RfCard {

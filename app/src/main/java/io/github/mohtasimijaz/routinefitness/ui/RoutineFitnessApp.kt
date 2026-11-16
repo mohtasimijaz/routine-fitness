@@ -1,5 +1,14 @@
 package io.github.mohtasimijaz.routinefitness.ui
 
+import io.github.mohtasimijaz.routinefitness.ui.player.ActiveWorkouts
+import io.github.mohtasimijaz.routinefitness.data.PlanEraser
+import io.github.mohtasimijaz.routinefitness.reminder.Reminders
+import io.github.mohtasimijaz.routinefitness.data.log.WeightEntry
+import androidx.compose.runtime.LaunchedEffect
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.compose.rememberLauncherForActivityResult
+import android.os.Build
+import android.Manifest
 import androidx.annotation.StringRes
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -106,7 +115,9 @@ fun RoutineFitnessApp(
     onLanguageChange: (AppLanguage) -> Unit,
     onThemeModeChange: (ThemeMode) -> Unit,
     onWorkoutSoundChange: (Boolean) -> Unit,
+    onNotificationsAsked: () -> Unit,
     onSaveProfile: (UserProfile) -> Unit,
+    onDeleteAnswers: () -> Unit,
 ) {
     // Shown once after setup, and again after "Change your answers".
     var showPlanReady by rememberSaveable { mutableStateOf(false) }
@@ -163,6 +174,26 @@ fun RoutineFitnessApp(
     val saveProfile: (UserProfile) -> Unit = { updated ->
         onSaveProfile(updated)
         scope.launch { swapDao.clear() }
+    }
+
+    // Weight log for Progress.
+    val weightDao = remember { AppDatabase.get(context).weightDao() }
+    val weights by remember(weightDao) { weightDao.observeAll() }.collectAsState(initial = emptyList())
+
+    // Daily reminder: keep the alarm in step with the saved time, and ask once for the
+    // notification permission (Android 13+) when a reminder is on.
+    val notificationPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    val askForNotifications = {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !Reminders.canNotify(context)) {
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+    LaunchedEffect(profile.reminderTime) {
+        Reminders.schedule(context, profile.reminderTime)
+        if (profile.reminderTime != null && !settings.notificationsAsked) {
+            onNotificationsAsked()
+            askForNotifications()
+        }
     }
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
@@ -292,13 +323,37 @@ fun RoutineFitnessApp(
                     },
                 )
             }
-            composable(Routes.PROGRESS) { ProgressScreen(plan = plan, sessions = sessions) }
+            composable(Routes.PROGRESS) {
+                ProgressScreen(
+                    plan = plan,
+                    sessions = sessions,
+                    weights = weights,
+                    onLogWeight = { kg -> scope.launch { weightDao.save(WeightEntry(LocalDate.now().toEpochDay(), kg)) } },
+                )
+            }
             composable(Routes.SETTINGS) {
                 SettingsScreen(
                     settings = settings,
                     onLanguageChange = onLanguageChange,
                     onThemeModeChange = onThemeModeChange,
                     onChangeAnswers = { navController.navigate(Routes.EDIT_PROFILE) },
+                    profile = profile,
+                    // Reminder time and units don't change the plan, so meal swaps are kept.
+                    onUpdateProfile = onSaveProfile,
+                    onReminderTurnedOn = askForNotifications,
+                    onNewPlan = { navController.navigate(Routes.NEW_PLAN) },
+                    onDeletePlan = {
+                        scope.launch {
+                            PlanEraser(
+                                deleteWorkouts = dao::deleteAll,
+                                deleteWeights = weightDao::deleteAll,
+                                deleteMealSwaps = swapDao::clear,
+                                cancelReminder = { Reminders.schedule(context, null) },
+                                forgetActiveWorkout = ActiveWorkouts::reset,
+                                deleteAnswers = onDeleteAnswers,
+                            ).eraseEverything()
+                        }
+                    },
                     onBack = { navController.popBackStack() },
                 )
             }

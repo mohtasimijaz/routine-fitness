@@ -46,6 +46,12 @@ class ProfileRepository(context: Context) {
         _profile.value = profile
     }
 
+    /** Forgets all setup answers (used by "Delete plan"). */
+    fun clear() {
+        prefs.edit { clear() }
+        _profile.value = null
+    }
+
     private companion object {
         const val PREFS_NAME = "routine_fitness_profile"
         const val CURRENT_VERSION = 1

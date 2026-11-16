@@ -20,6 +20,12 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.AlertDialog
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -30,6 +36,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import io.github.mohtasimijaz.routinefitness.R
+import io.github.mohtasimijaz.routinefitness.data.profile.UserProfile
 import io.github.mohtasimijaz.routinefitness.data.settings.AppSettings
 import io.github.mohtasimijaz.routinefitness.data.settings.ThemeMode
 import io.github.mohtasimijaz.routinefitness.i18n.AppLanguage
@@ -47,8 +54,14 @@ fun SettingsScreen(
     onLanguageChange: (AppLanguage) -> Unit,
     onThemeModeChange: (ThemeMode) -> Unit,
     onChangeAnswers: () -> Unit,
+    profile: UserProfile?,
+    onUpdateProfile: (UserProfile) -> Unit,
+    onReminderTurnedOn: () -> Unit,
+    onNewPlan: () -> Unit,
+    onDeletePlan: () -> Unit,
     onBack: () -> Unit,
 ) {
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
     val colors = RoutineFitnessTheme.colors
     Column(
         modifier = Modifier
@@ -81,6 +94,24 @@ fun SettingsScreen(
                 body = stringResource(R.string.settings_change_answers_body),
                 onClick = onChangeAnswers,
             )
+            HorizontalDivider(color = colors.line)
+            LinkRow(
+                title = stringResource(R.string.settings_new_plan),
+                body = stringResource(R.string.settings_new_plan_body),
+                onClick = onNewPlan,
+            )
+            HorizontalDivider(color = colors.line)
+            LinkRow(
+                title = stringResource(R.string.settings_delete_plan),
+                body = stringResource(R.string.settings_delete_plan_body),
+                onClick = { confirmDelete = true },
+                danger = true,
+            )
+        }
+
+        if (profile != null) {
+            ReminderSettings(profile, onUpdateProfile, onReminderTurnedOn)
+            UnitSettings(profile, onUpdateProfile)
         }
 
         SettingsSection(icon = RfIcons.Language, title = stringResource(R.string.settings_language)) {
@@ -117,6 +148,36 @@ fun SettingsScreen(
             }
         }
     }
+    if (confirmDelete) {
+        DeletePlanDialog(
+            onConfirm = {
+                confirmDelete = false
+                onDeletePlan()
+            },
+            onDismiss = { confirmDelete = false },
+        )
+    }
+}
+
+@Composable
+private fun DeletePlanDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    val colors = RoutineFitnessTheme.colors
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.delete_plan_title)) },
+        text = { Text(stringResource(R.string.delete_plan_body)) },
+        confirmButton = {
+            TextButton(onClick = onConfirm) {
+                Text(stringResource(R.string.delete_plan_confirm), color = MaterialTheme.colorScheme.error)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.weight_cancel), color = colors.inkSecondary) }
+        },
+        containerColor = colors.surface,
+        titleContentColor = colors.ink,
+        textContentColor = colors.inkSecondary,
+    )
 }
 
 @Composable
@@ -146,9 +207,9 @@ private fun SettingsSection(
     }
 }
 
-/** A row that opens another screen. */
+/** A row that opens another screen (or, with [danger], starts something that can't be undone). */
 @Composable
-private fun LinkRow(title: String, body: String, onClick: () -> Unit) {
+private fun LinkRow(title: String, body: String, onClick: () -> Unit, danger: Boolean = false) {
     val colors = RoutineFitnessTheme.colors
     Row(
         modifier = Modifier
@@ -160,7 +221,11 @@ private fun LinkRow(title: String, body: String, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(text = title, style = MaterialTheme.typography.titleSmall, color = colors.ink)
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = if (danger) MaterialTheme.colorScheme.error else colors.ink,
+            )
             Text(text = body, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)
         }
         Icon(

@@ -52,7 +52,9 @@ class MainActivity : ComponentActivity() {
                         onLanguageChange = settingsRepository::setLanguage,
                         onThemeModeChange = settingsRepository::setThemeMode,
                         onWorkoutSoundChange = settingsRepository::setWorkoutSound,
+                        onNotificationsAsked = settingsRepository::setNotificationsAsked,
                         onSaveProfile = profileRepository::save,
+                        onDeleteAnswers = profileRepository::clear,
                     )
                 }
             }

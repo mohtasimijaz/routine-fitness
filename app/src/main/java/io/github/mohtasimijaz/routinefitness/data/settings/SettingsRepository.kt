@@ -24,6 +24,8 @@ data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.System,
     /** Beep at the end of rest and countdowns in the workout player. */
     val workoutSound: Boolean = true,
+    /** The notification permission has been asked for once already. */
+    val notificationsAsked: Boolean = false,
 )
 
 /**
@@ -40,6 +42,7 @@ class SettingsRepository(context: Context) {
             language = AppLanguage.fromTag(prefs.getString(KEY_LANGUAGE, null)),
             themeMode = ThemeMode.fromKey(prefs.getString(KEY_THEME_MODE, null)),
             workoutSound = prefs.getBoolean(KEY_WORKOUT_SOUND, true),
+            notificationsAsked = prefs.getBoolean(KEY_NOTIFICATIONS_ASKED, false),
         )
     )
     val settings: StateFlow<AppSettings> = _settings.asStateFlow()
@@ -59,10 +62,16 @@ class SettingsRepository(context: Context) {
         _settings.update { it.copy(workoutSound = on) }
     }
 
+    fun setNotificationsAsked() {
+        prefs.edit { putBoolean(KEY_NOTIFICATIONS_ASKED, true) }
+        _settings.update { it.copy(notificationsAsked = true) }
+    }
+
     private companion object {
         const val PREFS_NAME = "routine_fitness_settings"
         const val KEY_LANGUAGE = "language"
         const val KEY_THEME_MODE = "theme_mode"
         const val KEY_WORKOUT_SOUND = "workout_sound"
+        const val KEY_NOTIFICATIONS_ASKED = "notifications_asked"
     }
 }

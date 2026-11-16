@@ -202,6 +202,11 @@ object ActiveWorkouts {
         current?.takeIf { it.date == date && it.workout == workout }
             ?: ActiveWorkout(date, workout, dao, scope).also { current = it }
 
+    /** Forget any workout in progress (used by "Delete plan"). */
+    fun reset() {
+        current = null
+    }
+
     /** Forget the workout once the user has left the finish screen. */
     fun clear(active: ActiveWorkout) {
         if (current === active) current = null

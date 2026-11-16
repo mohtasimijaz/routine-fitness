@@ -357,4 +357,31 @@
     <string name="meal_swapped_from">Swapped from: %s</string>
     <string name="meal_swapped">swapped</string>
     <string name="meal_swap_none">No other meal fits here today.</string>
+
+    <!-- Reminders, weight log, settings -->
+    <string name="reminder_channel">Workout reminders</string>
+    <string name="reminder_title_notification">Time for your workout</string>
+    <string name="reminder_text_notification">Your plan for today is ready. Tap to start.</string>
+    <string name="settings_reminder">Reminder</string>
+    <string name="settings_reminder_body">On your training days only</string>
+    <string name="settings_reminder_time">Time</string>
+    <string name="settings_units">Units</string>
+    <string name="weight_title">Weight</string>
+    <string name="weight_start_label">at the start of your plan</string>
+    <string name="weight_change">%s since the start</string>
+    <string name="weight_chart_description">Weight chart from %1$s to %2$s</string>
+    <string name="weight_log">Log today\'s weight</string>
+    <string name="weight_log_title">Today\'s weight</string>
+    <string name="weight_log_body">Weigh yourself at the same time of day, e.g. in the morning.</string>
+    <string name="weight_save">Save</string>
+    <string name="weight_cancel">Cancel</string>
+
+    <!-- Start over / delete plan -->
+    <string name="settings_new_plan">Start a new plan</string>
+    <string name="settings_new_plan_body">Starts today. Your workout history and weight log are kept.</string>
+    <string name="settings_delete_plan">Delete plan</string>
+    <string name="settings_delete_plan_body">Erase your plan and all its data, then set up a new one.</string>
+    <string name="delete_plan_title">Delete your plan?</string>
+    <string name="delete_plan_body">This deletes your plan, your answers, all finished workouts, your weight log and meal swaps. It can\'t be undone. Language and theme stay as they are.</string>
+    <string name="delete_plan_confirm">Delete</string>
 </resources>
