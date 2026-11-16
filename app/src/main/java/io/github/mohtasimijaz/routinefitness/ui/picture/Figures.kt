@@ -51,6 +51,18 @@ sealed interface Prop {
 
     /** A piece of furniture (box, step, chair part, table part, wall) drawn behind the figure. */
     data class Block(val x: Float, val y: Float, val w: Float, val h: Float, val r: Float = 3f) : Prop
+
+    /** A round machine part, e.g. a bike wheel, drawn behind the figure. */
+    data class Disc(val x: Float, val y: Float, val r: Float) : Prop
+
+    /** A barbell seen from the side (its weight plate), held at [joint]. */
+    data class Barbell(val joint: Joint, val dx: Float = 0f, val dy: Float = 0f) : Prop
+
+    /** A resistance band or cable from [joint] to another joint, or to a fixed point. */
+    data class Band(val joint: Joint, val toJoint: Joint? = null, val x: Float = 0f, val y: Float = 0f) : Prop
+
+    /** A skipping rope from hand to hand, passing just under the feet. */
+    data object Rope : Prop
 }
 
 /** The green arrow showing the direction of movement (vertical, at x). */

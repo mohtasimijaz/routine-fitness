@@ -153,6 +153,10 @@ private fun DrawScope.drawFigure(figure: Figure, pose: Pose, palette: FigurePale
             cornerRadius = CornerRadius(block.r * scale),
         )
     }
+    figure.props.filterIsInstance<Prop.Disc>().forEach { disc ->
+        drawCircle(palette.furniture, radius = disc.r * scale, center = p(disc.x, disc.y))
+        drawCircle(palette.floor, radius = disc.r * 0.35f * scale, center = p(disc.x, disc.y))
+    }
     if (Prop.Bench in figure.props) {
         fun bar(x: Float, y: Float, w: Float, h: Float, r: Float) = drawRoundRect(
             color = palette.furniture,
@@ -193,6 +197,25 @@ private fun DrawScope.drawFigure(figure: Figure, pose: Pose, palette: FigurePale
     limb(14f, palette.figure, Joint.Hip, Joint.Knee, Joint.Ankle, Joint.Toe)
     drawCircle(palette.figure, radius = 13.5f * scale, center = at(Joint.Head))
 
+    // Bands, cables and ropes.
+    val cord = Stroke(width = 3.5f * scale, cap = StrokeCap.Round)
+    figure.props.filterIsInstance<Prop.Band>().forEach { band ->
+        val end = band.toJoint?.let { at(it) } ?: p(band.x, band.y)
+        drawLine(palette.equipment, at(band.joint), end, strokeWidth = cord.width, cap = StrokeCap.Round)
+    }
+    if (Prop.Rope in figure.props) {
+        val a = at(Joint.Wrist)
+        val b = at(Joint.FarWrist)
+        // The curve's lowest point sits just under the feet.
+        val lowest = p(0f, maxOf(pose.y(Joint.Toe), pose.y(Joint.FarToe)) + 3f).y
+        val control = Offset((a.x + b.x) / 2 - 40f * scale, 2 * lowest - (a.y + b.y) / 2)
+        val rope = Path().apply {
+            moveTo(a.x, a.y)
+            quadraticTo(control.x, control.y, b.x, b.y)
+        }
+        drawPath(rope, palette.equipment, style = cord)
+    }
+
     // Equipment held in the hands, under the near arm.
     figure.props.filterIsInstance<Prop.Dumbbell>().forEach { db ->
         val c = p(pose.x(db.joint) + db.dx, pose.y(db.joint) + db.dy)
@@ -209,6 +232,12 @@ private fun DrawScope.drawFigure(figure: Figure, pose: Pose, palette: FigurePale
                 part(10f, -11.5f, 9f, 23f, 3f)
             }
         }
+    }
+
+    figure.props.filterIsInstance<Prop.Barbell>().forEach { bar ->
+        val c = p(pose.x(bar.joint) + bar.dx, pose.y(bar.joint) + bar.dy)
+        drawCircle(palette.equipment, radius = 13f * scale, center = c)
+        drawCircle(palette.furniture, radius = 3.5f * scale, center = c)
     }
 
     limb(11f, palette.figure, Joint.Shoulder, Joint.Elbow, Joint.Wrist)

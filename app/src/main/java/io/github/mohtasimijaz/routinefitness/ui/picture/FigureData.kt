@@ -483,4 +483,607 @@ internal val generatedFigures: Map<String, Figure> = mapOf(
             ),
             hold = true,
         ),
+        "dumbbell_romanian_deadlift" to Figure(
+            start = pose(
+                100 to 38, 100 to 57, 98 to 110, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 102 to 84,
+                103 to 108, 98 to 84, 99 to 108,
+            ),
+            end = pose(
+                149 to 77, 132 to 86, 86 to 112, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 132 to 112,
+                132 to 136, 128 to 112, 128 to 136,
+            ),
+            props = listOf(Prop.Dumbbell(Joint.Wrist, dx = 0f, dy = 2f, angle = 0f)),
+        ),
+        "dumbbell_shoulder_press" to Figure(
+            start = pose(
+                100 to 51, 100 to 70, 100 to 122, 94 to 152, 90 to 181,
+                84 to 183, 106 to 152, 110 to 181, 116 to 183, 74 to 74,
+                74 to 52, 126 to 74, 126 to 52,
+            ),
+            end = pose(
+                100 to 51, 100 to 70, 100 to 122, 94 to 152, 90 to 181,
+                84 to 183, 106 to 152, 110 to 181, 116 to 183, 78 to 48,
+                82 to 24, 122 to 48, 118 to 24,
+            ),
+            props = listOf(Prop.Dumbbell(Joint.Wrist, dx = 0f, dy = 0f, angle = 0f), Prop.Dumbbell(Joint.FarWrist, dx = 0f, dy = 0f, angle = 0f)),
+            frontView = true,
+        ),
+        "lateral_raise" to Figure(
+            start = pose(
+                100 to 38, 100 to 57, 100 to 110, 94 to 146, 92 to 181,
+                84 to 183, 106 to 146, 108 to 181, 116 to 183, 88 to 82,
+                84 to 106, 112 to 82, 116 to 106,
+            ),
+            end = pose(
+                100 to 38, 100 to 57, 100 to 110, 94 to 146, 92 to 181,
+                84 to 183, 106 to 146, 108 to 181, 116 to 183, 74 to 60,
+                50 to 60, 126 to 60, 150 to 60,
+            ),
+            props = listOf(Prop.Dumbbell(Joint.Wrist, dx = 0f, dy = 0f, angle = 90f), Prop.Dumbbell(Joint.FarWrist, dx = 0f, dy = 0f, angle = 90f)),
+            frontView = true,
+        ),
+        "dumbbell_floor_press" to Figure(
+            start = pose(
+                40 to 170, 58 to 174, 108 to 176, 132 to 148, 150 to 178,
+                162 to 182, 128 to 148, 146 to 178, 158 to 182, 72 to 178,
+                74 to 154, 70 to 177, 72 to 153,
+            ),
+            end = pose(
+                40 to 170, 58 to 174, 108 to 176, 132 to 148, 150 to 178,
+                162 to 182, 128 to 148, 146 to 178, 158 to 182, 60 to 150,
+                60 to 124, 58 to 149, 58 to 123,
+            ),
+            props = listOf(Prop.Dumbbell(Joint.Wrist, dx = 0f, dy = 0f, angle = 0f)),
+            arrow = Arrow(24f, 150f, 116f, bothWays = true),
+        ),
+        "dumbbell_bench_press" to Figure(
+            start = pose(
+                44 to 128, 62 to 132, 112 to 134, 146 to 140, 150 to 178,
+                164 to 182, 142 to 140, 146 to 178, 160 to 182, 72 to 150,
+                74 to 126, 70 to 149, 72 to 125,
+            ),
+            end = pose(
+                44 to 128, 62 to 132, 112 to 134, 146 to 140, 150 to 178,
+                164 to 182, 142 to 140, 146 to 178, 160 to 182, 62 to 108,
+                62 to 82, 60 to 107, 60 to 81,
+            ),
+            props = listOf(Prop.Bench, Prop.Dumbbell(Joint.Wrist, dx = 0f, dy = 0f, angle = 0f)),
+            arrow = Arrow(24f, 110f, 70f, bothWays = true),
+        ),
+        "biceps_curl" to Figure(
+            start = pose(
+                100 to 38, 100 to 57, 98 to 110, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 100 to 84,
+                101 to 108, 97 to 84, 98 to 108,
+            ),
+            end = pose(
+                100 to 38, 100 to 57, 98 to 110, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 100 to 84,
+                112 to 64, 97 to 84, 109 to 64,
+            ),
+            props = listOf(Prop.Dumbbell(Joint.Wrist, dx = 0f, dy = 2f, angle = 0f)),
+        ),
+        "hammer_curl" to Figure(
+            start = pose(
+                100 to 38, 100 to 57, 98 to 110, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 100 to 84,
+                101 to 108, 97 to 84, 98 to 108,
+            ),
+            end = pose(
+                100 to 38, 100 to 57, 98 to 110, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 100 to 84,
+                112 to 64, 97 to 84, 109 to 64,
+            ),
+            props = listOf(Prop.Dumbbell(Joint.Wrist, dx = 0f, dy = 0f, angle = 90f)),
+        ),
+        "overhead_triceps_extension" to Figure(
+            start = pose(
+                108 to 40, 100 to 57, 98 to 110, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 104 to 31,
+                88 to 44, 101 to 31, 85 to 44,
+            ),
+            end = pose(
+                108 to 40, 100 to 57, 98 to 110, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 104 to 31,
+                106 to 14, 101 to 31, 103 to 14,
+            ),
+            props = listOf(Prop.Dumbbell(Joint.Wrist, dx = 0f, dy = 0f, angle = 90f)),
+        ),
+        "dumbbell_reverse_fly" to Figure(
+            start = pose(
+                145 to 71, 130 to 82, 88 to 112, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 132 to 108,
+                133 to 132, 128 to 108, 129 to 132,
+            ),
+            end = pose(
+                145 to 71, 130 to 82, 88 to 112, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 138 to 92,
+                148 to 96, 124 to 92, 114 to 96,
+            ),
+            props = listOf(Prop.Dumbbell(Joint.Wrist, dx = 0f, dy = 0f, angle = 90f)),
+        ),
+        "band_pull_apart" to Figure(
+            start = pose(
+                100 to 38, 100 to 57, 100 to 110, 94 to 146, 92 to 181,
+                84 to 183, 106 to 146, 108 to 181, 116 to 183, 90 to 64,
+                92 to 68, 110 to 64, 108 to 68,
+            ),
+            end = pose(
+                100 to 38, 100 to 57, 100 to 110, 94 to 146, 92 to 181,
+                84 to 183, 106 to 146, 108 to 181, 116 to 183, 76 to 60,
+                52 to 60, 124 to 60, 148 to 60,
+            ),
+            props = listOf(Prop.Band(Joint.Wrist, toJoint = Joint.FarWrist)),
+            frontView = true,
+        ),
+        "band_row" to Figure(
+            start = pose(
+                76 to 101, 74 to 120, 70 to 172, 106 to 174, 140 to 176,
+                146 to 170, 105 to 172, 139 to 174, 145 to 168, 96 to 128,
+                120 to 134, 94 to 129, 118 to 135,
+            ),
+            end = pose(
+                76 to 101, 74 to 120, 70 to 172, 106 to 174, 140 to 176,
+                146 to 170, 105 to 172, 139 to 174, 145 to 168, 52 to 128,
+                76 to 138, 50 to 129, 74 to 139,
+            ),
+            props = listOf(Prop.Band(Joint.Wrist, x = 146f, y = 168f)),
+        ),
+        "band_face_pull" to Figure(
+            start = pose(
+                100 to 38, 100 to 57, 98 to 110, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 126 to 62,
+                150 to 60, 123 to 63, 147 to 61,
+            ),
+            end = pose(
+                100 to 38, 100 to 57, 98 to 110, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 80 to 56,
+                104 to 48, 77 to 57, 101 to 49,
+            ),
+            props = listOf(Prop.Block(176f, 40f, 6f, 144f, 3f), Prop.Band(Joint.Wrist, x = 176f, y = 60f)),
+        ),
+        "pull_up" to Figure(
+            start = pose(
+                108 to 54, 100 to 72, 100 to 125, 100 to 161, 70 to 172,
+                62 to 168, 98 to 160, 68 to 170, 60 to 166, 100 to 48,
+                100 to 24, 98 to 48, 98 to 24,
+            ),
+            end = pose(
+                112 to 28, 98 to 44, 98 to 97, 100 to 133, 70 to 144,
+                62 to 140, 98 to 132, 68 to 142, 60 to 138, 114 to 50,
+                100 to 24, 112 to 50, 98 to 24,
+            ),
+            props = listOf(Prop.Block(56f, 18f, 100f, 6f, 3f)),
+            arrow = Arrow(150f, 96f, 60f, bothWays = false),
+        ),
+        "chin_up" to Figure(
+            start = pose(
+                108 to 54, 100 to 72, 100 to 125, 100 to 161, 70 to 172,
+                62 to 168, 98 to 160, 68 to 170, 60 to 166, 100 to 48,
+                100 to 24, 98 to 48, 98 to 24,
+            ),
+            end = pose(
+                112 to 28, 98 to 44, 98 to 97, 100 to 133, 70 to 144,
+                62 to 140, 98 to 132, 68 to 142, 60 to 138, 114 to 50,
+                100 to 24, 112 to 50, 98 to 24,
+            ),
+            props = listOf(Prop.Block(56f, 18f, 100f, 6f, 3f)),
+            arrow = Arrow(150f, 96f, 60f, bothWays = false),
+        ),
+        "dead_hang" to Figure(
+            start = pose(
+                108 to 54, 100 to 72, 100 to 125, 100 to 161, 70 to 172,
+                62 to 168, 98 to 160, 68 to 170, 60 to 166, 100 to 48,
+                100 to 24, 98 to 48, 98 to 24,
+            ),
+            end = pose(
+                108 to 55, 100 to 73, 100 to 126, 100 to 162, 70 to 173,
+                62 to 169, 98 to 161, 68 to 171, 60 to 167, 100 to 49,
+                100 to 24, 98 to 49, 98 to 24,
+            ),
+            props = listOf(Prop.Block(56f, 18f, 100f, 6f, 3f)),
+            hold = true,
+        ),
+        "hanging_knee_raise" to Figure(
+            start = pose(
+                108 to 54, 100 to 72, 100 to 125, 100 to 161, 70 to 172,
+                62 to 168, 98 to 160, 68 to 170, 60 to 166, 100 to 48,
+                100 to 24, 98 to 48, 98 to 24,
+            ),
+            end = pose(
+                108 to 54, 100 to 72, 100 to 125, 134 to 112, 132 to 148,
+                144 to 150, 132 to 110, 130 to 146, 142 to 148, 100 to 48,
+                100 to 24, 98 to 48, 98 to 24,
+            ),
+            props = listOf(Prop.Block(56f, 18f, 100f, 6f, 3f)),
+            arrow = Arrow(166f, 160f, 124f, bothWays = false),
+        ),
+        "barbell_back_squat" to Figure(
+            start = pose(
+                100 to 38, 100 to 57, 98 to 110, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 90 to 78,
+                96 to 60, 87 to 79, 93 to 61,
+            ),
+            end = pose(
+                101 to 75, 94 to 92, 76 to 140, 113 to 144, 101 to 181,
+                117 to 182, 109 to 144, 97 to 181, 113 to 182, 84 to 112,
+                90 to 94, 81 to 113, 87 to 95,
+            ),
+            props = listOf(Prop.Barbell(Joint.Shoulder, dx = -4f, dy = -6f)),
+            arrow = Arrow(48f, 92f, 140f, bothWays = true),
+        ),
+        "barbell_bench_press" to Figure(
+            start = pose(
+                44 to 128, 62 to 132, 112 to 134, 146 to 140, 150 to 178,
+                164 to 182, 142 to 140, 146 to 178, 160 to 182, 72 to 150,
+                74 to 126, 70 to 149, 72 to 125,
+            ),
+            end = pose(
+                44 to 128, 62 to 132, 112 to 134, 146 to 140, 150 to 178,
+                164 to 182, 142 to 140, 146 to 178, 160 to 182, 62 to 108,
+                62 to 82, 60 to 107, 60 to 81,
+            ),
+            props = listOf(Prop.Bench, Prop.Barbell(Joint.Wrist, dx = 0f, dy = 0f)),
+            arrow = Arrow(24f, 110f, 70f, bothWays = true),
+        ),
+        "barbell_deadlift" to Figure(
+            start = pose(
+                137 to 113, 120 to 120, 72 to 138, 100 to 152, 98 to 181,
+                114 to 182, 97 to 151, 95 to 181, 111 to 182, 121 to 145,
+                122 to 171, 118 to 145, 119 to 171,
+            ),
+            end = pose(
+                100 to 38, 100 to 57, 98 to 110, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 102 to 84,
+                103 to 110, 98 to 84, 99 to 110,
+            ),
+            props = listOf(Prop.Barbell(Joint.Wrist, dx = 0f, dy = 0f)),
+            arrow = Arrow(160f, 168f, 112f, bothWays = false),
+        ),
+        "barbell_overhead_press" to Figure(
+            start = pose(
+                100 to 38, 100 to 57, 98 to 110, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 110 to 76,
+                112 to 56, 107 to 77, 109 to 57,
+            ),
+            end = pose(
+                100 to 38, 100 to 57, 98 to 110, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 104 to 31,
+                104 to 12, 101 to 32, 101 to 13,
+            ),
+            props = listOf(Prop.Barbell(Joint.Wrist, dx = 6f, dy = 0f)),
+            arrow = Arrow(156f, 70f, 28f, bothWays = true),
+        ),
+        "barbell_row" to Figure(
+            start = pose(
+                149 to 79, 132 to 88, 86 to 112, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 132 to 114,
+                132 to 138, 128 to 114, 128 to 138,
+            ),
+            end = pose(
+                149 to 79, 132 to 88, 86 to 112, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 110 to 104,
+                114 to 128, 106 to 104, 110 to 128,
+            ),
+            props = listOf(Prop.Barbell(Joint.Wrist, dx = 0f, dy = 2f)),
+            arrow = Arrow(166f, 150f, 116f, bothWays = false),
+        ),
+        "hip_thrust" to Figure(
+            start = pose(
+                42 to 115, 56 to 128, 96 to 164, 128 to 148, 130 to 181,
+                144 to 182, 124 to 148, 126 to 181, 140 to 182, 78 to 150,
+                96 to 150, 76 to 149, 94 to 149,
+            ),
+            end = pose(
+                37 to 128, 56 to 128, 104 to 128, 136 to 148, 130 to 181,
+                144 to 182, 132 to 148, 126 to 181, 140 to 182, 80 to 118,
+                100 to 116, 78 to 117, 98 to 115,
+            ),
+            props = listOf(Prop.Block(20f, 132f, 44f, 10f, 3f), Prop.Block(26f, 142f, 6f, 42f, 3f), Prop.Block(52f, 142f, 6f, 42f, 3f), Prop.Barbell(Joint.Hip, dx = 0f, dy = -14f)),
+            arrow = Arrow(160f, 142f, 108f, bothWays = false),
+        ),
+        "leg_press" to Figure(
+            start = pose(
+                52 to 92, 60 to 110, 84 to 152, 108 to 124, 140 to 124,
+                146 to 116, 106 to 122, 138 to 122, 144 to 114, 72 to 140,
+                88 to 150, 70 to 139, 86 to 149,
+            ),
+            end = pose(
+                52 to 92, 60 to 110, 84 to 152, 118 to 138, 152 to 128,
+                158 to 120, 116 to 136, 150 to 126, 156 to 118, 72 to 140,
+                88 to 150, 70 to 139, 86 to 149,
+            ),
+            props = listOf(Prop.Block(40f, 96f, 12f, 66f, 3f), Prop.Block(40f, 156f, 64f, 10f, 3f), Prop.Block(66f, 166f, 8f, 18f, 3f)),
+        ),
+        "leg_curl" to Figure(
+            start = pose(
+                140 to 126, 122 to 130, 72 to 132, 46 to 133, 12 to 136,
+                11 to 142, 46 to 131, 12 to 134, 11 to 140, 140 to 146,
+                130 to 150, 138 to 145, 128 to 149,
+            ),
+            end = pose(
+                140 to 126, 122 to 130, 72 to 132, 46 to 133, 60 to 101,
+                70 to 97, 46 to 131, 60 to 99, 70 to 95, 140 to 146,
+                130 to 150, 138 to 145, 128 to 149,
+            ),
+            props = listOf(Prop.Bench),
+            arrow = Arrow(24f, 120f, 90f, bothWays = false),
+        ),
+        "leg_extension" to Figure(
+            start = pose(
+                82 to 56, 82 to 75, 82 to 128, 118 to 128, 118 to 163,
+                130 to 166, 116 to 126, 116 to 161, 128 to 164, 86 to 102,
+                96 to 124, 84 to 101, 94 to 123,
+            ),
+            end = pose(
+                82 to 56, 82 to 75, 82 to 128, 118 to 128, 152 to 124,
+                156 to 116, 116 to 126, 150 to 122, 154 to 114, 86 to 102,
+                96 to 124, 84 to 101, 94 to 123,
+            ),
+            props = listOf(Prop.Block(60f, 136f, 64f, 8f, 3f), Prop.Block(56f, 70f, 8f, 74f, 3f), Prop.Block(88f, 144f, 8f, 40f, 3f)),
+            arrow = Arrow(172f, 170f, 130f, bothWays = false),
+        ),
+        "lat_pulldown" to Figure(
+            start = pose(
+                93 to 58, 92 to 77, 90 to 130, 126 to 130, 126 to 165,
+                138 to 168, 124 to 128, 124 to 163, 136 to 166, 96 to 50,
+                98 to 26, 94 to 51, 96 to 27,
+            ),
+            end = pose(
+                93 to 58, 92 to 77, 90 to 130, 126 to 130, 126 to 165,
+                138 to 168, 124 to 128, 124 to 163, 136 to 166, 74 to 94,
+                96 to 80, 72 to 95, 94 to 81,
+            ),
+            props = listOf(Prop.Block(72f, 138f, 40f, 8f, 3f), Prop.Block(86f, 146f, 8f, 38f, 3f), Prop.Block(120f, 112f, 16f, 8f, 3f), Prop.Band(Joint.Wrist, x = 100f, y = 12f)),
+            arrow = Arrow(150f, 40f, 80f, bothWays = false),
+        ),
+        "seated_cable_row" to Figure(
+            start = pose(
+                76 to 73, 74 to 92, 70 to 144, 104 to 134, 136 to 148,
+                140 to 140, 103 to 132, 135 to 146, 139 to 138, 96 to 100,
+                120 to 106, 94 to 101, 118 to 107,
+            ),
+            end = pose(
+                76 to 73, 74 to 92, 70 to 144, 104 to 134, 136 to 148,
+                140 to 140, 103 to 132, 135 to 146, 139 to 138, 52 to 100,
+                76 to 112, 50 to 101, 74 to 113,
+            ),
+            props = listOf(Prop.Block(40f, 152f, 50f, 8f, 3f), Prop.Block(60f, 160f, 8f, 24f, 3f), Prop.Block(142f, 128f, 8f, 56f, 3f), Prop.Band(Joint.Wrist, x = 176f, y = 120f)),
+        ),
+        "assisted_pull_up" to Figure(
+            start = pose(
+                108 to 54, 100 to 72, 100 to 125, 100 to 161, 70 to 172,
+                62 to 168, 98 to 160, 68 to 170, 60 to 166, 100 to 48,
+                100 to 24, 98 to 48, 98 to 24,
+            ),
+            end = pose(
+                112 to 28, 98 to 44, 98 to 97, 100 to 133, 70 to 144,
+                62 to 140, 98 to 132, 68 to 142, 60 to 138, 114 to 50,
+                100 to 24, 112 to 50, 98 to 24,
+            ),
+            props = listOf(Prop.Block(40f, 12f, 6f, 172f, 3f), Prop.Block(40f, 12f, 120f, 6f, 3f)),
+            arrow = Arrow(150f, 96f, 60f, bothWays = false),
+        ),
+        "chest_press_machine" to Figure(
+            start = pose(
+                84 to 58, 84 to 77, 84 to 130, 120 to 132, 122 to 167,
+                134 to 170, 118 to 130, 120 to 165, 132 to 168, 64 to 92,
+                86 to 96, 62 to 93, 84 to 97,
+            ),
+            end = pose(
+                84 to 58, 84 to 77, 84 to 130, 120 to 132, 122 to 167,
+                134 to 170, 118 to 130, 120 to 165, 132 to 168, 110 to 80,
+                134 to 82, 108 to 81, 132 to 83,
+            ),
+            props = listOf(Prop.Block(64f, 68f, 10f, 72f, 3f), Prop.Block(66f, 138f, 50f, 8f, 3f), Prop.Block(88f, 146f, 8f, 38f, 3f)),
+        ),
+        "pec_deck" to Figure(
+            start = pose(
+                100 to 57, 100 to 76, 100 to 128, 90 to 150, 88 to 178,
+                82 to 182, 110 to 150, 112 to 178, 118 to 182, 74 to 78,
+                72 to 54, 126 to 78, 128 to 54,
+            ),
+            end = pose(
+                100 to 57, 100 to 76, 100 to 128, 90 to 150, 88 to 178,
+                82 to 182, 110 to 150, 112 to 178, 118 to 182, 90 to 76,
+                96 to 56, 110 to 76, 104 to 56,
+            ),
+            props = listOf(Prop.Block(84f, 132f, 32f, 8f, 3f)),
+            frontView = true,
+        ),
+        "cable_triceps_pushdown" to Figure(
+            start = pose(
+                100 to 38, 100 to 57, 98 to 110, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 102 to 84,
+                122 to 72, 99 to 85, 119 to 73,
+            ),
+            end = pose(
+                100 to 38, 100 to 57, 98 to 110, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 102 to 84,
+                106 to 110, 99 to 85, 103 to 111,
+            ),
+            props = listOf(Prop.Block(130f, 10f, 8f, 174f, 3f), Prop.Band(Joint.Wrist, x = 128f, y = 14f)),
+            arrow = Arrow(150f, 76f, 110f, bothWays = false),
+        ),
+        "cable_crunch" to Figure(
+            start = pose(
+                112 to 69, 108 to 88, 100 to 140, 100 to 178, 68 to 180,
+                62 to 183, 98 to 177, 66 to 179, 60 to 182, 118 to 74,
+                110 to 62, 116 to 75, 108 to 63,
+            ),
+            end = pose(
+                155 to 131, 138 to 122, 100 to 140, 100 to 178, 68 to 180,
+                62 to 183, 98 to 177, 66 to 179, 60 to 182, 148 to 112,
+                142 to 104, 146 to 113, 140 to 105,
+            ),
+            props = listOf(Prop.Block(104f, 6f, 8f, 20f, 3f), Prop.Band(Joint.Wrist, x = 108f, y = 16f)),
+            arrow = Arrow(172f, 100f, 140f, bothWays = false),
+        ),
+        "brisk_walk" to Figure(
+            start = pose(
+                100 to 38, 100 to 57, 98 to 110, 108 to 145, 116 to 180,
+                130 to 182, 92 to 146, 80 to 180, 92 to 182, 94 to 82,
+                90 to 106, 108 to 82, 116 to 104,
+            ),
+            end = pose(
+                100 to 38, 100 to 57, 98 to 110, 92 to 146, 80 to 180,
+                92 to 182, 108 to 145, 116 to 180, 130 to 182, 108 to 82,
+                116 to 104, 94 to 82, 90 to 106,
+            ),
+        ),
+        "incline_treadmill_walk" to Figure(
+            start = pose(
+                100 to 32, 100 to 51, 98 to 104, 108 to 139, 116 to 174,
+                130 to 176, 92 to 140, 80 to 174, 92 to 176, 94 to 76,
+                90 to 100, 108 to 76, 116 to 98,
+            ),
+            end = pose(
+                100 to 32, 100 to 51, 98 to 104, 92 to 140, 80 to 174,
+                92 to 176, 108 to 139, 116 to 174, 130 to 176, 108 to 76,
+                116 to 98, 94 to 76, 90 to 100,
+            ),
+            props = listOf(Prop.Block(30f, 176f, 150f, 8f, 3f), Prop.Block(152f, 96f, 6f, 80f, 3f), Prop.Block(140f, 90f, 26f, 8f, 3f)),
+        ),
+        "stationary_bike" to Figure(
+            start = pose(
+                122 to 34, 110 to 50, 84 to 96, 104 to 128, 108 to 160,
+                120 to 164, 112 to 118, 104 to 148, 116 to 150, 126 to 62,
+                138 to 68, 124 to 63, 136 to 69,
+            ),
+            end = pose(
+                122 to 34, 110 to 50, 84 to 96, 112 to 118, 104 to 148,
+                116 to 150, 104 to 128, 108 to 160, 120 to 164, 126 to 62,
+                138 to 68, 124 to 63, 136 to 69,
+            ),
+            props = listOf(Prop.Block(80f, 104f, 6f, 44f, 3f), Prop.Block(80f, 146f, 70f, 6f, 3f), Prop.Block(134f, 70f, 6f, 80f, 3f), Prop.Block(72f, 100f, 22f, 6f, 3f), Prop.Disc(140f, 170f, 13f)),
+        ),
+        "skipping_rope" to Figure(
+            start = pose(
+                100 to 38, 100 to 57, 98 to 110, 100 to 146, 99 to 181,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 108 to 86,
+                118 to 100, 104 to 86, 114 to 100,
+            ),
+            end = pose(
+                100 to 28, 100 to 47, 98 to 100, 100 to 136, 99 to 171,
+                108 to 176, 97 to 136, 96 to 171, 105 to 176, 108 to 76,
+                118 to 90, 104 to 76, 114 to 90,
+            ),
+            props = listOf(Prop.Rope),
+        ),
+        "arm_circles" to Figure(
+            start = pose(
+                100 to 38, 100 to 57, 100 to 110, 94 to 146, 92 to 181,
+                84 to 183, 106 to 146, 108 to 181, 116 to 183, 76 to 58,
+                52 to 58, 124 to 58, 148 to 58,
+            ),
+            end = pose(
+                100 to 38, 100 to 57, 100 to 110, 94 to 146, 92 to 181,
+                84 to 183, 106 to 146, 108 to 181, 116 to 183, 76 to 52,
+                54 to 42, 124 to 52, 146 to 42,
+            ),
+            frontView = true,
+        ),
+        "cat_cow" to Figure(
+            start = pose(
+                152 to 120, 132 to 134, 80 to 140, 80 to 176, 46 to 178,
+                42 to 183, 78 to 175, 44 to 177, 40 to 182, 132 to 160,
+                132 to 182, 128 to 160, 128 to 182,
+            ),
+            end = pose(
+                148 to 150, 132 to 128, 80 to 134, 80 to 176, 46 to 178,
+                42 to 183, 78 to 175, 44 to 177, 40 to 182, 132 to 157,
+                132 to 182, 128 to 157, 128 to 182,
+            ),
+        ),
+        "hip_flexor_stretch" to Figure(
+            start = pose(
+                98 to 68, 98 to 87, 96 to 140, 130 to 146, 130 to 181,
+                145 to 182, 78 to 178, 46 to 178, 40 to 183, 110 to 112,
+                100 to 128, 106 to 112, 96 to 128,
+            ),
+            end = pose(
+                102 to 76, 102 to 95, 104 to 148, 134 to 146, 130 to 181,
+                145 to 182, 78 to 178, 46 to 178, 40 to 183, 114 to 120,
+                104 to 136, 110 to 120, 100 to 136,
+            ),
+            hold = true,
+        ),
+        "hamstring_stretch" to Figure(
+            start = pose(
+                66 to 99, 64 to 118, 60 to 170, 96 to 172, 130 to 174,
+                136 to 166, 82 to 150, 66 to 176, 74 to 182, 76 to 140,
+                96 to 150, 74 to 141, 94 to 151,
+            ),
+            end = pose(
+                122 to 128, 106 to 138, 60 to 170, 96 to 172, 130 to 174,
+                136 to 166, 82 to 150, 66 to 176, 74 to 182, 124 to 152,
+                134 to 166, 122 to 153, 132 to 167,
+            ),
+        ),
+        "doorway_chest_stretch" to Figure(
+            start = pose(
+                100 to 38, 100 to 57, 98 to 110, 110 to 146, 114 to 181,
+                128 to 182, 94 to 146, 88 to 181, 104 to 182, 126 to 60,
+                128 to 34, 98 to 84, 99 to 108,
+            ),
+            end = pose(
+                110 to 39, 108 to 58, 100 to 110, 110 to 146, 114 to 181,
+                128 to 182, 94 to 146, 88 to 181, 104 to 182, 126 to 60,
+                128 to 34, 104 to 84, 104 to 108,
+            ),
+            props = listOf(Prop.Block(132f, 20f, 8f, 164f, 3f)),
+            hold = true,
+        ),
+        "childs_pose" to Figure(
+            start = pose(
+                128 to 172, 110 to 168, 60 to 160, 90 to 178, 56 to 180,
+                50 to 183, 88 to 177, 54 to 179, 48 to 182, 134 to 180,
+                158 to 180, 132 to 179, 156 to 179,
+            ),
+            end = pose(
+                128 to 171, 110 to 166, 60 to 158, 90 to 178, 56 to 180,
+                50 to 183, 88 to 177, 54 to 179, 48 to 182, 134 to 179,
+                158 to 180, 132 to 178, 156 to 179,
+            ),
+            hold = true,
+        ),
+        "leg_swings" to Figure(
+            start = pose(
+                100 to 38, 100 to 57, 98 to 110, 84 to 142, 72 to 175,
+                82 to 181, 97 to 146, 96 to 181, 112 to 182, 114 to 80,
+                126 to 90, 98 to 84, 99 to 108,
+            ),
+            end = pose(
+                100 to 38, 100 to 57, 98 to 110, 124 to 128, 148 to 150,
+                160 to 148, 97 to 146, 96 to 181, 112 to 182, 114 to 80,
+                126 to 90, 98 to 84, 99 to 108,
+            ),
+        ),
+        "inchworm" to Figure(
+            start = pose(
+                118 to 176, 112 to 158, 90 to 110, 96 to 146, 99 to 181,
+                115 to 182, 93 to 146, 96 to 181, 112 to 182, 118 to 170,
+                124 to 182, 114 to 170, 120 to 182,
+            ),
+            end = pose(
+                162 to 132, 142 to 138, 92 to 150, 66 to 163, 40 to 175,
+                37 to 183, 66 to 161, 40 to 173, 36 to 182, 143 to 160,
+                144 to 182, 139 to 160, 140 to 182,
+            ),
+        ),
+        "standing_quad_stretch" to Figure(
+            start = pose(
+                100 to 38, 100 to 57, 98 to 110, 100 to 146, 78 to 120,
+                70 to 116, 97 to 146, 96 to 181, 112 to 182, 90 to 96,
+                80 to 118, 98 to 84, 99 to 108,
+            ),
+            end = pose(
+                100 to 38, 100 to 57, 98 to 110, 100 to 145, 77 to 119,
+                69 to 115, 97 to 146, 96 to 181, 112 to 182, 90 to 95,
+                79 to 117, 98 to 84, 99 to 108,
+            ),
+            hold = true,
+        ),
 )

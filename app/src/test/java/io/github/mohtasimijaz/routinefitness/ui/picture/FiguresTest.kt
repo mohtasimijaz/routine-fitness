@@ -15,10 +15,9 @@ class FiguresTest {
     }
 
     @Test
-    fun `the approved samples are in the app`() {
-        listOf("goblet_squat", "push_up", "one_arm_dumbbell_row", "plank").forEach {
-            assertNotNull(it, ExerciseFigures.forExercise(it))
-        }
+    fun `every exercise has a picture`() {
+        ExerciseLibrary.all.forEach { assertNotNull("No picture for ${it.id}", ExerciseFigures.forExercise(it.id)) }
+        assertEquals(ExerciseLibrary.all.size, ExerciseFigures.ids.size)
     }
 
     @Test

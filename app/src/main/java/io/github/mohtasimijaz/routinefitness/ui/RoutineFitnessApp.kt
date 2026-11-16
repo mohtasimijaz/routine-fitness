@@ -219,7 +219,7 @@ fun RoutineFitnessApp(
                     },
                 )
             }
-            composable(Routes.PROGRESS) { ProgressScreen() }
+            composable(Routes.PROGRESS) { ProgressScreen(plan = plan, sessions = sessions) }
             composable(Routes.SETTINGS) {
                 SettingsScreen(
                     settings = settings,

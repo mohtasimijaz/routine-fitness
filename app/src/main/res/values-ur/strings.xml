@@ -21,7 +21,7 @@
     <!-- Progress -->
     <string name="progress_title">پیش رفت</string>
     <string name="progress_empty_title">ابھی دکھانے کو کچھ نہیں</string>
-    <string name="progress_empty_body">اپنی پہلی ورزش مکمل کریں، پھر آپ کا تسلسل اور پیش رفت یہاں نظر آئے گی۔</string>
+    <string name="progress_empty_body">اپنی پہلی ورزش مکمل کریں، پھر آپ کا تسلسل، کل وقت اور پلان کی پیش رفت یہاں نظر آئے گی۔</string>
 
     <!-- Settings -->
     <string name="settings_title">ترتیبات</string>
@@ -330,4 +330,15 @@
     <string name="cd_sound_off">آواز بند</string>
     <string name="cd_less">کم</string>
     <string name="cd_more">زیادہ</string>
+
+    <!-- Progress tab -->
+    <string name="progress_streak">دن کا تسلسل</string>
+    <string name="progress_workouts_done">ورزشیں مکمل</string>
+    <string name="progress_minutes">منٹ ورزش</string>
+    <string name="progress_this_week">یہ ہفتہ</string>
+    <string name="progress_count_of">%2$d میں سے %1$d ورزشیں</string>
+    <string name="progress_plan_title">پورا پلان</string>
+    <string name="progress_plan_detail">%2$d میں سے %1$d ورزشیں · %3$d%%</string>
+    <string name="progress_recent">حالیہ ورزشیں</string>
+    <string name="progress_streak_note">تسلسل آپ کے لگاتار مکمل کیے گئے ورزش کے دن گنتا ہے۔ آرام کے دن اسے نہیں توڑتے۔</string>
 </resources>

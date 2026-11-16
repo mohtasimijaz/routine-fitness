@@ -21,7 +21,7 @@
     <!-- Progress -->
     <string name="progress_title">Progress</string>
     <string name="progress_empty_title">Nothing to show yet</string>
-    <string name="progress_empty_body">Finish your first workout to start tracking your streak and progress.</string>
+    <string name="progress_empty_body">Finish your first workout and your streak, totals and plan progress will show here.</string>
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>
@@ -334,4 +334,15 @@
     <string name="cd_sound_off">Sound off</string>
     <string name="cd_less">Less</string>
     <string name="cd_more">More</string>
+
+    <!-- Progress tab -->
+    <string name="progress_streak">day streak</string>
+    <string name="progress_workouts_done">workouts done</string>
+    <string name="progress_minutes">minutes trained</string>
+    <string name="progress_this_week">This week</string>
+    <string name="progress_count_of">%1$d of %2$d workouts</string>
+    <string name="progress_plan_title">Whole plan</string>
+    <string name="progress_plan_detail">%1$d of %2$d workouts · %3$d%%</string>
+    <string name="progress_recent">Recent workouts</string>
+    <string name="progress_streak_note">Your streak counts your planned workout days in a row. Rest days don\'t break it.</string>
 </resources>
