@@ -1,0 +1,43 @@
+<resources>
+    <string name="app_name">روٹین فٹنس</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_today">آج</string>
+    <string name="tab_plan">پلان</string>
+    <string name="tab_diet">غذا</string>
+    <string name="tab_progress">پیش رفت</string>
+
+    <!-- Today -->
+    <string name="greeting_morning">صبح بخیر</string>
+    <string name="greeting_afternoon">سہ پہر بخیر</string>
+    <string name="greeting_evening">شام بخیر</string>
+    <string name="today_empty_title">آئیے آپ کا روٹین بنائیں</string>
+    <string name="today_empty_body">چند سوالوں کے جواب دیں، اور روٹین فٹنس ہر دن کے لیے آپ کی ورزش اور کھانوں کا پلان بنا دے گا۔</string>
+
+    <!-- Plan -->
+    <string name="plan_title">آپ کا پلان</string>
+    <string name="plan_empty_title">ابھی کوئی پلان نہیں</string>
+    <string name="plan_empty_body">پلان بننے کے بعد آپ کا ہفتہ وار کیلنڈر یہاں نظر آئے گا۔</string>
+
+    <!-- Diet -->
+    <string name="diet_title">غذائی پلان</string>
+    <string name="diet_empty_title">ابھی کوئی کھانا طے نہیں</string>
+    <string name="diet_empty_body">پلان بننے کے بعد آپ کے روزانہ کے کھانے اور کیلوریز کا ہدف یہاں نظر آئے گا۔</string>
+
+    <!-- Progress -->
+    <string name="progress_title">پیش رفت</string>
+    <string name="progress_empty_title">ابھی دکھانے کو کچھ نہیں</string>
+    <string name="progress_empty_body">اپنی پہلی ورزش مکمل کریں، پھر آپ کا تسلسل اور پیش رفت یہاں نظر آئے گی۔</string>
+
+    <!-- Settings -->
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_language">زبان</string>
+    <string name="settings_appearance">ظاہری انداز</string>
+    <string name="theme_system">فون کے مطابق</string>
+    <string name="theme_light">روشن</string>
+    <string name="theme_dark">گہرا</string>
+
+    <!-- Accessibility labels -->
+    <string name="cd_settings">ترتیبات</string>
+    <string name="cd_back">واپس</string>
+</resources>

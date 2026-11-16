@@ -1,47 +1,61 @@
 package io.github.mohtasimijaz.routinefitness
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import io.github.mohtasimijaz.routinefitness.data.settings.SettingsRepository
+import io.github.mohtasimijaz.routinefitness.data.settings.ThemeMode
+import io.github.mohtasimijaz.routinefitness.i18n.ProvideAppLanguage
+import io.github.mohtasimijaz.routinefitness.ui.RoutineFitnessApp
 import io.github.mohtasimijaz.routinefitness.ui.theme.RoutineFitnessTheme
 
 class MainActivity : ComponentActivity() {
+
+    private val settingsRepository by lazy { SettingsRepository(applicationContext) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            RoutineFitnessTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
+            val settings by settingsRepository.settings.collectAsState()
+            val darkTheme = when (settings.themeMode) {
+                ThemeMode.System -> isSystemInDarkTheme()
+                ThemeMode.Light -> false
+                ThemeMode.Dark -> true
+            }
+
+            // Keep the status bar and navigation bar icons readable when the
+            // app theme differs from the phone's theme.
+            DisposableEffect(darkTheme) {
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { darkTheme },
+                    navigationBarStyle = SystemBarStyle.auto(LightNavScrim, DarkNavScrim) { darkTheme },
+                )
+                onDispose { }
+            }
+
+            ProvideAppLanguage(settings.language) {
+                RoutineFitnessTheme(darkTheme = darkTheme, language = settings.language) {
+                    RoutineFitnessApp(
+                        settings = settings,
+                        onLanguageChange = settingsRepository::setLanguage,
+                        onThemeModeChange = settingsRepository::setThemeMode,
                     )
                 }
             }
         }
     }
-}
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    RoutineFitnessTheme {
-        Greeting("Android")
+    private companion object {
+        // Same scrims Android uses by default for 3-button navigation.
+        val LightNavScrim = Color.argb(0xE6, 0xFF, 0xFF, 0xFF)
+        val DarkNavScrim = Color.argb(0x80, 0x1B, 0x1B, 0x1B)
     }
 }

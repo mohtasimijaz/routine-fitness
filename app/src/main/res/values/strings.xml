@@ -1,3 +1,47 @@
 <resources>
     <string name="app_name">Routine Fitness</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_today">Today</string>
+    <string name="tab_plan">Plan</string>
+    <string name="tab_diet">Diet</string>
+    <string name="tab_progress">Progress</string>
+
+    <!-- Today -->
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="today_empty_title">Let\'s build your routine</string>
+    <string name="today_empty_body">Answer a few questions and Routine Fitness will plan your workouts and meals for every day.</string>
+
+    <!-- Plan -->
+    <string name="plan_title">Your plan</string>
+    <string name="plan_empty_title">No plan yet</string>
+    <string name="plan_empty_body">Your week-by-week calendar will appear here once your plan is created.</string>
+
+    <!-- Diet -->
+    <string name="diet_title">Diet plan</string>
+    <string name="diet_empty_title">No meals planned yet</string>
+    <string name="diet_empty_body">Your daily meals and calorie target will appear here once your plan is created.</string>
+
+    <!-- Progress -->
+    <string name="progress_title">Progress</string>
+    <string name="progress_empty_title">Nothing to show yet</string>
+    <string name="progress_empty_body">Finish your first workout to start tracking your streak and progress.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="theme_system">Same as phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <!-- Each language is always shown in its own script -->
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_urdu" translatable="false">اردو</string>
+
+    <!-- Accessibility labels -->
+    <string name="cd_settings">Settings</string>
+    <string name="cd_back">Back</string>
 </resources>

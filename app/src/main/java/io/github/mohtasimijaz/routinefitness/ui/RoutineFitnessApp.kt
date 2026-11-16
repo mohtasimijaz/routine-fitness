@@ -1,0 +1,156 @@
+package io.github.mohtasimijaz.routinefitness.ui
+
+import androidx.annotation.StringRes
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import io.github.mohtasimijaz.routinefitness.R
+import io.github.mohtasimijaz.routinefitness.data.settings.AppSettings
+import io.github.mohtasimijaz.routinefitness.data.settings.ThemeMode
+import io.github.mohtasimijaz.routinefitness.i18n.AppLanguage
+import io.github.mohtasimijaz.routinefitness.ui.icons.RfIcons
+import io.github.mohtasimijaz.routinefitness.ui.screens.DietScreen
+import io.github.mohtasimijaz.routinefitness.ui.screens.PlanScreen
+import io.github.mohtasimijaz.routinefitness.ui.screens.ProgressScreen
+import io.github.mohtasimijaz.routinefitness.ui.screens.SettingsScreen
+import io.github.mohtasimijaz.routinefitness.ui.screens.TodayScreen
+import io.github.mohtasimijaz.routinefitness.ui.theme.RoutineFitnessTheme
+
+/** Screen addresses inside the app. */
+private object Routes {
+    const val TODAY = "today"
+    const val PLAN = "plan"
+    const val DIET = "diet"
+    const val PROGRESS = "progress"
+    const val SETTINGS = "settings"
+}
+
+/** The four tabs in the bottom menu, in display order. */
+private enum class Tab(val route: String, @StringRes val label: Int, val icon: ImageVector) {
+    Today(Routes.TODAY, R.string.tab_today, RfIcons.Today),
+    Plan(Routes.PLAN, R.string.tab_plan, RfIcons.Plan),
+    Diet(Routes.DIET, R.string.tab_diet, RfIcons.Diet),
+    Progress(Routes.PROGRESS, R.string.tab_progress, RfIcons.Progress),
+}
+
+@Composable
+fun RoutineFitnessApp(
+    settings: AppSettings,
+    onLanguageChange: (AppLanguage) -> Unit,
+    onThemeModeChange: (ThemeMode) -> Unit,
+) {
+    val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentDestination = backStackEntry?.destination
+    val showBottomBar = Tab.entries.any { tab -> currentDestination?.route == tab.route }
+
+    Scaffold(
+        containerColor = RoutineFitnessTheme.colors.background,
+        bottomBar = {
+            if (showBottomBar) {
+                BottomBar(
+                    isSelected = { tab -> currentDestination?.hierarchy?.any { it.route == tab.route } == true },
+                    onSelect = { tab ->
+                        navController.navigate(tab.route) {
+                            // Standard tab behaviour: one copy of each tab, remembered scroll state.
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                )
+            }
+        },
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = Routes.TODAY,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding),
+            enterTransition = { fadeIn(tween(durationMillis = 220)) },
+            exitTransition = { fadeOut(tween(durationMillis = 160)) },
+            popEnterTransition = { fadeIn(tween(durationMillis = 220)) },
+            popExitTransition = { fadeOut(tween(durationMillis = 160)) },
+        ) {
+            composable(Routes.TODAY) {
+                TodayScreen(onOpenSettings = { navController.navigate(Routes.SETTINGS) })
+            }
+            composable(Routes.PLAN) { PlanScreen() }
+            composable(Routes.DIET) { DietScreen() }
+            composable(Routes.PROGRESS) { ProgressScreen() }
+            composable(Routes.SETTINGS) {
+                SettingsScreen(
+                    settings = settings,
+                    onLanguageChange = onLanguageChange,
+                    onThemeModeChange = onThemeModeChange,
+                    onBack = { navController.popBackStack() },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun BottomBar(
+    isSelected: (Tab) -> Boolean,
+    onSelect: (Tab) -> Unit,
+) {
+    val colors = RoutineFitnessTheme.colors
+    Column {
+        HorizontalDivider(color = colors.line)
+        NavigationBar(
+            containerColor = colors.surface,
+            contentColor = colors.inkSecondary,
+            tonalElevation = 0.dp,
+        ) {
+            Tab.entries.forEach { tab ->
+                val selected = isSelected(tab)
+                NavigationBarItem(
+                    selected = selected,
+                    onClick = { onSelect(tab) },
+                    icon = { Icon(imageVector = tab.icon, contentDescription = null) },
+                    label = {
+                        Text(
+                            text = stringResource(tab.label),
+                            style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    colors = NavigationBarItemDefaults.colors(
+                        selectedIconColor = colors.primaryInk,
+                        selectedTextColor = colors.primaryInk,
+                        indicatorColor = colors.primarySoft,
+                        unselectedIconColor = colors.inkSecondary,
+                        unselectedTextColor = colors.inkSecondary,
+                    ),
+                )
+            }
+        }
+    }
+}

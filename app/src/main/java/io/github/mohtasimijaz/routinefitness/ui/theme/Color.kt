@@ -1,11 +1,106 @@
 package io.github.mohtasimijaz.routinefitness.ui.theme
 
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+/**
+ * Routine Fitness colour tokens, matching the approved design system.
+ * Screens read these through [RoutineFitnessTheme.colors]; Material components
+ * get the same values through the mapped Material 3 colour scheme.
+ */
+@Immutable
+data class RfColors(
+    val isDark: Boolean,
+    val background: Color,
+    val surface: Color,
+    val surfaceAlt: Color,
+    val ink: Color,
+    val inkSecondary: Color,
+    val inkDisabled: Color,
+    val line: Color,
+    val lineStrong: Color,
+    val primary: Color,
+    val onPrimary: Color,
+    val primarySoft: Color,
+    val primaryInk: Color,
+    val energy: Color,
+    val energySoft: Color,
+    val energyInk: Color,
+    val heroBackground: Color,
+    val heroContent: Color,
+    val heroSubtle: Color,
+    val heroButton: Color,
+    val heroButtonContent: Color,
+    val illustrationBackground: Color,
+    val illustrationInk: Color,
+    val illustrationFloor: Color,
+    val veg: Color,
+    val nonVeg: Color,
+    val protein: Color,
+    val carbs: Color,
+    val fat: Color,
+)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val LightRfColors = RfColors(
+    isDark = false,
+    background = Color(0xFFF5F6F3),
+    surface = Color(0xFFFFFFFF),
+    surfaceAlt = Color(0xFFEEF1EC),
+    ink = Color(0xFF111714),
+    inkSecondary = Color(0xFF4A544F),
+    inkDisabled = Color(0xFF6B756F),
+    line = Color(0xFFE1E5E0),
+    lineStrong = Color(0xFFC9CFCA),
+    primary = Color(0xFF0B7A5E),
+    onPrimary = Color(0xFFFFFFFF),
+    primarySoft = Color(0xFFDDF1E9),
+    primaryInk = Color(0xFF075C46),
+    energy = Color(0xFFF29D38),
+    energySoft = Color(0xFFFDEBD3),
+    energyInk = Color(0xFF8F530C),
+    heroBackground = Color(0xFF0B7A5E),
+    heroContent = Color(0xFFFFFFFF),
+    heroSubtle = Color(0xFFD5EEE5),
+    heroButton = Color(0xFFFFFFFF),
+    heroButtonContent = Color(0xFF075C46),
+    illustrationBackground = Color(0xFFDDF1E9),
+    illustrationInk = Color(0xFF111714),
+    illustrationFloor = Color(0xFFB9DCCD),
+    veg = Color(0xFF1F8A4C),
+    nonVeg = Color(0xFFB5462E),
+    protein = Color(0xFF0B7A5E),
+    carbs = Color(0xFFF29D38),
+    fat = Color(0xFF4D74D6),
+)
+
+val DarkRfColors = RfColors(
+    isDark = true,
+    background = Color(0xFF0D1110),
+    surface = Color(0xFF161C1A),
+    surfaceAlt = Color(0xFF1E2623),
+    ink = Color(0xFFF1F4F2),
+    inkSecondary = Color(0xFFB4BEB9),
+    inkDisabled = Color(0xFF7E8984),
+    line = Color(0xFF26302C),
+    lineStrong = Color(0xFF3A4641),
+    primary = Color(0xFF34C99C),
+    onPrimary = Color(0xFF04140E),
+    primarySoft = Color(0xFF12322A),
+    primaryInk = Color(0xFF7FE3C2),
+    energy = Color(0xFFF5A94E),
+    energySoft = Color(0xFF3A2A14),
+    energyInk = Color(0xFFF5C27E),
+    heroBackground = Color(0xFF12322A),
+    heroContent = Color(0xFFF1F4F2),
+    heroSubtle = Color(0xFFB4D9CB),
+    heroButton = Color(0xFF34C99C),
+    heroButtonContent = Color(0xFF04140E),
+    illustrationBackground = Color(0xFF1F4A3E),
+    illustrationInk = Color(0xFFF1F4F2),
+    illustrationFloor = Color(0xFF2F6253),
+    veg = Color(0xFF4CC37E),
+    nonVeg = Color(0xFFE9866B),
+    protein = Color(0xFF34C99C),
+    carbs = Color(0xFFF5A94E),
+    fat = Color(0xFF8FB3FF),
+)
