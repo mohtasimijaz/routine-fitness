@@ -1,0 +1,147 @@
+package io.github.mohtasimijaz.routinefitness.data.library
+
+import io.github.mohtasimijaz.routinefitness.R
+import io.github.mohtasimijaz.routinefitness.data.profile.DietType
+import io.github.mohtasimijaz.routinefitness.data.profile.Equipment
+import io.github.mohtasimijaz.routinefitness.data.profile.FoodStyle
+import io.github.mohtasimijaz.routinefitness.data.profile.Level
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+import javax.xml.parsers.DocumentBuilderFactory
+import kotlin.math.abs
+
+/** Checks that the built-in library matches the approved content list and is usable. */
+class LibraryTest {
+
+    private val exercises = ExerciseLibrary.all
+    private val meals = MealLibrary.all
+
+    // ------------------------------------------------------------ Sizes and keys
+
+    @Test
+    fun `library has all approved items`() {
+        assertEquals(68, exercises.size)
+        assertEquals((1..68).toList(), exercises.map { it.number })
+        assertEquals(87, meals.size)
+        assertEquals(21, meals.count { it.slot == MealSlot.Breakfast })
+        assertEquals(24, meals.count { it.slot == MealSlot.Lunch })
+        assertEquals(23, meals.count { it.slot == MealSlot.Dinner })
+        assertEquals(19, meals.count { it.slot == MealSlot.Snack })
+    }
+
+    @Test
+    fun `ids and names are unique`() {
+        assertEquals(exercises.size, exercises.map { it.id }.toSet().size)
+        assertEquals(exercises.size, exercises.map { it.nameRes }.toSet().size)
+        assertEquals(meals.size, meals.map { it.id }.toSet().size)
+        assertEquals(meals.size, meals.map { it.nameRes }.toSet().size)
+        exercises.forEach { assertEquals(it, ExerciseLibrary.byId(it.id)) }
+        meals.forEach { assertEquals(it, MealLibrary.byId(it.id)) }
+    }
+
+    // ------------------------------------------------------------ Names in both languages
+
+    @Test
+    fun `every exercise and meal has an English and an Urdu name`() {
+        val english = readStrings("values/strings_exercises.xml") + readStrings("values/strings_meals.xml")
+        val urdu = readStrings("values-ur/strings_exercises.xml") + readStrings("values-ur/strings_meals.xml")
+        val idToKey = R.string::class.java.fields.associate { it.getInt(null) to it.name }
+        val urduLetters = Regex("[\\u0600-\\u06FF]")
+
+        (exercises.map { it.nameRes } + meals.map { it.nameRes }).forEach { res ->
+            val key = checkNotNull(idToKey[res]) { "Unknown string id $res" }
+            assertTrue("English name missing: $key", english[key].orEmpty().isNotBlank())
+            assertTrue("Urdu name missing or not in Urdu: $key", urduLetters.containsMatchIn(urdu[key].orEmpty()))
+        }
+        assertEquals("Extra or missing Urdu names", english.keys, urdu.keys)
+    }
+
+    // ------------------------------------------------------------ Meals
+
+    @Test
+    fun `meal choices match the approved meal-count table`() {
+        // Breakfast, lunch, dinner, snacks (notes/fitness-content-v1.md, "Meal counts per setup choice").
+        val expected = mapOf(
+            DietType.Veg to FoodStyle.Pakistani to listOf(6, 6, 6, 8),
+            DietType.Veg to FoodStyle.International to listOf(6, 5, 5, 7),
+            DietType.VegEggs to FoodStyle.Pakistani to listOf(9, 6, 6, 9),
+            DietType.VegEggs to FoodStyle.International to listOf(9, 5, 7, 8),
+            DietType.NonVeg to FoodStyle.Pakistani to listOf(11, 13, 12, 10),
+            DietType.NonVeg to FoodStyle.International to listOf(10, 11, 11, 9),
+        )
+        expected.forEach { (choice, counts) ->
+            val (diet, style) = choice
+            val actual = MealSlot.entries.map { slot -> meals.count { it.slot == slot && it.fits(diet) && it.fits(style) } }
+            assertEquals("$diet + $style", counts, actual)
+        }
+        // "Mix" uses every matching meal from both styles.
+        DietType.entries.forEach { diet ->
+            assertEquals(meals.count { it.fits(diet) }, meals.count { it.fits(diet) && it.fits(FoodStyle.Mixed) })
+        }
+    }
+
+    @Test
+    fun `diet filters never let in the wrong food`() {
+        assertTrue(meals.filter { it.fits(DietType.Veg) }.all { it.kind == MealKind.Veg })
+        assertTrue(meals.filter { it.fits(DietType.VegEggs) }.none { it.kind == MealKind.Meat })
+    }
+
+    @Test
+    fun `calories agree with protein, carbs and fat`() {
+        meals.forEach { meal ->
+            val fromMacros = 4 * meal.proteinG + 4 * meal.carbsG + 9 * meal.fatG
+            val difference = abs(fromMacros - meal.kcal).toDouble() / meal.kcal
+            assertTrue("${meal.id}: ${meal.kcal} kcal vs $fromMacros from macros", difference <= 0.10)
+        }
+    }
+
+    // ------------------------------------------------------------ Exercises
+
+    @Test
+    fun `every setup choice has enough exercises for a full workout`() {
+        val equipmentChoices = Equipment.entries.powerSet()
+        for (level in Level.entries) {
+            val setups = equipmentChoices.map { Venue.Home to it } + (Venue.Gym to emptySet())
+            for ((venue, owned) in setups) {
+                val usable = exercises.filter { it.suits(level) && it.isAvailable(venue, owned) }
+                fun count(movement: Movement) = usable.count { it.movement == movement }
+                val where = "$level, $venue, $owned"
+                assertTrue("Push: $where", count(Movement.Push) >= 2)
+                assertTrue("Legs: $where", count(Movement.Legs) >= 3)
+                assertTrue("Core: $where", count(Movement.Core) >= 3)
+                assertTrue("Cardio: $where", count(Movement.Cardio) >= 2)
+                assertTrue("Warm-up: $where", count(Movement.WarmUp) >= 2)
+                assertTrue("Stretch: $where", count(Movement.Stretch) >= 3)
+                // Known gap: bodyweight-only home training has no back (pull) exercise yet.
+                if (venue == Venue.Gym || owned.isNotEmpty()) assertTrue("Pull: $where", count(Movement.Pull) >= 1)
+            }
+        }
+    }
+
+    @Test
+    fun `equipment and level filters work`() {
+        val bodyweightOnly = exercises.filter { it.isAvailable(Venue.Home, emptySet()) }
+        assertTrue(bodyweightOnly.all { it.gear == Gear.None && Venue.Home in it.venues })
+        assertTrue(exercises.filter { !it.isAvailable(Venue.Home, Equipment.entries.toSet()) }
+            .none { it.gear == Gear.Dumbbells && Venue.Home in it.venues })
+        assertTrue(exercises.filter { it.suits(Level.Beginner) }.all { it.level == Level.Beginner })
+        assertEquals(exercises.size, exercises.count { it.suits(Level.Advanced) })
+    }
+
+    // ------------------------------------------------------------ Helpers
+
+    private fun <T> List<T>.powerSet(): List<Set<T>> =
+        fold(listOf(emptySet())) { subsets, item -> subsets + subsets.map { it + item } }
+
+    /** Reads <string name="…">…</string> entries straight from the resource files. */
+    private fun readStrings(path: String): Map<String, String> {
+        val file = listOf("src/main/res/$path", "app/src/main/res/$path").map(::File).first { it.exists() }
+        val nodes = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file).getElementsByTagName("string")
+        return (0 until nodes.length).associate { i ->
+            val node = nodes.item(i)
+            node.attributes.getNamedItem("name").nodeValue to node.textContent
+        }
+    }
+}
