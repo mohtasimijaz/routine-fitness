@@ -38,6 +38,15 @@ import androidx.navigation.navArgument
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import io.github.mohtasimijaz.routinefitness.R
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import io.github.mohtasimijaz.routinefitness.ui.screens.MealScreen
+import io.github.mohtasimijaz.routinefitness.domain.plan.withSwaps
+import io.github.mohtasimijaz.routinefitness.domain.plan.PlanDay
+import io.github.mohtasimijaz.routinefitness.domain.plan.MealPortion
+import io.github.mohtasimijaz.routinefitness.domain.plan.DayMeals
+import io.github.mohtasimijaz.routinefitness.data.library.MealLibrary
+import io.github.mohtasimijaz.routinefitness.data.log.MealSwap
 import io.github.mohtasimijaz.routinefitness.data.log.AppDatabase
 import io.github.mohtasimijaz.routinefitness.data.log.WorkoutSession
 import io.github.mohtasimijaz.routinefitness.ui.player.PlayerScreen
@@ -71,6 +80,9 @@ private object Routes {
     const val WORKOUT = "workout/{day}"
     const val PLAYER = "player/{day}"
     const val EXERCISE = "exercise/{id}"
+    const val MEAL = "meal/{day}/{position}"
+
+    fun meal(date: LocalDate, position: Int) = "meal/${date.toEpochDay()}/$position"
 
     fun exercise(id: String) = "exercise/$id"
 
@@ -134,6 +146,24 @@ fun RoutineFitnessApp(
     }
     val sessionFor: (LocalDate) -> WorkoutSession? = { date -> sessionByDay[date.toEpochDay()] }
     val isDone: (LocalDate) -> Boolean = { date -> sessionByDay[date.toEpochDay()]?.finishedAtMillis != null }
+
+    // Meals the user swapped, by day and position.
+    val swapDao = remember { AppDatabase.get(context).mealSwapDao() }
+    val swapRows by remember(swapDao) { swapDao.observeSwaps() }.collectAsState(initial = emptyList())
+    val swapsByDay: Map<Long, Map<Int, MealPortion>> = remember(swapRows) {
+        swapRows.groupBy { it.epochDay }.mapValues { (_, rows) ->
+            rows.mapNotNull { row -> MealLibrary.byId(row.mealId)?.let { row.position to MealPortion(it, row.quarters) } }.toMap()
+        }
+    }
+    val mealsFor: (PlanDay) -> DayMeals = { day -> day.meals.withSwaps(swapsByDay[day.date.toEpochDay()].orEmpty()) }
+    val isSwapped: (LocalDate, Int) -> Boolean = { date, position -> swapsByDay[date.toEpochDay()]?.containsKey(position) == true }
+    val openMeal: (LocalDate, Int) -> Unit = { date, position -> navController.navigate(Routes.meal(date, position)) }
+    val scope = rememberCoroutineScope()
+    // Swaps belong to one plan: saving new answers builds a new plan, so they are cleared.
+    val saveProfile: (UserProfile) -> Unit = { updated ->
+        onSaveProfile(updated)
+        scope.launch { swapDao.clear() }
+    }
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
     val showBottomBar = Tab.entries.any { tab -> currentDestination?.route == tab.route }
@@ -177,6 +207,9 @@ fun RoutineFitnessApp(
                     onOpenWorkout = openWorkout,
                     onStartWorkout = startWorkout,
                     sessionFor = sessionFor,
+                    mealsFor = mealsFor,
+                    isSwapped = isSwapped,
+                    onOpenMeal = openMeal,
                     onOpenDiet = {
                         navController.navigate(Routes.DIET) {
                             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -188,7 +221,35 @@ fun RoutineFitnessApp(
                 )
             }
             composable(Routes.PLAN) { PlanScreen(plan = plan, isDone = isDone, onOpenWorkout = openWorkout) }
-            composable(Routes.DIET) { DietScreen(plan = plan) }
+            composable(Routes.DIET) {
+                DietScreen(plan = plan, mealsFor = mealsFor, isSwapped = isSwapped, onOpenMeal = openMeal)
+            }
+            composable(
+                route = Routes.MEAL,
+                arguments = listOf(
+                    navArgument("day") { type = NavType.LongType },
+                    navArgument("position") { type = NavType.IntType },
+                ),
+            ) { entry ->
+                val date = LocalDate.ofEpochDay(entry.arguments?.getLong("day") ?: LocalDate.now().toEpochDay())
+                val position = entry.arguments?.getInt("position") ?: 0
+                MealScreen(
+                    plan = plan,
+                    date = date,
+                    position = position,
+                    swaps = swapsByDay[date.toEpochDay()].orEmpty(),
+                    onSwap = { portion ->
+                        scope.launch {
+                            if (portion == null) {
+                                swapDao.remove(date.toEpochDay(), position)
+                            } else {
+                                swapDao.save(MealSwap(date.toEpochDay(), position, portion.meal.id, portion.quarters))
+                            }
+                        }
+                    },
+                    onBack = { navController.popBackStack() },
+                )
+            }
             composable(
                 route = Routes.WORKOUT,
                 arguments = listOf(navArgument("day") { type = NavType.LongType }),
@@ -247,7 +308,7 @@ fun RoutineFitnessApp(
                     language = settings.language,
                     onLanguageChange = onLanguageChange,
                     onFinish = { updated ->
-                        onSaveProfile(updated)
+                        saveProfile(updated)
                         navController.popBackStack()
                         showPlanReady = true
                     },
@@ -261,7 +322,7 @@ fun RoutineFitnessApp(
                     language = settings.language,
                     onLanguageChange = onLanguageChange,
                     onFinish = { updated ->
-                        onSaveProfile(updated)
+                        saveProfile(updated)
                         navController.popBackStack()
                         showPlanReady = true
                     },

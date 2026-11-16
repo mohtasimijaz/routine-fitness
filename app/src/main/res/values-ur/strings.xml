@@ -341,4 +341,16 @@
     <string name="progress_plan_detail">%2$d میں سے %1$d ورزشیں · %3$d%%</string>
     <string name="progress_recent">حالیہ ورزشیں</string>
     <string name="progress_streak_note">تسلسل آپ کے لگاتار مکمل کیے گئے ورزش کے دن گنتا ہے۔ آرام کے دن اسے نہیں توڑتے۔</string>
+
+    <!-- Meal page -->
+    <string name="meal_portion">آپ کا حصہ</string>
+    <string name="meal_portion_note">حصے اس طرح رکھے گئے ہیں کہ پورا دن آپ کی کیلوریز کے ہدف میں رہے۔</string>
+    <string name="meal_kind_veg">سبزی خور</string>
+    <string name="meal_kind_egg">انڈے والا</string>
+    <string name="meal_kind_meat">گوشت، مرغی یا مچھلی</string>
+    <string name="meal_swap">کھانا بدلیں</string>
+    <string name="meal_undo_swap">اصل کھانے پر واپس</string>
+    <string name="meal_swapped_from">اس کی جگہ: %s</string>
+    <string name="meal_swapped">بدلا گیا</string>
+    <string name="meal_swap_none">آج یہاں کوئی اور کھانا موزوں نہیں۔</string>
 </resources>

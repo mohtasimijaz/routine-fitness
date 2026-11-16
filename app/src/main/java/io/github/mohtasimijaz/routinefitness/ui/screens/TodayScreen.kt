@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.sp
 import io.github.mohtasimijaz.routinefitness.R
 import io.github.mohtasimijaz.routinefitness.data.log.WorkoutSession
 import io.github.mohtasimijaz.routinefitness.data.profile.TrainingPlace
+import io.github.mohtasimijaz.routinefitness.domain.plan.DayMeals
 import io.github.mohtasimijaz.routinefitness.domain.plan.FitnessPlan
 import io.github.mohtasimijaz.routinefitness.domain.plan.PlanDay
 import io.github.mohtasimijaz.routinefitness.ui.components.EmptyStateCard
@@ -62,6 +63,9 @@ fun TodayScreen(
     onOpenWorkout: (LocalDate) -> Unit,
     onStartWorkout: (LocalDate) -> Unit,
     sessionFor: (LocalDate) -> WorkoutSession?,
+    mealsFor: (PlanDay) -> DayMeals,
+    isSwapped: (LocalDate, Int) -> Boolean,
+    onOpenMeal: (LocalDate, Int) -> Unit,
     onOpenDiet: () -> Unit,
     onNewPlan: () -> Unit,
 ) {
@@ -150,9 +154,9 @@ fun TodayScreen(
                     onAction = onOpenDiet,
                 )
                 RfCard {
-                    day.meals.items.forEachIndexed { index, portion ->
+                    mealsFor(day).items.forEachIndexed { index, portion ->
                         if (index > 0) HorizontalDivider(color = colors.line)
-                        MealRow(portion)
+                        MealRow(portion, swapped = isSwapped(day.date, index), onClick = { onOpenMeal(day.date, index) })
                     }
                 }
             }

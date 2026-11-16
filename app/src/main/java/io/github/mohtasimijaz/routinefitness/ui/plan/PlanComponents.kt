@@ -165,17 +165,25 @@ private fun MacroStat(labelRes: Int, grams: Int, share: Float, color: Color, mod
  * With [showMacros], a second line shows protein, carbs and fat.
  */
 @Composable
-fun MealRow(portion: MealPortion, modifier: Modifier = Modifier, showMacros: Boolean = false) {
+fun MealRow(
+    portion: MealPortion,
+    modifier: Modifier = Modifier,
+    showMacros: Boolean = false,
+    swapped: Boolean = false,
+    onClick: (() -> Unit)? = null,
+) {
     val colors = RoutineFitnessTheme.colors
     Column(
         modifier = modifier
             .fillMaxWidth()
+            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
             .padding(horizontal = 18.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = stringResource(portion.meal.slot.labelRes()),
+                text = stringResource(portion.meal.slot.labelRes()) +
+                    if (swapped) " · " + stringResource(R.string.meal_swapped) else "",
                 style = MaterialTheme.typography.labelMedium,
                 color = colors.inkSecondary,
                 modifier = Modifier.weight(1f),

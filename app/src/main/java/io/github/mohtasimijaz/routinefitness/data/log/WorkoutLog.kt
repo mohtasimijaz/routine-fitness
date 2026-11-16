@@ -1,6 +1,7 @@
 package io.github.mohtasimijaz.routinefitness.data.log
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
@@ -95,10 +96,18 @@ interface WorkoutLogDao {
     suspend fun lastWeightKg(exerciseId: String): Double?
 }
 
-@Database(entities = [WorkoutSession::class, SetLog::class], version = 1, exportSchema = true)
+@Database(
+    entities = [WorkoutSession::class, SetLog::class, MealSwap::class],
+    version = 2,
+    exportSchema = true,
+    // Version 2 adds meal swaps; Room copies everything else across automatically.
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
+)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun workoutLogDao(): WorkoutLogDao
+
+    abstract fun mealSwapDao(): MealSwapDao
 
     companion object {
         @Volatile

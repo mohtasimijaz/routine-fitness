@@ -345,4 +345,16 @@
     <string name="progress_plan_detail">%1$d of %2$d workouts · %3$d%%</string>
     <string name="progress_recent">Recent workouts</string>
     <string name="progress_streak_note">Your streak counts your planned workout days in a row. Rest days don\'t break it.</string>
+
+    <!-- Meal page -->
+    <string name="meal_portion">Your portion</string>
+    <string name="meal_portion_note">Portions are sized so the whole day fits your calorie target.</string>
+    <string name="meal_kind_veg">Vegetarian</string>
+    <string name="meal_kind_egg">Contains egg</string>
+    <string name="meal_kind_meat">Meat, chicken or fish</string>
+    <string name="meal_swap">Swap meal</string>
+    <string name="meal_undo_swap">Back to the original meal</string>
+    <string name="meal_swapped_from">Swapped from: %s</string>
+    <string name="meal_swapped">swapped</string>
+    <string name="meal_swap_none">No other meal fits here today.</string>
 </resources>

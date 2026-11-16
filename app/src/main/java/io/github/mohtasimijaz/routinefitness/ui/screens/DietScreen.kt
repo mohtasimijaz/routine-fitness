@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import io.github.mohtasimijaz.routinefitness.R
 import io.github.mohtasimijaz.routinefitness.data.profile.WeightUnit
 import io.github.mohtasimijaz.routinefitness.data.profile.Units
+import io.github.mohtasimijaz.routinefitness.domain.plan.DayMeals
 import io.github.mohtasimijaz.routinefitness.domain.plan.FitnessPlan
 import io.github.mohtasimijaz.routinefitness.domain.plan.PlanDay
 import io.github.mohtasimijaz.routinefitness.ui.components.RfCard
@@ -57,7 +58,12 @@ import java.time.LocalDate
 
 /** Meals for any day of the plan, with the daily target. Opens on today. */
 @Composable
-fun DietScreen(plan: FitnessPlan?) {
+fun DietScreen(
+    plan: FitnessPlan?,
+    mealsFor: (PlanDay) -> DayMeals,
+    isSwapped: (LocalDate, Int) -> Boolean,
+    onOpenMeal: (LocalDate, Int) -> Unit,
+) {
     val colors = RoutineFitnessTheme.colors
     TabScreenLayout {
         ScreenHeader(title = stringResource(R.string.diet_title))
@@ -70,6 +76,7 @@ fun DietScreen(plan: FitnessPlan?) {
         val todayIndex = plan.dayIndex(LocalDate.now()).coerceIn(0, plan.days.lastIndex)
         var selected by rememberSaveable(plan.startDate, plan.days.size) { mutableIntStateOf(todayIndex) }
         val day = plan.days[selected.coerceIn(0, plan.days.lastIndex)]
+        val meals = mealsFor(day)
 
         Pill(
             text = stringResource(
@@ -114,15 +121,20 @@ fun DietScreen(plan: FitnessPlan?) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SectionTitle(title = day.date.planDate(locale))
             RfCard {
-                day.meals.items.forEachIndexed { index, portion ->
+                meals.items.forEachIndexed { index, portion ->
                     if (index > 0) HorizontalDivider(color = colors.line)
-                    MealRow(portion, showMacros = true)
+                    MealRow(
+                        portion,
+                        showMacros = true,
+                        swapped = isSwapped(day.date, index),
+                        onClick = { onOpenMeal(day.date, index) },
+                    )
                 }
             }
             Text(
                 text = stringResource(
                     R.string.diet_day_total,
-                    groupedNumber(day.meals.kcal),
+                    groupedNumber(meals.kcal),
                     groupedNumber(plan.targets.kcal),
                 ),
                 style = MaterialTheme.typography.bodySmall,
