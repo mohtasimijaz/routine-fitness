@@ -57,6 +57,10 @@ data class OnboardingDraft(
     val foodStyle: FoodStyle? = null,
     val planWeeks: Int = 12,
     val remindersOn: Boolean = true,
+    /** False until the plan-length page has been opened (a new plan after "Delete plan" starts empty). */
+    val planLengthChosen: Boolean = true,
+    /** False until the reminder page has been opened (a new plan after "Delete plan" starts empty). */
+    val reminderChosen: Boolean = true,
     val reminderMinuteOfDay: Int = 7 * 60,
 ) : Serializable {
 
@@ -114,8 +118,8 @@ data class OnboardingDraft(
         OnboardingPage.Days -> trainingDays.size in ProfileLimits.TRAINING_DAYS
         OnboardingPage.Diet -> dietType != null
         OnboardingPage.Food -> foodStyle != null
-        OnboardingPage.PlanLength -> planWeeks in ProfileLimits.PLAN_WEEKS
-        OnboardingPage.Reminder -> true
+        OnboardingPage.PlanLength -> planLengthChosen && planWeeks in ProfileLimits.PLAN_WEEKS
+        OnboardingPage.Reminder -> reminderChosen
         OnboardingPage.Review -> OnboardingPage.entries.all { it == OnboardingPage.Review || isComplete(it) }
     }
 
@@ -196,7 +200,16 @@ data class OnboardingDraft(
         heightInchesText = heightInchesText,
         weightUnit = weightUnit,
         weightText = weightText,
+        planLengthChosen = false,
+        reminderChosen = false,
     )
+
+    /** Opening a page counts as choosing it: its starting value (e.g. 12 weeks) is then shown and used. */
+    fun visiting(page: OnboardingPage): OnboardingDraft = when (page) {
+        OnboardingPage.PlanLength -> if (planLengthChosen) this else copy(planLengthChosen = true)
+        OnboardingPage.Reminder -> if (reminderChosen) this else copy(reminderChosen = true)
+        else -> this
+    }
 
     companion object {
 

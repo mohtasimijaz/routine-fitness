@@ -138,8 +138,13 @@ class OnboardingDraftTest {
         assertTrue(fresh.trainingDays.isEmpty())
         assertNull(fresh.dietType)
         assertNull(fresh.foodStyle)
+        assertFalse(fresh.isComplete(OnboardingPage.PlanLength))
+        assertFalse(fresh.isComplete(OnboardingPage.Reminder))
         // So the plan can't be created until the missing answers are chosen.
         assertFalse(fresh.isComplete(OnboardingPage.Review))
+        // Opening the plan-length and reminder pages fills them with their starting values.
+        val visited = fresh.visiting(OnboardingPage.PlanLength).visiting(OnboardingPage.Reminder)
+        assertTrue(visited.isComplete(OnboardingPage.PlanLength) && visited.isComplete(OnboardingPage.Reminder))
     }
 
     @Test

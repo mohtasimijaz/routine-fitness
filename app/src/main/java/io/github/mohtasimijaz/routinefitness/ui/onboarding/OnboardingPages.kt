@@ -1049,19 +1049,25 @@ private fun ReviewPage(
 
     val days = draft.trainingDays.sorted().joinToString(separator) { it.shortName(locale) }.ifEmpty { notSet }
 
-    val reminder = if (draft.remindersOn) {
-        val pattern = if (DateFormat.is24HourFormat(LocalContext.current)) "HH:mm" else "h:mm a"
-        LocalTime.of(draft.reminderMinuteOfDay / 60, draft.reminderMinuteOfDay % 60)
-            .format(DateTimeFormatter.ofPattern(pattern, locale))
-    } else {
-        stringResource(R.string.review_reminder_off)
+    val reminder = when {
+        !draft.reminderChosen -> notSet
+        draft.remindersOn -> {
+            val pattern = if (DateFormat.is24HourFormat(LocalContext.current)) "HH:mm" else "h:mm a"
+            LocalTime.of(draft.reminderMinuteOfDay / 60, draft.reminderMinuteOfDay % 60)
+                .format(DateTimeFormatter.ofPattern(pattern, locale))
+        }
+        else -> stringResource(R.string.review_reminder_off)
     }
 
-    val planLength = stringResource(
-        R.string.review_plan_ends,
-        pluralStringResource(R.plurals.weeks_count, draft.planWeeks, draft.planWeeks),
-        startDate.plusDays(draft.planWeeks * 7L - 1).planDate(locale),
-    )
+    val planLength = if (!draft.planLengthChosen) {
+        notSet
+    } else {
+        stringResource(
+            R.string.review_plan_ends,
+            pluralStringResource(R.plurals.weeks_count, draft.planWeeks, draft.planWeeks),
+            startDate.plusDays(draft.planWeeks * 7L - 1).planDate(locale),
+        )
+    }
 
     val rows = listOf(
         Triple(R.string.review_language, stringResource(if (language == AppLanguage.Urdu) R.string.language_urdu else R.string.language_english), OnboardingPage.Language),

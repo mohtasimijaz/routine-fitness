@@ -88,6 +88,7 @@ fun OnboardingFlow(
     val startDate = if (startFresh || savedProfile == null) LocalDate.now() else savedProfile.startDate
 
     fun goTo(target: OnboardingPage) {
+        draft = draft.visiting(target)
         page = target
     }
 
