@@ -55,7 +55,7 @@ data class Exercise(
     val id: String,
     /** Number in the approved content list. */
     val number: Int,
-    @StringRes val nameRes: Int,
+    @param:StringRes val nameRes: Int,
     val movement: Movement,
     val muscles: Set<Muscle>,
     val gear: Gear,
@@ -92,7 +92,7 @@ enum class MealKind { Veg, Egg, Meat }
 data class Meal(
     /** Stable key ("b1", "l12"…), saved in plans. Never change it. */
     val id: String,
-    @StringRes val nameRes: Int,
+    @param:StringRes val nameRes: Int,
     val slot: MealSlot,
     val cuisine: Cuisine,
     val kind: MealKind,
