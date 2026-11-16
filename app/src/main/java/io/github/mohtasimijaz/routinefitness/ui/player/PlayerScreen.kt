@@ -87,6 +87,7 @@ fun PlayerScreen(
     weightUnit: WeightUnit,
     soundOn: Boolean,
     onToggleSound: () -> Unit,
+    onOpenExercise: (String) -> Unit,
     onExit: () -> Unit,
 ) {
     val workout = plan?.day(date)?.workout
@@ -150,6 +151,7 @@ fun PlayerScreen(
                 weightUnit = weightUnit,
                 soundOn = soundOn,
                 onToggleSound = onToggleSound,
+                onOpenExercise = onOpenExercise,
                 onEnd = { confirmEnd = true },
             )
         }
@@ -186,6 +188,7 @@ private fun ColumnScope.PlayerView(
     weightUnit: WeightUnit,
     soundOn: Boolean,
     onToggleSound: () -> Unit,
+    onOpenExercise: (String) -> Unit,
     onEnd: () -> Unit,
 ) {
     val colors = RoutineFitnessTheme.colors
@@ -263,7 +266,7 @@ private fun ColumnScope.PlayerView(
             .padding(horizontal = ScreenHorizontalPadding),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        PictureCard(item)
+        PictureCard(item, onHowTo = { onOpenExercise(item.exercise.id) })
 
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
@@ -294,7 +297,7 @@ private fun ColumnScope.PlayerView(
 
 /** The exercise's moving picture on its soft green card. */
 @Composable
-private fun PictureCard(item: PlayerItem) {
+private fun PictureCard(item: PlayerItem, onHowTo: () -> Unit) {
     val colors = RoutineFitnessTheme.colors
     Box(
         modifier = Modifier
@@ -318,6 +321,16 @@ private fun PictureCard(item: PlayerItem) {
                 .align(Alignment.TopStart)
                 .padding(14.dp),
         )
+        TextButton(
+            onClick = onHowTo,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(6.dp),
+        ) {
+            Text(stringResource(R.string.action_how_to), style = MaterialTheme.typography.labelLarge, color = colors.primaryInk)
+            Spacer(Modifier.width(4.dp))
+            Icon(imageVector = RfIcons.ChevronForward, contentDescription = null, tint = colors.primaryInk, modifier = Modifier.size(16.dp))
+        }
     }
 }
 

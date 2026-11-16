@@ -41,6 +41,7 @@ import io.github.mohtasimijaz.routinefitness.R
 import io.github.mohtasimijaz.routinefitness.data.log.AppDatabase
 import io.github.mohtasimijaz.routinefitness.data.log.WorkoutSession
 import io.github.mohtasimijaz.routinefitness.ui.player.PlayerScreen
+import io.github.mohtasimijaz.routinefitness.ui.screens.ExerciseScreen
 import io.github.mohtasimijaz.routinefitness.data.profile.UserProfile
 import io.github.mohtasimijaz.routinefitness.data.settings.AppSettings
 import io.github.mohtasimijaz.routinefitness.data.settings.ThemeMode
@@ -69,6 +70,9 @@ private object Routes {
     const val NEW_PLAN = "new_plan"
     const val WORKOUT = "workout/{day}"
     const val PLAYER = "player/{day}"
+    const val EXERCISE = "exercise/{id}"
+
+    fun exercise(id: String) = "exercise/$id"
 
     fun player(date: LocalDate) = "player/${date.toEpochDay()}"
 
@@ -195,6 +199,13 @@ fun RoutineFitnessApp(
                     date = date,
                     session = sessionFor(date),
                     onStart = { startWorkout(date) },
+                    onOpenExercise = { id -> navController.navigate(Routes.exercise(id)) },
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            composable(Routes.EXERCISE) { entry ->
+                ExerciseScreen(
+                    exerciseId = entry.arguments?.getString("id").orEmpty(),
                     onBack = { navController.popBackStack() },
                 )
             }
@@ -210,6 +221,7 @@ fun RoutineFitnessApp(
                     weightUnit = profile.weightUnit,
                     soundOn = settings.workoutSound,
                     onToggleSound = { onWorkoutSoundChange(!settings.workoutSound) },
+                    onOpenExercise = { id -> navController.navigate(Routes.exercise(id)) },
                     onExit = {
                         // Back to Today, whichever screen the workout was started from.
                         navController.navigate(Routes.TODAY) {

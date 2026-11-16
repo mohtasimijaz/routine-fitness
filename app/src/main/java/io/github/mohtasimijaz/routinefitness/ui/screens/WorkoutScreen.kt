@@ -1,5 +1,6 @@
 package io.github.mohtasimijaz.routinefitness.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -50,6 +52,7 @@ fun WorkoutScreen(
     date: LocalDate,
     session: WorkoutSession?,
     onStart: () -> Unit,
+    onOpenExercise: (String) -> Unit,
     onBack: () -> Unit,
 ) {
     val colors = RoutineFitnessTheme.colors
@@ -114,12 +117,12 @@ fun WorkoutScreen(
                         )
                     }
 
-                    ExerciseSection(stringResource(R.string.workout_warm_up), workout.warmUp, showDetails = false)
-                    ExerciseSection(stringResource(R.string.workout_main), workout.main, showDetails = true)
+                    ExerciseSection(stringResource(R.string.workout_warm_up), workout.warmUp, showDetails = false, onOpenExercise)
+                    ExerciseSection(stringResource(R.string.workout_main), workout.main, showDetails = true, onOpenExercise)
                     workout.finisher?.let {
-                        ExerciseSection(stringResource(R.string.plan_finisher), listOf(it), showDetails = false)
+                        ExerciseSection(stringResource(R.string.plan_finisher), listOf(it), showDetails = false, onOpenExercise)
                     }
-                    ExerciseSection(stringResource(R.string.workout_stretch), workout.stretches, showDetails = false)
+                    ExerciseSection(stringResource(R.string.workout_stretch), workout.stretches, showDetails = false, onOpenExercise)
                 }
             }
         }
@@ -152,7 +155,12 @@ fun WorkoutScreen(
 }
 
 @Composable
-private fun ExerciseSection(title: String, items: List<PlannedExercise>, showDetails: Boolean) {
+private fun ExerciseSection(
+    title: String,
+    items: List<PlannedExercise>,
+    showDetails: Boolean,
+    onOpenExercise: (String) -> Unit,
+) {
     if (items.isEmpty()) return
     val colors = RoutineFitnessTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -160,18 +168,19 @@ private fun ExerciseSection(title: String, items: List<PlannedExercise>, showDet
         RfCard {
             items.forEachIndexed { index, planned ->
                 if (index > 0) HorizontalDivider(color = colors.line)
-                ExerciseRow(planned = planned, showDetails = showDetails)
+                ExerciseRow(planned = planned, showDetails = showDetails, onClick = { onOpenExercise(planned.exercise.id) })
             }
         }
     }
 }
 
 @Composable
-private fun ExerciseRow(planned: PlannedExercise, showDetails: Boolean) {
+private fun ExerciseRow(planned: PlannedExercise, showDetails: Boolean, onClick: () -> Unit) {
     val colors = RoutineFitnessTheme.colors
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onClick)
             .heightIn(min = 56.dp)
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
