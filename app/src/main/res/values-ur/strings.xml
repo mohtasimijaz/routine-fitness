@@ -383,6 +383,8 @@
 
     <!-- No plan (after Delete plan) -->
     <string name="no_plan_title">ابھی کوئی پلان نہیں</string>
-    <string name="no_plan_body">آپ کا نام، جسم کی تفصیلات اور وزن کا لاگ محفوظ ہیں۔ ایک منٹ میں نیا پلان بنائیں: بس جوابات دیکھیں اور شروع کریں۔</string>
+    <string name="no_plan_body">آپ کا نام، جسم کی تفصیلات اور وزن کا لاگ محفوظ ہیں۔ نیا پلان بنانے کے لیے اپنا مقصد، ورزش کے دن اور کھانا چنیں۔</string>
     <string name="action_create_new_plan">نیا پلان بنائیں</string>
+    <string name="settings_no_plan_body">اس وقت آپ کا کوئی پلان نہیں۔ آپ کا نام اور جسم کی تفصیلات محفوظ ہیں۔</string>
+    <string name="review_body_missing">آپ کی تفصیلات بھری ہوئی ہیں۔ ہر خالی جواب پر ٹیپ کر کے اسے چنیں، پھر اپنا پلان بنائیں۔</string>
 </resources>

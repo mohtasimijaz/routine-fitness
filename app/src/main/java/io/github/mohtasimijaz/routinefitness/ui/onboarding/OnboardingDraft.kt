@@ -182,6 +182,22 @@ data class OnboardingDraft(
         startDate = startDate,
     )
 
+    /**
+     * For a new plan after "Delete plan": keeps who the person is (name, sex, age,
+     * height, weight and their units) and clears every plan choice, which they pick again.
+     */
+    fun forNewPlan(): OnboardingDraft = OnboardingDraft(
+        name = name,
+        sex = sex,
+        ageText = ageText,
+        heightUnit = heightUnit,
+        heightCmText = heightCmText,
+        heightFeetText = heightFeetText,
+        heightInchesText = heightInchesText,
+        weightUnit = weightUnit,
+        weightText = weightText,
+    )
+
     companion object {
 
         /** Prefills the setup screens with saved answers, for "Change your answers". */

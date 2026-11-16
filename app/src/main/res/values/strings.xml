@@ -386,7 +386,9 @@
     <string name="delete_plan_confirm">Delete</string>
 
     <!-- No plan (after Delete plan) -->
-    <string name="no_plan_title">No plan right now</string>
-    <string name="no_plan_body">Your name, body details and weight log are saved. Make a new plan in a minute: just check your answers and go.</string>
+    <string name="no_plan_title">No plan yet</string>
+    <string name="no_plan_body">Your name, body details and weight log are saved. Choose your goal, training days and food to create a new plan.</string>
     <string name="action_create_new_plan">Create a new plan</string>
+    <string name="settings_no_plan_body">You don\'t have a plan at the moment. Your name and body details are saved.</string>
+    <string name="review_body_missing">Your details are filled in. Tap each missing answer to choose it, then create your plan.</string>
 </resources>

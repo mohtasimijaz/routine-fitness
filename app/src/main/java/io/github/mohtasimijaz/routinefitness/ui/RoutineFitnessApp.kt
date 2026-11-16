@@ -411,6 +411,8 @@ fun RoutineFitnessApp(
                     },
                     onCancel = { navController.popBackStack() },
                     startFresh = true,
+                    // After "Delete plan" only the person's details carry over; plan choices are picked again.
+                    personalDetailsOnly = !hasPlan,
                 )
             }
         }

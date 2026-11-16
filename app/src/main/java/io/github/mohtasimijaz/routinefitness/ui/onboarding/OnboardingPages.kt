@@ -1077,7 +1077,9 @@ private fun ReviewPage(
         Triple(R.string.review_reminder, reminder, OnboardingPage.Reminder),
     )
 
-    QuestionPage(title = stringResource(R.string.review_title), subtitle = stringResource(R.string.review_body)) {
+    // With answers still missing (a new plan after "Delete plan"), say what to do.
+    val reviewBody = if (draft.isComplete(OnboardingPage.Review)) R.string.review_body else R.string.review_body_missing
+    QuestionPage(title = stringResource(R.string.review_title), subtitle = stringResource(reviewBody)) {
         RfCard {
             rows.forEachIndexed { index, (labelRes, value, target) ->
                 if (index > 0) HorizontalDivider(color = colors.line)

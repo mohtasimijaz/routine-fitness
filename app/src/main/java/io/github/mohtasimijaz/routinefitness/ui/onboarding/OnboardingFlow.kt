@@ -69,9 +69,16 @@ fun OnboardingFlow(
     modifier: Modifier = Modifier,
     onCancel: () -> Unit = {},
     startFresh: Boolean = false,
+    /** After "Delete plan": keep the person's details, clear the plan choices to pick again. */
+    personalDetailsOnly: Boolean = false,
 ) {
     val isEditing = savedProfile != null
-    var draft by rememberSaveable { mutableStateOf(savedProfile?.let(OnboardingDraft::from) ?: OnboardingDraft()) }
+    var draft by rememberSaveable {
+        mutableStateOf(
+            savedProfile?.let { OnboardingDraft.from(it).let { draft -> if (personalDetailsOnly) draft.forNewPlan() else draft } }
+                ?: OnboardingDraft(),
+        )
+    }
     var page by rememberSaveable { mutableStateOf(if (isEditing) OnboardingPage.Review else OnboardingPage.Welcome) }
     // True while the user is changing one answer from the review page:
     // Continue and Back then return straight to the review page.

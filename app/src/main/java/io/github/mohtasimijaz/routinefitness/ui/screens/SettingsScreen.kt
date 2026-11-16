@@ -89,29 +89,40 @@ fun SettingsScreen(
             )
         }
 
+        // Plan options only make sense while there is a plan; without one, offer to create it.
+        val hasPlan = profile?.planActive == true
         SettingsSection(icon = RfIcons.Person, title = stringResource(R.string.settings_profile)) {
-            LinkRow(
-                title = stringResource(R.string.settings_change_answers),
-                body = stringResource(R.string.settings_change_answers_body),
-                onClick = onChangeAnswers,
-            )
-            HorizontalDivider(color = colors.line)
-            LinkRow(
-                title = stringResource(R.string.settings_new_plan),
-                body = stringResource(R.string.settings_new_plan_body),
-                onClick = onNewPlan,
-            )
-            HorizontalDivider(color = colors.line)
-            LinkRow(
-                title = stringResource(R.string.settings_delete_plan),
-                body = stringResource(R.string.settings_delete_plan_body),
-                onClick = { confirmDelete = true },
-                danger = true,
-            )
+            if (hasPlan) {
+                LinkRow(
+                    title = stringResource(R.string.settings_change_answers),
+                    body = stringResource(R.string.settings_change_answers_body),
+                    onClick = onChangeAnswers,
+                )
+                HorizontalDivider(color = colors.line)
+                LinkRow(
+                    title = stringResource(R.string.settings_new_plan),
+                    body = stringResource(R.string.settings_new_plan_body),
+                    onClick = onNewPlan,
+                )
+                HorizontalDivider(color = colors.line)
+                LinkRow(
+                    title = stringResource(R.string.settings_delete_plan),
+                    body = stringResource(R.string.settings_delete_plan_body),
+                    onClick = { confirmDelete = true },
+                    danger = true,
+                )
+            } else {
+                LinkRow(
+                    title = stringResource(R.string.action_create_new_plan),
+                    body = stringResource(R.string.settings_no_plan_body),
+                    onClick = onNewPlan,
+                )
+            }
         }
 
         if (profile != null) {
-            ReminderSettings(profile, onUpdateProfile, onReminderTurnedOn)
+            // The reminder belongs to a plan, so it is hidden while there is none.
+            if (hasPlan) ReminderSettings(profile, onUpdateProfile, onReminderTurnedOn)
             UnitSettings(profile, onUpdateProfile)
         }
 

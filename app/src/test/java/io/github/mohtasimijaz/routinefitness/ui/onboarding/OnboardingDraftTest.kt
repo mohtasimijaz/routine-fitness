@@ -121,6 +121,28 @@ class OnboardingDraftTest {
     }
 
     @Test
+    fun `a new plan after delete keeps the person and clears the plan choices`() {
+        val fresh = complete.copy(weightUnit = WeightUnit.Lb).withWeightUnit(WeightUnit.Lb).forNewPlan()
+        // Kept: name, sex, age, height, weight and their units.
+        assertEquals(complete.name, fresh.name)
+        assertEquals(Sex.Male, fresh.sex)
+        assertEquals("30", fresh.ageText)
+        assertEquals("175", fresh.heightCmText)
+        assertEquals(WeightUnit.Lb, fresh.weightUnit)
+        assertTrue(fresh.isComplete(OnboardingPage.Body))
+        // Cleared: everything about the plan.
+        assertNull(fresh.goal)
+        assertNull(fresh.level)
+        assertNull(fresh.place)
+        assertTrue(fresh.equipment.isEmpty())
+        assertTrue(fresh.trainingDays.isEmpty())
+        assertNull(fresh.dietType)
+        assertNull(fresh.foodStyle)
+        // So the plan can't be created until the missing answers are chosen.
+        assertFalse(fresh.isComplete(OnboardingPage.Review))
+    }
+
+    @Test
     fun `there are 11 numbered steps`() {
         assertEquals(11, OnboardingPage.STEP_COUNT)
         assertEquals(10, OnboardingPage.PlanLength.stepNumber)
