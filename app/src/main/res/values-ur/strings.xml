@@ -11,8 +11,6 @@
     <string name="greeting_morning">صبح بخیر</string>
     <string name="greeting_afternoon">سہ پہر بخیر</string>
     <string name="greeting_evening">شام بخیر</string>
-    <string name="today_empty_title">آئیے آپ کا روٹین بنائیں</string>
-    <string name="today_empty_body">چند سوالوں کے جواب دیں، اور روٹین فٹنس ہر دن کے لیے آپ کی ورزش اور کھانوں کا پلان بنا دے گا۔</string>
 
     <!-- Plan -->
     <string name="plan_title">آپ کا پلان</string>
@@ -37,7 +35,170 @@
     <string name="theme_light">روشن</string>
     <string name="theme_dark">گہرا</string>
 
+    <string name="greeting_with_name">%1$s، %2$s</string>
+    <string name="today_ready_title">آپ کے جوابات محفوظ ہو گئے</string>
+    <string name="today_ready_body">آپ کی روزانہ کی ورزش اور کھانے یہاں نظر آئیں گے۔</string>
+    <string name="settings_profile">آپ کی پروفائل</string>
+    <string name="settings_change_answers">اپنے جوابات بدلیں</string>
+    <string name="settings_change_answers_body">مقصد، جسم، ورزش کے دن، غذا اور پلان کی مدت</string>
+
     <!-- Accessibility labels -->
     <string name="cd_settings">ترتیبات</string>
     <string name="cd_back">واپس</string>
+    <string name="cd_change_language">زبان بدلیں</string>
+    <string name="cd_fewer_weeks">کم ہفتے</string>
+    <string name="cd_more_weeks">زیادہ ہفتے</string>
+
+    <!-- Onboarding: shared -->
+    <string name="onboarding_step_of">مرحلہ %1$d از %2$d</string>
+    <string name="onboarding_review_label">آخری جائزہ</string>
+    <string name="onboarding_section_about">آپ کے بارے میں</string>
+    <string name="onboarding_section_training">ورزش</string>
+    <string name="onboarding_section_food">غذا</string>
+    <string name="onboarding_section_plan">آپ کا پلان</string>
+    <string name="action_continue">جاری رکھیں</string>
+    <string name="action_skip">چھوڑ دیں</string>
+    <string name="action_done">ہو گیا</string>
+    <string name="action_get_started">شروع کریں</string>
+    <string name="action_create_plan">میرا پلان بنائیں</string>
+    <string name="action_save_changes">تبدیلیاں محفوظ کریں</string>
+
+    <!-- Onboarding: welcome -->
+    <string name="welcome_title">آپ کا روٹین، آپ کے لیے تیار</string>
+    <string name="welcome_body">آپ کے مقصد، آپ کی غذا اور آپ کے ہفتے کے مطابق ورزش اور کھانے۔</string>
+    <string name="welcome_point_workouts_title">گھر یا جم کے لیے ورزش</string>
+    <string name="welcome_point_workouts_body">آپ کے مقصد، لیول اور سامان کے مطابق۔</string>
+    <string name="welcome_point_meals_title">وہ کھانے جو آپ واقعی کھاتے ہیں</string>
+    <string name="welcome_point_meals_body">پاکستانی، انٹرنیشنل یا دونوں، سبزی یا گوشت والے۔</string>
+    <string name="welcome_point_length_title">جتنا لمبا آپ چاہیں، اتنا پلان</string>
+    <string name="welcome_point_length_body">ایک ہفتے سے پورے سال تک، دن بہ دن۔</string>
+
+    <!-- Onboarding: questions -->
+    <string name="language_title">اپنی زبان منتخب کریں</string>
+    <string name="language_body">آپ اسے کسی بھی وقت ترتیبات میں بدل سکتے ہیں۔</string>
+
+    <string name="name_title">ہم آپ کو کس نام سے پکاریں؟</string>
+    <string name="name_body">اختیاری۔ ہم اسے آپ کو خوش آمدید کہنے کے لیے استعمال کریں گے۔</string>
+    <string name="name_placeholder">آپ کا نام</string>
+
+    <string name="body_title">آپ کے بارے میں</string>
+    <string name="body_body">یہ صرف آپ کی روزانہ کیلوریز کے حساب کے لیے ہے۔ یہ معلومات آپ کے فون سے باہر نہیں جاتی۔</string>
+    <string name="body_sex">جنس</string>
+    <string name="sex_male">مرد</string>
+    <string name="sex_female">عورت</string>
+    <string name="body_age">عمر (سال)</string>
+    <string name="body_height">قد</string>
+    <string name="body_weight">وزن</string>
+    <string name="error_age">%1$d سے %2$d سال کے درمیان عمر درج کریں۔</string>
+    <string name="error_height_cm">%1$d سے %2$d سینٹی میٹر کے درمیان قد درج کریں۔</string>
+    <string name="error_height_ft">4 فٹ سے 7 فٹ 6 انچ کے درمیان قد درج کریں (انچ 0 سے 11)۔</string>
+    <string name="error_weight">%1$d سے %2$d %3$s کے درمیان وزن درج کریں۔</string>
+
+    <string name="goal_title">آپ کا سب سے بڑا مقصد کیا ہے؟</string>
+    <string name="goal_body">اسی سے آپ کی کیلوریز اور ورزش کا انداز طے ہوگا۔</string>
+    <string name="goal_lose_weight">وزن کم کرنا</string>
+    <string name="goal_lose_weight_desc">کیلوریز میں ہلکی کمی کے ساتھ چربی گھٹائیں۔</string>
+    <string name="goal_build_muscle">مسلز بنانا</string>
+    <string name="goal_build_muscle_desc">کیلوریز میں تھوڑے اضافے کے ساتھ طاقت بڑھائیں۔</string>
+    <string name="goal_stay_fit">فٹ رہنا</string>
+    <string name="goal_stay_fit_desc">وزن برقرار رکھیں اور چاق و چوبند محسوس کریں۔</string>
+
+    <string name="level_title">اس وقت آپ کتنے فٹ ہیں؟</string>
+    <string name="level_body">سچ بتائیں۔ آپ کا پلان ہر ہفتے تھوڑا مشکل ہوتا جائے گا۔</string>
+    <string name="level_beginner">ابتدائی</string>
+    <string name="level_beginner_desc">ورزش میں نئے ہیں، یا لمبے وقفے کے بعد واپس آئے ہیں۔</string>
+    <string name="level_intermediate">درمیانہ</string>
+    <string name="level_intermediate_desc">کبھی کبھار ورزش کرتے ہیں اور بنیادی باتیں جانتے ہیں۔</string>
+    <string name="level_advanced">ماہر</string>
+    <string name="level_advanced_desc">باقاعدگی سے ورزش کرتے ہیں اور اصل چیلنج چاہتے ہیں۔</string>
+
+    <string name="place_title">آپ ورزش کہاں کریں گے؟</string>
+    <string name="place_body">ہم صرف وہی ورزشیں چنیں گے جو آپ وہاں کر سکیں۔</string>
+    <string name="place_home">گھر</string>
+    <string name="place_home_desc">اپنے جسمانی وزن اور سادہ سامان کے ساتھ۔</string>
+    <string name="place_gym">جم</string>
+    <string name="place_gym_desc">مشینیں، باربل اور ڈمبل۔</string>
+    <string name="place_both">دونوں</string>
+    <string name="place_both_desc">کچھ دن گھر پر، کچھ دن جم میں۔</string>
+    <string name="equipment_title">گھر میں آپ کے پاس کیا ہے؟</string>
+    <string name="equipment_dumbbells">ڈمبل</string>
+    <string name="equipment_band">ریزسٹنس بینڈ</string>
+    <string name="equipment_pull_up_bar">پل اپ بار</string>
+    <string name="equipment_none_note">کچھ بھی نہیں؟ کوئی بات نہیں۔ گھر کی ورزشیں آپ کے جسمانی وزن سے ہوں گی۔</string>
+
+    <string name="days_title">آپ کن دنوں ورزش کریں گے؟</string>
+    <string name="days_body">3 سے 6 دن چنیں۔ آرام کے دنوں میں ہی مسلز بحال ہوتے اور بڑھتے ہیں۔</string>
+    <plurals name="days_per_week">
+        <item quantity="one">ہفتے میں %d دن</item>
+        <item quantity="other">ہفتے میں %d دن</item>
+    </plurals>
+    <string name="days_too_few">کم از کم 3 دن چنیں۔</string>
+    <string name="days_too_many">کم از کم 1 دن آرام کے لیے چھوڑیں۔</string>
+    <string name="days_suggested">ہم نے آپ کے لیول کے مطابق دن تجویز کیے ہیں۔ چاہیں تو بدل لیں۔</string>
+
+    <string name="diet_type_title">آپ کیا کھاتے ہیں؟</string>
+    <string name="diet_type_body">آپ کے کھانوں میں صرف وہی چیزیں ہوں گی جو آپ کے لیے موزوں ہیں۔</string>
+    <string name="diet_veg">سبزی خور</string>
+    <string name="diet_veg_desc">گوشت، مرغی، مچھلی یا انڈا نہیں۔</string>
+    <string name="diet_veg_eggs">سبزی خور + انڈا</string>
+    <string name="diet_veg_eggs_desc">سبزی خور، ساتھ میں انڈا بھی۔</string>
+    <string name="diet_non_veg">گوشت خور</string>
+    <string name="diet_non_veg_desc">مرغی، بیف، مٹن، مچھلی اور انڈا۔</string>
+
+    <string name="food_title">آپ کو کون سا کھانا پسند ہے؟</string>
+    <string name="food_body">کھانے بدلتے رہیں گے، اس لیے آپ ہر روز ایک جیسا نہیں کھائیں گے۔</string>
+    <string name="food_pakistani">پاکستانی</string>
+    <string name="food_pakistani_desc">دال، سبزی، کڑاہی، پراٹھا، ہلکے انداز میں۔</string>
+    <string name="food_international">انٹرنیشنل</string>
+    <string name="food_international_desc">اوٹس، سلاد، پاستا، اسٹر فرائی اور بہت کچھ۔</string>
+    <string name="food_mixed">دونوں کا ملاپ</string>
+    <string name="food_mixed_desc">پورے ہفتے دونوں کا بہترین امتزاج۔</string>
+
+    <string name="plan_length_title">آپ کا پلان کتنا لمبا ہو؟</string>
+    <string name="plan_length_body">1 سے 52 ہفتوں تک کوئی بھی مدت چنیں۔ پوری مدت کی ہر ورزش اور ہر کھانا پہلے سے طے ہوگا۔</string>
+    <plurals name="weeks_unit">
+        <item quantity="one">ہفتہ</item>
+        <item quantity="other">ہفتے</item>
+    </plurals>
+    <string name="plan_length_summary">%1$d دن · اختتام %2$s</string>
+    <string name="plan_length_popular">مقبول انتخاب</string>
+    <string name="plan_tip_short_title">مختصر پلان، مسلسل ترقی</string>
+    <string name="plan_tip_short_body">ہر ہفتہ تھوڑا مشکل ہوگا۔ اتنے مختصر پلان میں آرام والے ہفتے کی ضرورت نہیں۔</string>
+    <string name="plan_tip_long_title">ہر ہفتے تھوڑا مشکل</string>
+    <plurals name="plan_tip_long_body">
+        <item quantity="one">ریپس اور سیٹس آہستہ آہستہ بڑھیں گے۔ ہر چوتھا ہفتہ ہلکا ہوگا تاکہ جسم بحال ہو سکے (اس پلان میں %d آرام والا ہفتہ)۔</item>
+        <item quantity="other">ریپس اور سیٹس آہستہ آہستہ بڑھیں گے۔ ہر چوتھا ہفتہ ہلکا ہوگا تاکہ جسم بحال ہو سکے (اس پلان میں %d آرام والے ہفتے)۔</item>
+    </plurals>
+
+    <string name="reminder_title">ہم آپ کو کب یاد دلائیں؟</string>
+    <string name="reminder_body">روزانہ ایک ہلکی سی یاد دہانی تاکہ آپ کا تسلسل نہ ٹوٹے۔ آپ اسے کسی بھی وقت بند کر سکتے ہیں۔</string>
+    <string name="reminder_toggle">روزانہ یاد دہانی</string>
+
+    <!-- Onboarding: review -->
+    <string name="review_title">اپنے جوابات دیکھ لیں</string>
+    <string name="review_body">کوئی بھی جواب بدلنے کے لیے اس پر ٹیپ کریں۔</string>
+    <string name="review_language">زبان</string>
+    <string name="review_name">نام</string>
+    <string name="review_about">آپ کے بارے میں</string>
+    <string name="review_goal">مقصد</string>
+    <string name="review_level">لیول</string>
+    <string name="review_place">ورزش کی جگہ</string>
+    <string name="review_days">ورزش کے دن</string>
+    <string name="review_diet">غذا</string>
+    <string name="review_food">کھانے کا انداز</string>
+    <string name="review_plan_length">پلان کی مدت</string>
+    <string name="review_reminder">یاد دہانی</string>
+    <string name="review_not_set">شامل نہیں کیا</string>
+    <string name="review_no_equipment">کوئی سامان نہیں</string>
+    <string name="review_reminder_off">بند</string>
+    <plurals name="age_years">
+        <item quantity="one">%d سال</item>
+        <item quantity="other">%d سال</item>
+    </plurals>
+    <plurals name="weeks_count">
+        <item quantity="one">%d ہفتہ</item>
+        <item quantity="other">%d ہفتے</item>
+    </plurals>
+    <string name="review_plan_ends">%1$s · اختتام %2$s</string>
+    <string name="review_disclaimer">روٹین فٹنس عام فٹنس اور غذا کی رہنمائی دیتا ہے، طبی مشورہ نہیں۔ اگر آپ کو کوئی بیماری ہے، آپ حاملہ ہیں یا کوئی دوا لیتے ہیں تو پہلے ڈاکٹر سے مشورہ کریں۔</string>
 </resources>

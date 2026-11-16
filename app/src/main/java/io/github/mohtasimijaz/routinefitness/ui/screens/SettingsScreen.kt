@@ -1,5 +1,6 @@
 package io.github.mohtasimijaz.routinefitness.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -45,6 +46,7 @@ fun SettingsScreen(
     settings: AppSettings,
     onLanguageChange: (AppLanguage) -> Unit,
     onThemeModeChange: (ThemeMode) -> Unit,
+    onChangeAnswers: () -> Unit,
     onBack: () -> Unit,
 ) {
     val colors = RoutineFitnessTheme.colors
@@ -70,6 +72,14 @@ fun SettingsScreen(
                 style = MaterialTheme.typography.headlineSmall,
                 color = colors.ink,
                 modifier = Modifier.semantics { heading() },
+            )
+        }
+
+        SettingsSection(icon = RfIcons.Person, title = stringResource(R.string.settings_profile)) {
+            LinkRow(
+                title = stringResource(R.string.settings_change_answers),
+                body = stringResource(R.string.settings_change_answers_body),
+                onClick = onChangeAnswers,
             )
         }
 
@@ -133,6 +143,32 @@ private fun SettingsSection(
         RfCard {
             Column(modifier = Modifier.selectableGroup()) { options() }
         }
+    }
+}
+
+/** A row that opens another screen. */
+@Composable
+private fun LinkRow(title: String, body: String, onClick: () -> Unit) {
+    val colors = RoutineFitnessTheme.colors
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(start = 18.dp, end = 14.dp, top = 10.dp, bottom = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(text = title, style = MaterialTheme.typography.titleSmall, color = colors.ink)
+            Text(text = body, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)
+        }
+        Icon(
+            imageVector = RfIcons.ChevronForward,
+            contentDescription = null,
+            tint = colors.inkSecondary,
+            modifier = Modifier.size(20.dp),
+        )
     }
 }
 

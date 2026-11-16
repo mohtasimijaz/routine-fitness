@@ -5,6 +5,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
@@ -29,10 +30,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import io.github.mohtasimijaz.routinefitness.R
+import io.github.mohtasimijaz.routinefitness.data.profile.UserProfile
 import io.github.mohtasimijaz.routinefitness.data.settings.AppSettings
 import io.github.mohtasimijaz.routinefitness.data.settings.ThemeMode
 import io.github.mohtasimijaz.routinefitness.i18n.AppLanguage
 import io.github.mohtasimijaz.routinefitness.ui.icons.RfIcons
+import io.github.mohtasimijaz.routinefitness.ui.onboarding.OnboardingFlow
 import io.github.mohtasimijaz.routinefitness.ui.screens.DietScreen
 import io.github.mohtasimijaz.routinefitness.ui.screens.PlanScreen
 import io.github.mohtasimijaz.routinefitness.ui.screens.ProgressScreen
@@ -47,6 +50,7 @@ private object Routes {
     const val DIET = "diet"
     const val PROGRESS = "progress"
     const val SETTINGS = "settings"
+    const val EDIT_PROFILE = "edit_profile"
 }
 
 /** The four tabs in the bottom menu, in display order. */
@@ -60,9 +64,22 @@ private enum class Tab(val route: String, @StringRes val label: Int, val icon: I
 @Composable
 fun RoutineFitnessApp(
     settings: AppSettings,
+    profile: UserProfile?,
     onLanguageChange: (AppLanguage) -> Unit,
     onThemeModeChange: (ThemeMode) -> Unit,
+    onSaveProfile: (UserProfile) -> Unit,
 ) {
+    // First launch: setup questions before anything else.
+    if (profile == null) {
+        OnboardingFlow(
+            savedProfile = null,
+            language = settings.language,
+            onLanguageChange = onLanguageChange,
+            onFinish = onSaveProfile,
+        )
+        return
+    }
+
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
@@ -91,14 +108,19 @@ fun RoutineFitnessApp(
             startDestination = Routes.TODAY,
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding),
+                .padding(innerPadding)
+                // Screens inside only add the insets left over (e.g. the keyboard).
+                .consumeWindowInsets(innerPadding),
             enterTransition = { fadeIn(tween(durationMillis = 220)) },
             exitTransition = { fadeOut(tween(durationMillis = 160)) },
             popEnterTransition = { fadeIn(tween(durationMillis = 220)) },
             popExitTransition = { fadeOut(tween(durationMillis = 160)) },
         ) {
             composable(Routes.TODAY) {
-                TodayScreen(onOpenSettings = { navController.navigate(Routes.SETTINGS) })
+                TodayScreen(
+                    name = profile.name,
+                    onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                )
             }
             composable(Routes.PLAN) { PlanScreen() }
             composable(Routes.DIET) { DietScreen() }
@@ -108,7 +130,20 @@ fun RoutineFitnessApp(
                     settings = settings,
                     onLanguageChange = onLanguageChange,
                     onThemeModeChange = onThemeModeChange,
+                    onChangeAnswers = { navController.navigate(Routes.EDIT_PROFILE) },
                     onBack = { navController.popBackStack() },
+                )
+            }
+            composable(Routes.EDIT_PROFILE) {
+                OnboardingFlow(
+                    savedProfile = profile,
+                    language = settings.language,
+                    onLanguageChange = onLanguageChange,
+                    onFinish = { updated ->
+                        onSaveProfile(updated)
+                        navController.popBackStack()
+                    },
+                    onCancel = { navController.popBackStack() },
                 )
             }
         }

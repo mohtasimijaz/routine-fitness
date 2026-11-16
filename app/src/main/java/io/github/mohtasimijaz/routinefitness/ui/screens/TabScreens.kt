@@ -50,7 +50,7 @@ private fun EmptyTab(title: String, icon: ImageVector, emptyTitle: String, empty
 }
 
 @Composable
-fun TodayScreen(onOpenSettings: () -> Unit) {
+fun TodayScreen(name: String, onOpenSettings: () -> Unit) {
     val locale = ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: Locale.getDefault()
     val now = LocalDateTime.now()
     val greeting = stringResource(
@@ -64,9 +64,11 @@ fun TodayScreen(onOpenSettings: () -> Unit) {
     val datePattern = if (locale.language == "ur") "EEEE، d MMMM" else "EEEE, d MMMM"
     val date = now.format(DateTimeFormatter.ofPattern(datePattern, locale))
 
+    val title = if (name.isBlank()) greeting else stringResource(R.string.greeting_with_name, greeting, name)
+
     TabScreenLayout {
         ScreenHeader(
-            title = greeting,
+            title = title,
             overline = date,
             action = {
                 RfIconButton(
@@ -78,8 +80,9 @@ fun TodayScreen(onOpenSettings: () -> Unit) {
         )
         EmptyStateCard(
             icon = RfIcons.Workout,
-            title = stringResource(R.string.today_empty_title),
-            body = stringResource(R.string.today_empty_body),
+            // Setup is done; the day-by-day plan arrives with the plan generator (step 6c).
+            title = stringResource(R.string.today_ready_title),
+            body = stringResource(R.string.today_ready_body),
         )
     }
 }

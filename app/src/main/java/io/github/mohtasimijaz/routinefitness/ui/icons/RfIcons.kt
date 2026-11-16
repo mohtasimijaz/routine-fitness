@@ -71,6 +71,83 @@ object RfIcons {
         strokeIcon("Workout", "M6.5 7.5v9M3.5 10v4M17.5 7.5v9M20.5 10v4M6.5 12h11")
     }
 
+    val ArrowForward: ImageVector by lazy {
+        strokeIcon("ArrowForward", "M5 12h14M13 6l6 6-6 6", strokeWidth = 2.2f, autoMirror = true)
+    }
+
+    val ChevronForward: ImageVector by lazy {
+        strokeIcon("ChevronForward", "M9.5 5.5 16 12l-6.5 6.5", strokeWidth = 2f, autoMirror = true)
+    }
+
+    val Check: ImageVector by lazy {
+        strokeIcon("Check", "M5.5 12.5l4.2 4.2L18.5 7.8", strokeWidth = 2.4f)
+    }
+
+    val Plus: ImageVector by lazy {
+        strokeIcon("Plus", "M6 12h12M12 6v12", strokeWidth = 2.2f)
+    }
+
+    val Minus: ImageVector by lazy {
+        strokeIcon("Minus", "M6 12h12", strokeWidth = 2.2f)
+    }
+
+    val Person: ImageVector by lazy {
+        strokeIcon(
+            "Person",
+            "M12 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8z",
+            "M4.5 20.5c.8-3.6 3.8-6 7.5-6s6.7 2.4 7.5 6",
+        )
+    }
+
+    val Bell: ImageVector by lazy {
+        strokeIcon("Bell", "M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z", "M10 20.5a2 2 0 0 0 4 0")
+    }
+
+    /** Goal: lose weight. */
+    val TrendDown: ImageVector by lazy {
+        strokeIcon("TrendDown", "M3.5 7.5l6 6 4-4 7 7", "M15.5 16.5h5v-5")
+    }
+
+    /** Goal: stay fit. */
+    val Heart: ImageVector by lazy {
+        strokeIcon("Heart", "M12 20.5 4.9 13.3a4.6 4.6 0 0 1 6.5-6.5l.6.6.6-.6a4.6 4.6 0 0 1 6.5 6.5z")
+    }
+
+    /** Training place: both home and gym. */
+    val Switch: ImageVector by lazy {
+        strokeIcon("Switch", "M7 4.5 3.5 8 7 11.5M3.5 8h13", "M17 12.5l3.5 3.5-3.5 3.5M20.5 16h-13")
+    }
+
+    /** Diet: vegetarian. */
+    val Leaf: ImageVector by lazy {
+        strokeIcon("Leaf", "M5 19c0-8 5.5-13.5 14.5-14.5C19 13.5 13.5 19 5 19z", "M5 19l8-8")
+    }
+
+    /** Diet: vegetarian plus eggs. */
+    val Egg: ImageVector by lazy {
+        strokeIcon("Egg", "M12 3.5c3.6 0 6.5 5.4 6.5 9.6a6.5 6.5 0 0 1-13 0C5.5 8.9 8.4 3.5 12 3.5z")
+    }
+
+    /** Diet: non-vegetarian. */
+    val Drumstick: ImageVector by lazy {
+        strokeIcon(
+            "Drumstick",
+            "M9.5 9a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0-11 0z",
+            "M11.1 12.9 6.7 17.3",
+            "M3.3 18.7a2 2 0 1 0 4 0a2 2 0 1 0-4 0z",
+        )
+    }
+
+    /** Food style: Pakistani (a handi with its lid). */
+    val Handi: ImageVector by lazy {
+        strokeIcon(
+            "Handi",
+            "M4.5 11h15c0 4.7-3.4 8.5-7.5 8.5S4.5 15.7 4.5 11z",
+            "M7 11a5 3.5 0 0 1 10 0",
+            "M12 7.5V6",
+        )
+    }
+
     private fun strokeIcon(
         name: String,
         vararg paths: String,

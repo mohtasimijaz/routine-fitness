@@ -10,6 +10,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import io.github.mohtasimijaz.routinefitness.data.profile.ProfileRepository
 import io.github.mohtasimijaz.routinefitness.data.settings.SettingsRepository
 import io.github.mohtasimijaz.routinefitness.data.settings.ThemeMode
 import io.github.mohtasimijaz.routinefitness.i18n.ProvideAppLanguage
@@ -19,12 +20,14 @@ import io.github.mohtasimijaz.routinefitness.ui.theme.RoutineFitnessTheme
 class MainActivity : ComponentActivity() {
 
     private val settingsRepository by lazy { SettingsRepository(applicationContext) }
+    private val profileRepository by lazy { ProfileRepository(applicationContext) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             val settings by settingsRepository.settings.collectAsState()
+            val profile by profileRepository.profile.collectAsState()
             val darkTheme = when (settings.themeMode) {
                 ThemeMode.System -> isSystemInDarkTheme()
                 ThemeMode.Light -> false
@@ -45,8 +48,10 @@ class MainActivity : ComponentActivity() {
                 RoutineFitnessTheme(darkTheme = darkTheme, language = settings.language) {
                     RoutineFitnessApp(
                         settings = settings,
+                        profile = profile,
                         onLanguageChange = settingsRepository::setLanguage,
                         onThemeModeChange = settingsRepository::setThemeMode,
+                        onSaveProfile = profileRepository::save,
                     )
                 }
             }

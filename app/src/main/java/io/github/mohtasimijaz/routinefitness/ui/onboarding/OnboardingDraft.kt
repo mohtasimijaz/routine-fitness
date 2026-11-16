@@ -1,0 +1,256 @@
+package io.github.mohtasimijaz.routinefitness.ui.onboarding
+
+import io.github.mohtasimijaz.routinefitness.data.profile.DietType
+import io.github.mohtasimijaz.routinefitness.data.profile.Equipment
+import io.github.mohtasimijaz.routinefitness.data.profile.FoodStyle
+import io.github.mohtasimijaz.routinefitness.data.profile.Goal
+import io.github.mohtasimijaz.routinefitness.data.profile.HeightUnit
+import io.github.mohtasimijaz.routinefitness.data.profile.Level
+import io.github.mohtasimijaz.routinefitness.data.profile.ProfileLimits
+import io.github.mohtasimijaz.routinefitness.data.profile.Sex
+import io.github.mohtasimijaz.routinefitness.data.profile.TrainingPlace
+import io.github.mohtasimijaz.routinefitness.data.profile.Units
+import io.github.mohtasimijaz.routinefitness.data.profile.UserProfile
+import io.github.mohtasimijaz.routinefitness.data.profile.WeightUnit
+import java.io.Serializable
+import java.math.RoundingMode
+import java.time.DayOfWeek
+import java.time.LocalDate
+import java.time.LocalTime
+import kotlin.math.roundToInt
+
+/** The pages of the setup flow, in order. */
+enum class OnboardingPage {
+    Welcome, Language, Name, Body, Goal, Level, Place, Days, Diet, Food, PlanLength, Reminder, Review;
+
+    /** "Step N of 11" number, or null for the welcome and review pages. */
+    val stepNumber: Int? get() = if (this == Welcome || this == Review) null else ordinal
+
+    companion object {
+        val STEP_COUNT = entries.count { it.stepNumber != null }
+    }
+}
+
+/**
+ * Answers while the user is still going through setup. Number fields are kept
+ * as the text the user typed, so half-typed values are never lost or "corrected".
+ * Serializable so the answers survive screen rotation and the app being closed by Android.
+ */
+data class OnboardingDraft(
+    val name: String = "",
+    val sex: Sex? = null,
+    val ageText: String = "",
+    val heightUnit: HeightUnit = HeightUnit.Cm,
+    val heightCmText: String = "",
+    val heightFeetText: String = "",
+    val heightInchesText: String = "",
+    val weightUnit: WeightUnit = WeightUnit.Kg,
+    val weightText: String = "",
+    val goal: Goal? = null,
+    val level: Level? = null,
+    val place: TrainingPlace? = null,
+    val equipment: Set<Equipment> = emptySet(),
+    val trainingDays: Set<DayOfWeek> = emptySet(),
+    /** True once the user changed the training days themselves (stop suggesting). */
+    val daysChosenByUser: Boolean = false,
+    val dietType: DietType? = null,
+    val foodStyle: FoodStyle? = null,
+    val planWeeks: Int = 12,
+    val remindersOn: Boolean = true,
+    val reminderMinuteOfDay: Int = 7 * 60,
+) : Serializable {
+
+    // ---- Parsed values (null while empty or out of the safe range) ----
+
+    val ageYears: Int? get() = ageText.toIntOrNull()?.takeIf { it in ProfileLimits.AGE_YEARS }
+
+    val heightCm: Double?
+        get() = when (heightUnit) {
+            HeightUnit.Cm -> heightCmText.toDoubleOrNull()
+                ?.takeIf { it >= ProfileLimits.HEIGHT_CM.first && it <= ProfileLimits.HEIGHT_CM.last }
+            HeightUnit.FeetInches -> totalInches
+                ?.takeIf { it >= ProfileLimits.HEIGHT_INCHES.first && it <= ProfileLimits.HEIGHT_INCHES.last }
+                ?.let { it * Units.CM_PER_INCH }
+        }
+
+    val weightKg: Double?
+        get() {
+            val value = weightText.toDoubleOrNull() ?: return null
+            return when (weightUnit) {
+                WeightUnit.Kg -> value.takeIf { it >= ProfileLimits.WEIGHT_KG.first && it <= ProfileLimits.WEIGHT_KG.last }
+                WeightUnit.Lb -> value.takeIf { it >= ProfileLimits.WEIGHT_LB.first && it <= ProfileLimits.WEIGHT_LB.last }
+                    ?.let { it / Units.LB_PER_KG }
+            }
+        }
+
+    private val totalInches: Double?
+        get() {
+            val feet = heightFeetText.toIntOrNull() ?: return null
+            val inches = if (heightInchesText.isBlank()) 0.0 else heightInchesText.toDoubleOrNull() ?: return null
+            if (inches >= 12) return null
+            return feet * 12 + inches
+        }
+
+    // ---- Field errors: only shown once something has been typed ----
+
+    val ageError: Boolean get() = ageText.isNotBlank() && ageYears == null
+
+    val heightError: Boolean
+        get() = when (heightUnit) {
+            HeightUnit.Cm -> heightCmText.isNotBlank()
+            HeightUnit.FeetInches -> heightFeetText.isNotBlank()
+        } && heightCm == null
+
+    val weightError: Boolean get() = weightText.isNotBlank() && weightKg == null
+
+    // ---- Is each page answered? ----
+
+    fun isComplete(page: OnboardingPage): Boolean = when (page) {
+        OnboardingPage.Welcome, OnboardingPage.Language, OnboardingPage.Name -> true
+        OnboardingPage.Body -> sex != null && ageYears != null && heightCm != null && weightKg != null
+        OnboardingPage.Goal -> goal != null
+        OnboardingPage.Level -> level != null
+        OnboardingPage.Place -> place != null
+        OnboardingPage.Days -> trainingDays.size in ProfileLimits.TRAINING_DAYS
+        OnboardingPage.Diet -> dietType != null
+        OnboardingPage.Food -> foodStyle != null
+        OnboardingPage.PlanLength -> planWeeks in ProfileLimits.PLAN_WEEKS
+        OnboardingPage.Reminder -> true
+        OnboardingPage.Review -> OnboardingPage.entries.all { it == OnboardingPage.Review || isComplete(it) }
+    }
+
+    // ---- Changes ----
+
+    /** Switch weight unit and convert what was typed, so the user doesn't retype it. */
+    fun withWeightUnit(unit: WeightUnit): OnboardingDraft {
+        if (unit == weightUnit) return this
+        val value = weightText.toDoubleOrNull() ?: return copy(weightUnit = unit)
+        val converted = when (unit) {
+            WeightUnit.Lb -> value * Units.LB_PER_KG
+            WeightUnit.Kg -> value / Units.LB_PER_KG
+        }
+        return copy(weightUnit = unit, weightText = formatOneDecimal(converted))
+    }
+
+    /** Switch height unit and convert what was typed. */
+    fun withHeightUnit(unit: HeightUnit): OnboardingDraft {
+        if (unit == heightUnit) return this
+        return when (unit) {
+            HeightUnit.FeetInches -> {
+                val cm = heightCmText.toDoubleOrNull() ?: return copy(heightUnit = unit)
+                val (feet, inches) = cmToFeetInches(cm)
+                copy(heightUnit = unit, heightFeetText = feet.toString(), heightInchesText = inches.toString())
+            }
+            HeightUnit.Cm -> {
+                val inches = totalInches ?: return copy(heightUnit = unit)
+                copy(heightUnit = unit, heightCmText = (inches * Units.CM_PER_INCH).roundToInt().toString())
+            }
+        }
+    }
+
+    /** Training days follow the level until the user picks days themselves. */
+    fun withLevel(level: Level): OnboardingDraft =
+        if (daysChosenByUser) copy(level = level) else copy(level = level, trainingDays = suggestedDays(level))
+
+    fun withDayToggled(day: DayOfWeek): OnboardingDraft = copy(
+        trainingDays = if (day in trainingDays) trainingDays - day else trainingDays + day,
+        daysChosenByUser = true,
+    )
+
+    fun withEquipmentToggled(item: Equipment): OnboardingDraft =
+        copy(equipment = if (item in equipment) equipment - item else equipment + item)
+
+    /** Builds the final answers. Only call when [isComplete] is true for [OnboardingPage.Review]. */
+    fun toProfile(startDate: LocalDate): UserProfile = UserProfile(
+        name = name.trim(),
+        sex = checkNotNull(sex),
+        ageYears = checkNotNull(ageYears),
+        heightCm = checkNotNull(heightCm),
+        weightKg = checkNotNull(weightKg),
+        heightUnit = heightUnit,
+        weightUnit = weightUnit,
+        goal = checkNotNull(goal),
+        level = checkNotNull(level),
+        place = checkNotNull(place),
+        // Gym-only users don't need home equipment.
+        equipment = if (checkNotNull(place).usesHomeEquipment) equipment else emptySet(),
+        trainingDays = trainingDays,
+        dietType = checkNotNull(dietType),
+        foodStyle = checkNotNull(foodStyle),
+        planWeeks = planWeeks,
+        reminderTime = if (remindersOn) LocalTime.of(reminderMinuteOfDay / 60, reminderMinuteOfDay % 60) else null,
+        startDate = startDate,
+    )
+
+    companion object {
+
+        /** Prefills the setup screens with saved answers, for "Change your answers". */
+        fun from(profile: UserProfile): OnboardingDraft {
+            val (feet, inches) = cmToFeetInches(profile.heightCm)
+            val weightInUnit = when (profile.weightUnit) {
+                WeightUnit.Kg -> profile.weightKg
+                WeightUnit.Lb -> profile.weightKg * Units.LB_PER_KG
+            }
+            return OnboardingDraft(
+                name = profile.name,
+                sex = profile.sex,
+                ageText = profile.ageYears.toString(),
+                heightUnit = profile.heightUnit,
+                heightCmText = profile.heightCm.roundToInt().toString(),
+                heightFeetText = feet.toString(),
+                heightInchesText = inches.toString(),
+                weightUnit = profile.weightUnit,
+                weightText = formatOneDecimal(weightInUnit),
+                goal = profile.goal,
+                level = profile.level,
+                place = profile.place,
+                equipment = profile.equipment,
+                trainingDays = profile.trainingDays,
+                daysChosenByUser = true,
+                dietType = profile.dietType,
+                foodStyle = profile.foodStyle,
+                planWeeks = profile.planWeeks,
+                remindersOn = profile.reminderTime != null,
+                reminderMinuteOfDay = profile.reminderTime?.let { it.hour * 60 + it.minute } ?: (7 * 60),
+            )
+        }
+
+        /** Sensible starting days with rest days spread through the week. */
+        fun suggestedDays(level: Level): Set<DayOfWeek> = when (level) {
+            Level.Beginner -> setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY)
+            Level.Intermediate -> setOf(DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY)
+            Level.Advanced -> setOf(
+                DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY, DayOfWeek.SATURDAY,
+            )
+        }
+
+        fun cmToFeetInches(cm: Double): Pair<Int, Int> {
+            val totalInches = (cm / Units.CM_PER_INCH).roundToInt()
+            return totalInches / 12 to totalInches % 12
+        }
+
+        /** "78.4", or "78" when there is nothing after the point. Always Western digits. */
+        fun formatOneDecimal(value: Double): String =
+            value.toBigDecimal().setScale(1, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString()
+
+        /**
+         * Cleans up typed numbers: turns Urdu/Arabic digits (۱۲۳ / ١٢٣) into 1 2 3,
+         * accepts "," or "٫" as the decimal point, and keeps at most [maxLength] characters.
+         */
+        fun cleanNumberInput(raw: String, allowDecimal: Boolean, maxLength: Int): String {
+            val out = StringBuilder()
+            var hasPoint = false
+            for (char in raw) {
+                val normalized = when (char) {
+                    in '0'..'9' -> char
+                    in '٠'..'٩' -> '0' + (char - '٠')
+                    in '۰'..'۹' -> '0' + (char - '۰')
+                    '.', ',', '٫' -> if (allowDecimal && !hasPoint) '.'.also { hasPoint = true } else null
+                    else -> null
+                } ?: continue
+                out.append(normalized)
+            }
+            return out.toString().take(maxLength)
+        }
+    }
+}
