@@ -4,7 +4,7 @@ import io.github.mohtasimijaz.routinefitness.R
 import io.github.mohtasimijaz.routinefitness.data.profile.Level
 
 /**
- * The 68 approved exercises (notes/fitness-content-v1.md, Part 1).
+ * The 82 exercises in notes/fitness-content-v1.md, Part 1 (1–68 approved, 69–82 added for bodyweight gaps).
  * Generated from that file; names are in res/values/strings_exercises.xml and values-ur.
  * Never change an [Exercise.id]: saved plans will refer to it.
  */
@@ -866,6 +866,188 @@ object ExerciseLibrary {
             venues = BothVenues,
             level = Level.Beginner,
             measure = Measure.Seconds,
+            compound = false,
+        ),
+        // 69. Table row (under a sturdy table)
+        Exercise(
+            id = "table_row",
+            number = 69,
+            nameRes = R.string.exercise_table_row,
+            movement = Movement.Pull,
+            muscles = setOf(Muscle.Back, Muscle.Biceps),
+            gear = Gear.None,
+            venues = HomeOnly,
+            level = Level.Beginner,
+            measure = Measure.Reps,
+        ),
+        // 70. Prone Y-T raise
+        Exercise(
+            id = "prone_y_t_raise",
+            number = 70,
+            nameRes = R.string.exercise_prone_y_t_raise,
+            movement = Movement.Pull,
+            muscles = setOf(Muscle.Back, Muscle.Shoulders),
+            gear = Gear.None,
+            venues = BothVenues,
+            level = Level.Beginner,
+            measure = Measure.Reps,
+            compound = false,
+        ),
+        // 71. Step-up (on a stair or sturdy step)
+        Exercise(
+            id = "step_up",
+            number = 71,
+            nameRes = R.string.exercise_step_up,
+            movement = Movement.Legs,
+            muscles = setOf(Muscle.Quads, Muscle.Glutes),
+            gear = Gear.None,
+            venues = BothVenues,
+            level = Level.Beginner,
+            measure = Measure.Reps,
+            perSide = true,
+        ),
+        // 72. Side lunge
+        Exercise(
+            id = "side_lunge",
+            number = 72,
+            nameRes = R.string.exercise_side_lunge,
+            movement = Movement.Legs,
+            muscles = setOf(Muscle.Quads, Muscle.Glutes, Muscle.Hips),
+            gear = Gear.None,
+            venues = BothVenues,
+            level = Level.Beginner,
+            measure = Measure.Reps,
+            perSide = true,
+        ),
+        // 73. Single-leg Romanian deadlift
+        Exercise(
+            id = "single_leg_romanian_deadlift",
+            number = 73,
+            nameRes = R.string.exercise_single_leg_romanian_deadlift,
+            movement = Movement.Legs,
+            muscles = setOf(Muscle.Hamstrings, Muscle.Glutes),
+            gear = Gear.None,
+            venues = BothVenues,
+            level = Level.Intermediate,
+            measure = Measure.Reps,
+            perSide = true,
+        ),
+        // 74. Jump squat
+        Exercise(
+            id = "jump_squat",
+            number = 74,
+            nameRes = R.string.exercise_jump_squat,
+            movement = Movement.Legs,
+            muscles = setOf(Muscle.Quads, Muscle.Glutes),
+            gear = Gear.None,
+            venues = BothVenues,
+            level = Level.Intermediate,
+            measure = Measure.Reps,
+        ),
+        // 75. Archer push-up
+        Exercise(
+            id = "archer_push_up",
+            number = 75,
+            nameRes = R.string.exercise_archer_push_up,
+            movement = Movement.Push,
+            muscles = setOf(Muscle.Chest, Muscle.Triceps),
+            gear = Gear.None,
+            venues = BothVenues,
+            level = Level.Advanced,
+            measure = Measure.Reps,
+            perSide = true,
+        ),
+        // 76. Bird dog
+        Exercise(
+            id = "bird_dog",
+            number = 76,
+            nameRes = R.string.exercise_bird_dog,
+            movement = Movement.Core,
+            muscles = setOf(Muscle.Core, Muscle.LowerBack),
+            gear = Gear.None,
+            venues = BothVenues,
+            level = Level.Beginner,
+            measure = Measure.Reps,
+            perSide = true,
+            compound = false,
+        ),
+        // 77. Lying leg raise
+        Exercise(
+            id = "lying_leg_raise",
+            number = 77,
+            nameRes = R.string.exercise_lying_leg_raise,
+            movement = Movement.Core,
+            muscles = setOf(Muscle.Core),
+            gear = Gear.None,
+            venues = BothVenues,
+            level = Level.Intermediate,
+            measure = Measure.Reps,
+            compound = false,
+        ),
+        // 78. Plank shoulder tap
+        Exercise(
+            id = "plank_shoulder_tap",
+            number = 78,
+            nameRes = R.string.exercise_plank_shoulder_tap,
+            movement = Movement.Core,
+            muscles = setOf(Muscle.Core, Muscle.Shoulders),
+            gear = Gear.None,
+            venues = BothVenues,
+            level = Level.Intermediate,
+            measure = Measure.Reps,
+            compound = false,
+        ),
+        // 79. Hollow body hold
+        Exercise(
+            id = "hollow_body_hold",
+            number = 79,
+            nameRes = R.string.exercise_hollow_body_hold,
+            movement = Movement.Core,
+            muscles = setOf(Muscle.Core),
+            gear = Gear.None,
+            venues = BothVenues,
+            level = Level.Advanced,
+            measure = Measure.Seconds,
+            compound = false,
+        ),
+        // 80. Leg swings
+        Exercise(
+            id = "leg_swings",
+            number = 80,
+            nameRes = R.string.exercise_leg_swings,
+            movement = Movement.WarmUp,
+            muscles = setOf(Muscle.Hips),
+            gear = Gear.None,
+            venues = BothVenues,
+            level = Level.Beginner,
+            measure = Measure.Reps,
+            perSide = true,
+            compound = false,
+        ),
+        // 81. Inchworm
+        Exercise(
+            id = "inchworm",
+            number = 81,
+            nameRes = R.string.exercise_inchworm,
+            movement = Movement.WarmUp,
+            muscles = setOf(Muscle.FullBody, Muscle.Hamstrings),
+            gear = Gear.None,
+            venues = BothVenues,
+            level = Level.Beginner,
+            measure = Measure.Reps,
+        ),
+        // 82. Standing quad stretch
+        Exercise(
+            id = "standing_quad_stretch",
+            number = 82,
+            nameRes = R.string.exercise_standing_quad_stretch,
+            movement = Movement.Stretch,
+            muscles = setOf(Muscle.Quads),
+            gear = Gear.None,
+            venues = BothVenues,
+            level = Level.Beginner,
+            measure = Measure.Seconds,
+            perSide = true,
             compound = false,
         ),
     )

@@ -69,4 +69,18 @@
     <string name="exercise_hamstring_stretch">ہیمسٹرنگ اسٹریچ</string>
     <string name="exercise_doorway_chest_stretch">دروازے میں سینے کا اسٹریچ</string>
     <string name="exercise_childs_pose">چائلڈز پوز</string>
+    <string name="exercise_table_row">میز کے نیچے رو</string>
+    <string name="exercise_prone_y_t_raise">الٹا لیٹ کر Y-T ریز</string>
+    <string name="exercise_step_up">اسٹیپ اپ</string>
+    <string name="exercise_side_lunge">سائیڈ لنج</string>
+    <string name="exercise_single_leg_romanian_deadlift">ایک ٹانگ والی رومانین ڈیڈ لفٹ</string>
+    <string name="exercise_jump_squat">جمپ اسکواٹ</string>
+    <string name="exercise_archer_push_up">آرچر پُش اپ</string>
+    <string name="exercise_bird_dog">برڈ ڈاگ</string>
+    <string name="exercise_lying_leg_raise">لیٹ کر ٹانگیں اٹھانا</string>
+    <string name="exercise_plank_shoulder_tap">پلینک شولڈر ٹیپ</string>
+    <string name="exercise_hollow_body_hold">ہالو باڈی ہولڈ</string>
+    <string name="exercise_leg_swings">ٹانگیں جھلانا</string>
+    <string name="exercise_inchworm">انچ وارم</string>
+    <string name="exercise_standing_quad_stretch">کھڑے ہو کر ران کا اسٹریچ</string>
 </resources>

@@ -22,8 +22,8 @@ class LibraryTest {
 
     @Test
     fun `library has all approved items`() {
-        assertEquals(68, exercises.size)
-        assertEquals((1..68).toList(), exercises.map { it.number })
+        assertEquals(82, exercises.size)
+        assertEquals((1..82).toList(), exercises.map { it.number })
         assertEquals(87, meals.size)
         assertEquals(21, meals.count { it.slot == MealSlot.Breakfast })
         assertEquals(24, meals.count { it.slot == MealSlot.Lunch })
@@ -112,10 +112,14 @@ class LibraryTest {
                 assertTrue("Legs: $where", count(Movement.Legs) >= 3)
                 assertTrue("Core: $where", count(Movement.Core) >= 3)
                 assertTrue("Cardio: $where", count(Movement.Cardio) >= 2)
-                assertTrue("Warm-up: $where", count(Movement.WarmUp) >= 2)
-                assertTrue("Stretch: $where", count(Movement.Stretch) >= 3)
-                // Known gap: bodyweight-only home training has no back (pull) exercise yet.
-                if (venue == Venue.Gym || owned.isNotEmpty()) assertTrue("Pull: $where", count(Movement.Pull) >= 1)
+                assertTrue("Pull: $where", count(Movement.Pull) >= 2)
+                assertTrue("Warm-up: $where", count(Movement.WarmUp) >= 4)
+                assertTrue("Stretch: $where", count(Movement.Stretch) >= 5)
+                assertTrue("Hamstrings: $where", usable.any { it.movement == Movement.Legs && Muscle.Hamstrings in it.muscles })
+                // Fitter users always get some harder exercises, even at home with no equipment.
+                if (level != Level.Beginner) {
+                    assertTrue("Harder options: $where", usable.count { it.level != Level.Beginner } >= 6)
+                }
             }
         }
     }

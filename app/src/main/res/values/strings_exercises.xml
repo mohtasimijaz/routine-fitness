@@ -69,4 +69,18 @@
     <string name="exercise_hamstring_stretch">Hamstring stretch</string>
     <string name="exercise_doorway_chest_stretch">Doorway chest stretch</string>
     <string name="exercise_childs_pose">Child\'s pose</string>
+    <string name="exercise_table_row">Table row (under a sturdy table)</string>
+    <string name="exercise_prone_y_t_raise">Prone Y-T raise</string>
+    <string name="exercise_step_up">Step-up (on a stair or sturdy step)</string>
+    <string name="exercise_side_lunge">Side lunge</string>
+    <string name="exercise_single_leg_romanian_deadlift">Single-leg Romanian deadlift</string>
+    <string name="exercise_jump_squat">Jump squat</string>
+    <string name="exercise_archer_push_up">Archer push-up</string>
+    <string name="exercise_bird_dog">Bird dog</string>
+    <string name="exercise_lying_leg_raise">Lying leg raise</string>
+    <string name="exercise_plank_shoulder_tap">Plank shoulder tap</string>
+    <string name="exercise_hollow_body_hold">Hollow body hold</string>
+    <string name="exercise_leg_swings">Leg swings</string>
+    <string name="exercise_inchworm">Inchworm</string>
+    <string name="exercise_standing_quad_stretch">Standing quad stretch</string>
 </resources>
