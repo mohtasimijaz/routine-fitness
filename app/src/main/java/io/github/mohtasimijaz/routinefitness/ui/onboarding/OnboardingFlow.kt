@@ -58,6 +58,7 @@ import java.time.LocalDate
  * @param savedProfile null on first launch. When set, the flow opens on the
  *   review page with the saved answers, for "Change your answers" in Settings.
  * @param onCancel only used when changing answers: leave without saving.
+ * @param startFresh when changing answers, start the plan again from today ("Make a new plan").
  */
 @Composable
 fun OnboardingFlow(
@@ -67,6 +68,7 @@ fun OnboardingFlow(
     onFinish: (UserProfile) -> Unit,
     modifier: Modifier = Modifier,
     onCancel: () -> Unit = {},
+    startFresh: Boolean = false,
 ) {
     val isEditing = savedProfile != null
     var draft by rememberSaveable { mutableStateOf(savedProfile?.let(OnboardingDraft::from) ?: OnboardingDraft()) }
@@ -76,7 +78,7 @@ fun OnboardingFlow(
     var editingFromReview by rememberSaveable { mutableStateOf(false) }
 
     // A changed plan keeps its original start day; a new one starts today.
-    val startDate = savedProfile?.startDate ?: LocalDate.now()
+    val startDate = if (startFresh || savedProfile == null) LocalDate.now() else savedProfile.startDate
 
     fun goTo(target: OnboardingPage) {
         page = target

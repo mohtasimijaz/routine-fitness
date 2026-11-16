@@ -34,14 +34,19 @@ import java.util.Locale
     MealSlot.Snack -> R.string.slot_snack
 }
 
-/** "3 × 10", "3 × 10 per side", "3 × 30 s", "10 min". */
+/** "3 × 10", "3 × 10 per side", "3 × 30 s", "10 min"; a single set drops the "1 ×": "30 s", "10 reps". */
 @Composable
 fun PlannedExercise.amountText(): String {
     val side = exercise.perSide
-    return when (exercise.measure) {
-        Measure.Reps -> stringResource(if (side) R.string.amount_reps_side else R.string.amount_reps, sets, target)
-        Measure.Seconds -> stringResource(if (side) R.string.amount_seconds_side else R.string.amount_seconds, sets, target)
-        Measure.Minutes -> stringResource(R.string.amount_minutes, target)
+    return when {
+        exercise.measure == Measure.Minutes -> stringResource(R.string.amount_minutes, target)
+        sets == 1 && exercise.measure == Measure.Reps ->
+            stringResource(if (side) R.string.amount_single_reps_side else R.string.amount_single_reps, target)
+        sets == 1 ->
+            stringResource(if (side) R.string.amount_single_seconds_side else R.string.amount_single_seconds, target)
+        exercise.measure == Measure.Reps ->
+            stringResource(if (side) R.string.amount_reps_side else R.string.amount_reps, sets, target)
+        else -> stringResource(if (side) R.string.amount_seconds_side else R.string.amount_seconds, sets, target)
     }
 }
 

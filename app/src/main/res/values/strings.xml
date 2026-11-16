@@ -14,13 +14,9 @@
 
     <!-- Plan -->
     <string name="plan_title">Your plan</string>
-    <string name="plan_empty_title">No plan yet</string>
-    <string name="plan_empty_body">Your week-by-week calendar will appear here once your plan is created.</string>
 
     <!-- Diet -->
     <string name="diet_title">Diet plan</string>
-    <string name="diet_empty_title">No meals planned yet</string>
-    <string name="diet_empty_body">Your daily meals and calorie target will appear here once your plan is created.</string>
 
     <!-- Progress -->
     <string name="progress_title">Progress</string>
@@ -40,8 +36,6 @@
     <string name="language_urdu" translatable="false">اردو</string>
 
     <string name="greeting_with_name">%1$s, %2$s</string>
-    <string name="today_ready_title">Your answers are saved</string>
-    <string name="today_ready_body">Your day-by-day workouts and meals will appear here.</string>
     <string name="settings_profile">Your profile</string>
     <string name="settings_change_answers">Change your answers</string>
     <string name="settings_change_answers_body">Goal, body, training days, food and plan length</string>
@@ -251,4 +245,53 @@
     <string name="amount_seconds">%1$d × %2$d s</string>
     <string name="amount_seconds_side">%1$d × %2$d s per side</string>
     <string name="amount_minutes">%d min</string>
+
+    <!-- Today -->
+    <string name="today_week_of">Week %1$d of %2$d</string>
+    <string name="today_recovery_week">Recovery week</string>
+    <string name="today_workout_label">Today's workout</string>
+    <string name="workout_exercise_count">%d exercises</string>
+    <string name="action_see_workout">See workout</string>
+    <string name="today_rest_title">Rest day</string>
+    <string name="today_rest_body">Rest lets your muscles recover and grow. A light walk or a gentle stretch is a good idea.</string>
+    <string name="today_next_workout">Next workout: %1$s · %2$s</string>
+    <string name="action_see_next_workout">See next workout</string>
+    <string name="today_food_title">Today's food</string>
+    <string name="today_meals_title">Today's meals</string>
+    <string name="action_full_day">Full day</string>
+    <string name="plan_complete_title">Plan complete!</string>
+    <string name="plan_complete_body">You finished your whole plan. Make a new plan with your current weight and goal to keep going.</string>
+    <string name="action_new_plan">Make a new plan</string>
+
+    <!-- Workout page -->
+    <string name="week_phase">Week %1$d · %2$s</string>
+    <string name="workout_warm_up">Warm-up</string>
+    <string name="workout_main">Main exercises</string>
+    <string name="workout_stretch">Stretch</string>
+    <string name="workout_rest">Rest %d s between sets</string>
+    <string name="workout_more_weight">Try a little more weight</string>
+    <string name="amount_single_reps">%d reps</string>
+    <string name="amount_single_reps_side">%d per side</string>
+    <string name="amount_single_seconds">%d s</string>
+    <string name="amount_single_seconds_side">%d s per side</string>
+
+    <!-- Plan tab -->
+    <string name="plan_stat_days">days a week</string>
+    <string name="plan_stat_week">week</string>
+    <string name="plan_stat_left">days to go</string>
+    <string name="plan_this_week">This week</string>
+    <string name="date_range">%1$s – %2$s</string>
+    <string name="phase_foundation">Foundation</string>
+    <string name="phase_build">Build</string>
+    <string name="phase_peak">Peak</string>
+    <string name="phase_recovery">Recovery</string>
+    <string name="state_expanded">Open</string>
+    <string name="state_collapsed">Closed</string>
+
+    <!-- Diet tab -->
+    <string name="diet_chip">%1$s · %2$s</string>
+    <string name="diet_per_day">kcal a day</string>
+    <string name="diet_day_total">Day total: %1$s kcal · target %2$s kcal</string>
+    <string name="meal_kcal">%s kcal</string>
+    <string name="meal_macros">Protein %1$d g · Carbs %2$d g · Fat %3$d g</string>
 </resources>

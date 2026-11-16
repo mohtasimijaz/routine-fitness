@@ -6,7 +6,11 @@ import io.github.mohtasimijaz.routinefitness.data.library.Measure
 import io.github.mohtasimijaz.routinefitness.data.library.Venue
 import io.github.mohtasimijaz.routinefitness.data.profile.UserProfile
 import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 import kotlin.math.roundToInt
+
+/** Name shown for each week of the plan. */
+enum class WeekPhase { Foundation, Build, Peak, Recovery }
 
 /** The kinds of training day in the approved weekly splits. */
 enum class DayType { FullBodyA, FullBodyB, FullBodyC, Upper, Lower, Push, Pull, Legs }
@@ -96,11 +100,41 @@ data class FitnessPlan(
     val endDate: LocalDate get() = profile.endDate
     val weekCount: Int get() = profile.planWeeks
 
-    fun day(date: LocalDate): PlanDay? = days.firstOrNull { it.date == date }
+    /** Position of [date] in the plan: 0 on the first day; negative before, ≥ days.size after. */
+    fun dayIndex(date: LocalDate): Int = ChronoUnit.DAYS.between(startDate, date).toInt()
+
+    fun day(date: LocalDate): PlanDay? = days.getOrNull(dayIndex(date))
 
     fun week(number: Int): List<PlanDay> = days.filter { it.weekNumber == number }
 
     fun isRecoveryWeek(number: Int): Boolean = Progression.isRecoveryWeek(number, weekCount)
 
     val recoveryWeeks: List<Int> get() = (1..weekCount).filter(::isRecoveryWeek)
+
+    /** Foundation (first block), Build (middle), Peak (last block of plans of 8+ weeks), Recovery. */
+    fun phase(week: Int): WeekPhase {
+        val block = Progression.blockIndex(week)
+        return when {
+            isRecoveryWeek(week) -> WeekPhase.Recovery
+            block == 0 -> WeekPhase.Foundation
+            weekCount >= 8 && block == Progression.blockIndex(weekCount) -> WeekPhase.Peak
+            else -> WeekPhase.Build
+        }
+    }
+
+    fun isFinished(today: LocalDate): Boolean = today.isAfter(endDate)
+
+    /** Days left including today (the last day counts as 1). */
+    fun daysToGo(today: LocalDate): Int = when {
+        today.isBefore(startDate) -> days.size
+        isFinished(today) -> 0
+        else -> days.size - dayIndex(today)
+    }
+
+    /** The plan week [today] falls in, kept within 1..weekCount. */
+    fun currentWeek(today: LocalDate): Int = (dayIndex(today) / 7 + 1).coerceIn(1, weekCount)
+
+    /** First workout after [date], if any. */
+    fun nextWorkoutAfter(date: LocalDate): PlanDay? =
+        days.drop((dayIndex(date) + 1).coerceAtLeast(0)).firstOrNull { it.workout != null }
 }

@@ -1,0 +1,172 @@
+package io.github.mohtasimijaz.routinefitness.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import io.github.mohtasimijaz.routinefitness.R
+import io.github.mohtasimijaz.routinefitness.data.library.Measure
+import io.github.mohtasimijaz.routinefitness.domain.plan.FitnessPlan
+import io.github.mohtasimijaz.routinefitness.domain.plan.PlannedExercise
+import io.github.mohtasimijaz.routinefitness.ui.components.RfCard
+import io.github.mohtasimijaz.routinefitness.ui.components.RfIconButton
+import io.github.mohtasimijaz.routinefitness.ui.components.ScreenHorizontalPadding
+import io.github.mohtasimijaz.routinefitness.ui.icons.RfIcons
+import io.github.mohtasimijaz.routinefitness.ui.onboarding.currentLocale
+import io.github.mohtasimijaz.routinefitness.ui.onboarding.planDate
+import io.github.mohtasimijaz.routinefitness.ui.plan.Pill
+import io.github.mohtasimijaz.routinefitness.ui.plan.PlanLoading
+import io.github.mohtasimijaz.routinefitness.ui.plan.SectionTitle
+import io.github.mohtasimijaz.routinefitness.ui.plan.amountText
+import io.github.mohtasimijaz.routinefitness.ui.plan.labelRes
+import io.github.mohtasimijaz.routinefitness.ui.theme.EnglishTypography
+import io.github.mohtasimijaz.routinefitness.ui.theme.RoutineFitnessTheme
+import java.time.LocalDate
+
+/** One day's workout, read-only. The guided player with timer and pictures comes in step 7. */
+@Composable
+fun WorkoutScreen(plan: FitnessPlan?, date: LocalDate, onBack: () -> Unit) {
+    val colors = RoutineFitnessTheme.colors
+    val locale = currentLocale()
+    val day = plan?.day(date)
+    val workout = day?.workout
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = ScreenHorizontalPadding)
+            .padding(top = 16.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            RfIconButton(icon = RfIcons.Back, contentDescription = stringResource(R.string.cd_back), onClick = onBack)
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = date.planDate(locale),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.inkSecondary,
+                )
+                Text(
+                    text = workout?.let { stringResource(it.dayType.labelRes()) } ?: stringResource(R.string.today_rest_title),
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = colors.ink,
+                    modifier = Modifier.semantics { heading() },
+                )
+            }
+        }
+
+        when {
+            plan == null -> PlanLoading(Modifier.heightIn(min = 280.dp))
+            day == null || workout == null -> Text(
+                text = stringResource(R.string.today_rest_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.inkSecondary,
+            )
+            else -> {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Pill(
+                        text = stringResource(
+                            R.string.week_phase,
+                            day.weekNumber,
+                            stringResource(plan.phase(day.weekNumber).labelRes()),
+                        ),
+                        background = colors.primarySoft,
+                        content = colors.primaryInk,
+                    )
+                    Pill(
+                        text = stringResource(R.string.plan_workout_minutes, workout.estimatedMinutes),
+                        background = colors.surfaceAlt,
+                        content = colors.inkSecondary,
+                    )
+                    Pill(
+                        text = stringResource(workout.venue.labelRes()),
+                        background = colors.surfaceAlt,
+                        content = colors.inkSecondary,
+                    )
+                }
+
+                ExerciseSection(stringResource(R.string.workout_warm_up), workout.warmUp, showDetails = false)
+                ExerciseSection(stringResource(R.string.workout_main), workout.main, showDetails = true)
+                workout.finisher?.let {
+                    ExerciseSection(stringResource(R.string.plan_finisher), listOf(it), showDetails = false)
+                }
+                ExerciseSection(stringResource(R.string.workout_stretch), workout.stretches, showDetails = false)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExerciseSection(title: String, items: List<PlannedExercise>, showDetails: Boolean) {
+    if (items.isEmpty()) return
+    val colors = RoutineFitnessTheme.colors
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        SectionTitle(title = title)
+        RfCard {
+            items.forEachIndexed { index, planned ->
+                if (index > 0) HorizontalDivider(color = colors.line)
+                ExerciseRow(number = index + 1, planned = planned, showDetails = showDetails)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExerciseRow(number: Int, planned: PlannedExercise, showDetails: Boolean) {
+    val colors = RoutineFitnessTheme.colors
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(28.dp)
+                .background(colors.surfaceAlt, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(text = number.toString(), style = EnglishTypography.labelMedium, color = colors.inkSecondary)
+        }
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(text = stringResource(planned.exercise.nameRes), style = MaterialTheme.typography.titleSmall, color = colors.ink)
+            if (showDetails && planned.exercise.measure != Measure.Minutes) {
+                Text(
+                    text = stringResource(R.string.workout_rest, planned.restSeconds),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.inkSecondary,
+                )
+            }
+            if (showDetails && planned.tryMoreWeight) {
+                Pill(
+                    text = stringResource(R.string.workout_more_weight),
+                    background = colors.energySoft,
+                    content = colors.energyInk,
+                )
+            }
+        }
+        Text(text = planned.amountText(), style = MaterialTheme.typography.labelLarge, color = colors.primaryInk)
+    }
+}

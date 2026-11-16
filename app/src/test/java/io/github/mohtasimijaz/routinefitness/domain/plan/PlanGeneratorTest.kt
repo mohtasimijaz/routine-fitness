@@ -218,6 +218,44 @@ class PlanGeneratorTest {
     }
 
     @Test
+    fun `today, week names and days to go`() {
+        val plan = PlanGenerator.generate(ali) // Mon 16 Nov 2026 – Sun 7 Feb 2027, 84 days
+        val start = ali.startDate
+
+        assertEquals(84, plan.daysToGo(start))
+        assertEquals(70, plan.daysToGo(start.plusDays(14)))
+        assertEquals(1, plan.daysToGo(plan.endDate))
+        assertEquals(0, plan.daysToGo(plan.endDate.plusDays(1)))
+        assertEquals(84, plan.daysToGo(start.minusDays(3)))
+
+        assertEquals(1, plan.currentWeek(start.minusDays(3)))
+        assertEquals(3, plan.currentWeek(start.plusDays(14)))
+        assertEquals(12, plan.currentWeek(plan.endDate.plusDays(30)))
+
+        assertFalse(plan.isFinished(plan.endDate))
+        assertTrue(plan.isFinished(plan.endDate.plusDays(1)))
+        assertEquals(null, plan.day(start.minusDays(1)))
+        assertEquals(start.plusDays(14), plan.day(start.plusDays(14))?.date)
+
+        // Mon/Wed/Fri: after Monday comes Wednesday; after the last Friday there is none.
+        assertEquals(start.plusDays(2), plan.nextWorkoutAfter(start)?.date)
+        assertEquals(null, plan.nextWorkoutAfter(plan.endDate.minusDays(2)))
+
+        val names = (1..12).map { plan.phase(it) }
+        assertEquals(
+            listOf(
+                WeekPhase.Foundation, WeekPhase.Foundation, WeekPhase.Foundation, WeekPhase.Recovery,
+                WeekPhase.Build, WeekPhase.Build, WeekPhase.Build, WeekPhase.Recovery,
+                WeekPhase.Peak, WeekPhase.Peak, WeekPhase.Peak, WeekPhase.Peak,
+            ),
+            names,
+        )
+        // Short plans never get a "Peak" block.
+        val short = PlanGenerator.generate(ali.copy(planWeeks = 6))
+        assertEquals(listOf(WeekPhase.Build, WeekPhase.Build), (5..6).map { short.phase(it) })
+    }
+
+    @Test
     fun `the same answers always give the same plan`() {
         assertEquals(PlanGenerator.generate(ali), PlanGenerator.generate(ali))
         // The name doesn't change the plan.

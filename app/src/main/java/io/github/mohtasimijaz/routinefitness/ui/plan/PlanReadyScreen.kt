@@ -18,28 +18,22 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.mohtasimijaz.routinefitness.R
@@ -48,7 +42,6 @@ import io.github.mohtasimijaz.routinefitness.data.profile.TrainingPlace
 import io.github.mohtasimijaz.routinefitness.data.profile.UserProfile
 import io.github.mohtasimijaz.routinefitness.domain.plan.FitnessPlan
 import io.github.mohtasimijaz.routinefitness.domain.plan.PlanDay
-import io.github.mohtasimijaz.routinefitness.domain.plan.PlanGenerator
 import io.github.mohtasimijaz.routinefitness.ui.components.RfCard
 import io.github.mohtasimijaz.routinefitness.ui.components.RfPrimaryButton
 import io.github.mohtasimijaz.routinefitness.ui.components.ScreenHorizontalPadding
@@ -58,8 +51,6 @@ import io.github.mohtasimijaz.routinefitness.ui.onboarding.fullName
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.planDate
 import io.github.mohtasimijaz.routinefitness.ui.theme.EnglishTypography
 import io.github.mohtasimijaz.routinefitness.ui.theme.RoutineFitnessTheme
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.time.DayOfWeek
 import java.time.format.DateTimeFormatter
 
@@ -69,10 +60,8 @@ fun PlanReadyScreen(profile: UserProfile, onContinue: () -> Unit, modifier: Modi
     val colors = RoutineFitnessTheme.colors
     BackHandler(onBack = onContinue)
 
-    // Building a long plan takes a moment, so it runs in the background.
-    val plan by produceState<FitnessPlan?>(initialValue = null, profile) {
-        value = withContext(Dispatchers.Default) { PlanGenerator.generate(profile) }
-    }
+    // Building a long plan takes a moment, so it runs in the background (and is kept for the tabs).
+    val plan = rememberPlan(profile)
 
     Column(
         modifier = modifier
@@ -89,7 +78,7 @@ fun PlanReadyScreen(profile: UserProfile, onContinue: () -> Unit, modifier: Modi
             contentKey = { it != null },
             label = "planReady",
         ) { current ->
-            if (current == null) BuildingPlan() else PlanSummary(current)
+            if (current == null) PlanLoading() else PlanSummary(current)
         }
         RfPrimaryButton(
             text = stringResource(R.string.action_start_plan),
@@ -99,24 +88,6 @@ fun PlanReadyScreen(profile: UserProfile, onContinue: () -> Unit, modifier: Modi
             modifier = Modifier
                 .padding(horizontal = ScreenHorizontalPadding)
                 .padding(top = 12.dp, bottom = 16.dp),
-        )
-    }
-}
-
-@Composable
-private fun BuildingPlan() {
-    val colors = RoutineFitnessTheme.colors
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        CircularProgressIndicator(color = colors.primary, trackColor = colors.line)
-        Text(
-            text = stringResource(R.string.plan_ready_building),
-            style = MaterialTheme.typography.bodyMedium,
-            color = colors.inkSecondary,
-            modifier = Modifier.padding(top = 16.dp),
         )
     }
 }
@@ -210,42 +181,7 @@ private fun TargetCard(plan: FitnessPlan) {
         )
     }
 
-    RfCard {
-        Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 18.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            val total = (targets.proteinG * 4 + targets.carbsG * 4 + targets.fatG * 9).coerceAtLeast(1).toFloat()
-            MacroStat(R.string.macro_protein, targets.proteinG, targets.proteinG * 4 / total, colors.protein, Modifier.weight(1f))
-            MacroStat(R.string.macro_carbs, targets.carbsG, targets.carbsG * 4 / total, colors.carbs, Modifier.weight(1f))
-            MacroStat(R.string.macro_fat, targets.fatG, targets.fatG * 9 / total, colors.fat, Modifier.weight(1f))
-        }
-    }
-}
-
-/** One macro: grams, name, and a small bar showing its share of the day's calories. */
-@Composable
-private fun MacroStat(labelRes: Int, grams: Int, share: Float, color: Color, modifier: Modifier = Modifier) {
-    val colors = RoutineFitnessTheme.colors
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(text = stringResource(R.string.unit_grams, grams), style = EnglishTypography.titleMedium, color = colors.ink)
-        Text(text = stringResource(labelRes), style = MaterialTheme.typography.labelMedium, color = colors.inkSecondary)
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(6.dp)
-                .clip(CircleShape)
-                .background(colors.line),
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth(share.coerceIn(0.05f, 1f))
-                    .height(6.dp)
-                    .clip(CircleShape)
-                    .background(color),
-            )
-        }
-    }
+    MacroCard(proteinG = targets.proteinG, carbsG = targets.carbsG, fatG = targets.fatG)
 }
 
 // ------------------------------------------------------------ Week
@@ -348,38 +284,7 @@ private fun FirstMealsCard(day: PlanDay) {
     ) {
         meals.items.forEachIndexed { index, portion ->
             if (index > 0) HorizontalDivider(color = colors.line)
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 18.dp, vertical = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                Text(
-                    text = stringResource(portion.meal.slot.labelRes()),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = colors.inkSecondary,
-                )
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        text = stringResource(portion.meal.nameRes),
-                        style = MaterialTheme.typography.titleSmall,
-                        color = colors.ink,
-                        modifier = Modifier.weight(1f),
-                    )
-                    Text(
-                        text = "×" + portionText(portion.quarters),
-                        style = EnglishTypography.labelLarge,
-                        color = colors.primaryInk,
-                    )
-                    Text(
-                        text = groupedNumber(portion.kcal.toInt()),
-                        style = EnglishTypography.labelLarge,
-                        color = colors.inkSecondary,
-                        textAlign = TextAlign.End,
-                        modifier = Modifier.width(48.dp),
-                    )
-                }
-            }
+            MealRow(portion)
         }
     }
 }

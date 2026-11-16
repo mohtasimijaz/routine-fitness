@@ -27,9 +27,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavType
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import io.github.mohtasimijaz.routinefitness.R
@@ -40,6 +42,9 @@ import io.github.mohtasimijaz.routinefitness.i18n.AppLanguage
 import io.github.mohtasimijaz.routinefitness.ui.icons.RfIcons
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.OnboardingFlow
 import io.github.mohtasimijaz.routinefitness.ui.plan.PlanReadyScreen
+import io.github.mohtasimijaz.routinefitness.ui.plan.rememberPlan
+import io.github.mohtasimijaz.routinefitness.ui.screens.WorkoutScreen
+import java.time.LocalDate
 import io.github.mohtasimijaz.routinefitness.ui.screens.DietScreen
 import io.github.mohtasimijaz.routinefitness.ui.screens.PlanScreen
 import io.github.mohtasimijaz.routinefitness.ui.screens.ProgressScreen
@@ -55,6 +60,10 @@ private object Routes {
     const val PROGRESS = "progress"
     const val SETTINGS = "settings"
     const val EDIT_PROFILE = "edit_profile"
+    const val NEW_PLAN = "new_plan"
+    const val WORKOUT = "workout/{day}"
+
+    fun workout(date: LocalDate) = "workout/${date.toEpochDay()}"
 }
 
 /** The four tabs in the bottom menu, in display order. */
@@ -95,7 +104,10 @@ fun RoutineFitnessApp(
         return
     }
 
+    // Built in the background once per set of answers, then shared by every tab.
+    val plan = rememberPlan(profile)
     val navController = rememberNavController()
+    val openWorkout: (LocalDate) -> Unit = { date -> navController.navigate(Routes.workout(date)) }
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
     val showBottomBar = Tab.entries.any { tab -> currentDestination?.route == tab.route }
@@ -134,11 +146,28 @@ fun RoutineFitnessApp(
             composable(Routes.TODAY) {
                 TodayScreen(
                     name = profile.name,
+                    plan = plan,
                     onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                    onOpenWorkout = openWorkout,
+                    onOpenDiet = {
+                        navController.navigate(Routes.DIET) {
+                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                    onNewPlan = { navController.navigate(Routes.NEW_PLAN) },
                 )
             }
-            composable(Routes.PLAN) { PlanScreen() }
-            composable(Routes.DIET) { DietScreen() }
+            composable(Routes.PLAN) { PlanScreen(plan = plan, onOpenWorkout = openWorkout) }
+            composable(Routes.DIET) { DietScreen(plan = plan) }
+            composable(
+                route = Routes.WORKOUT,
+                arguments = listOf(navArgument("day") { type = NavType.LongType }),
+            ) { entry ->
+                val day = entry.arguments?.getLong("day") ?: LocalDate.now().toEpochDay()
+                WorkoutScreen(plan = plan, date = LocalDate.ofEpochDay(day), onBack = { navController.popBackStack() })
+            }
             composable(Routes.PROGRESS) { ProgressScreen() }
             composable(Routes.SETTINGS) {
                 SettingsScreen(
@@ -160,6 +189,21 @@ fun RoutineFitnessApp(
                         showPlanReady = true
                     },
                     onCancel = { navController.popBackStack() },
+                )
+            }
+            composable(Routes.NEW_PLAN) {
+                // Same as changing answers, but the new plan starts today.
+                OnboardingFlow(
+                    savedProfile = profile,
+                    language = settings.language,
+                    onLanguageChange = onLanguageChange,
+                    onFinish = { updated ->
+                        onSaveProfile(updated)
+                        navController.popBackStack()
+                        showPlanReady = true
+                    },
+                    onCancel = { navController.popBackStack() },
+                    startFresh = true,
                 )
             }
         }

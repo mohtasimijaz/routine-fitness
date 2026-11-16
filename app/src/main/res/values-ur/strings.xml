@@ -14,13 +14,9 @@
 
     <!-- Plan -->
     <string name="plan_title">آپ کا پلان</string>
-    <string name="plan_empty_title">ابھی کوئی پلان نہیں</string>
-    <string name="plan_empty_body">پلان بننے کے بعد آپ کا ہفتہ وار کیلنڈر یہاں نظر آئے گا۔</string>
 
     <!-- Diet -->
     <string name="diet_title">غذائی پلان</string>
-    <string name="diet_empty_title">ابھی کوئی کھانا طے نہیں</string>
-    <string name="diet_empty_body">پلان بننے کے بعد آپ کے روزانہ کے کھانے اور کیلوریز کا ہدف یہاں نظر آئے گا۔</string>
 
     <!-- Progress -->
     <string name="progress_title">پیش رفت</string>
@@ -36,8 +32,6 @@
     <string name="theme_dark">گہرا</string>
 
     <string name="greeting_with_name">%1$s، %2$s</string>
-    <string name="today_ready_title">آپ کے جوابات محفوظ ہو گئے</string>
-    <string name="today_ready_body">آپ کی روزانہ کی ورزش اور کھانے یہاں نظر آئیں گے۔</string>
     <string name="settings_profile">آپ کی پروفائل</string>
     <string name="settings_change_answers">اپنے جوابات بدلیں</string>
     <string name="settings_change_answers_body">مقصد، جسم، ورزش کے دن، غذا اور پلان کی مدت</string>
@@ -247,4 +241,53 @@
     <string name="amount_seconds">%1$d × %2$d سیکنڈ</string>
     <string name="amount_seconds_side">%1$d × %2$d سیکنڈ ہر طرف</string>
     <string name="amount_minutes">%d منٹ</string>
+
+    <!-- Today -->
+    <string name="today_week_of">ہفتہ %1$d از %2$d</string>
+    <string name="today_recovery_week">بحالی کا ہفتہ</string>
+    <string name="today_workout_label">آج کی ورزش</string>
+    <string name="workout_exercise_count">%d ورزشیں</string>
+    <string name="action_see_workout">ورزش دیکھیں</string>
+    <string name="today_rest_title">آرام کا دن</string>
+    <string name="today_rest_body">آرام سے مسلز بحال ہوتے اور بڑھتے ہیں۔ ہلکی سی سیر یا آسان اسٹریچ اچھا رہے گا۔</string>
+    <string name="today_next_workout">اگلی ورزش: %1$s · %2$s</string>
+    <string name="action_see_next_workout">اگلی ورزش دیکھیں</string>
+    <string name="today_food_title">آج کی غذا</string>
+    <string name="today_meals_title">آج کے کھانے</string>
+    <string name="action_full_day">پورا دن</string>
+    <string name="plan_complete_title">پلان مکمل!</string>
+    <string name="plan_complete_body">آپ نے اپنا پورا پلان مکمل کر لیا۔ آگے بڑھنے کے لیے اپنے موجودہ وزن اور مقصد کے ساتھ نیا پلان بنائیں۔</string>
+    <string name="action_new_plan">نیا پلان بنائیں</string>
+
+    <!-- Workout page -->
+    <string name="week_phase">ہفتہ %1$d · %2$s</string>
+    <string name="workout_warm_up">وارم اپ</string>
+    <string name="workout_main">اہم ورزشیں</string>
+    <string name="workout_stretch">اسٹریچ</string>
+    <string name="workout_rest">سیٹس کے درمیان %d سیکنڈ آرام</string>
+    <string name="workout_more_weight">تھوڑا زیادہ وزن آزمائیں</string>
+    <string name="amount_single_reps">%d بار</string>
+    <string name="amount_single_reps_side">%d ہر طرف</string>
+    <string name="amount_single_seconds">%d سیکنڈ</string>
+    <string name="amount_single_seconds_side">%d سیکنڈ ہر طرف</string>
+
+    <!-- Plan tab -->
+    <string name="plan_stat_days">دن فی ہفتہ</string>
+    <string name="plan_stat_week">ہفتہ</string>
+    <string name="plan_stat_left">دن باقی</string>
+    <string name="plan_this_week">یہ ہفتہ</string>
+    <string name="date_range">%1$s – %2$s</string>
+    <string name="phase_foundation">بنیاد</string>
+    <string name="phase_build">تعمیر</string>
+    <string name="phase_peak">عروج</string>
+    <string name="phase_recovery">بحالی</string>
+    <string name="state_expanded">کھلا ہوا</string>
+    <string name="state_collapsed">بند</string>
+
+    <!-- Diet tab -->
+    <string name="diet_chip">%1$s · %2$s</string>
+    <string name="diet_per_day">کیلوریز روزانہ</string>
+    <string name="diet_day_total">دن کا کل: %1$s کیلوریز · ہدف %2$s کیلوریز</string>
+    <string name="meal_kcal">%s کیلوریز</string>
+    <string name="meal_macros">پروٹین %1$d گرام · کاربز %2$d گرام · چکنائی %3$d گرام</string>
 </resources>
