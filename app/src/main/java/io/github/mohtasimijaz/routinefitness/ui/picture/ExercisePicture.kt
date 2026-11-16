@@ -145,6 +145,14 @@ private fun DrawScope.drawFigure(figure: Figure, pose: Pose, palette: FigurePale
     drawLine(palette.floor, p(30f, 186f), p(176f, 186f), strokeWidth = 5f * scale, cap = StrokeCap.Round)
 
     // Furniture behind the figure
+    figure.props.filterIsInstance<Prop.Block>().forEach { block ->
+        drawRoundRect(
+            color = palette.furniture,
+            topLeft = p(block.x, block.y),
+            size = Size(block.w * scale, block.h * scale),
+            cornerRadius = CornerRadius(block.r * scale),
+        )
+    }
     if (Prop.Bench in figure.props) {
         fun bar(x: Float, y: Float, w: Float, h: Float, r: Float) = drawRoundRect(
             color = palette.furniture,
@@ -177,9 +185,10 @@ private fun DrawScope.drawFigure(figure: Figure, pose: Pose, palette: FigurePale
         drawPath(path, palette.arrow, style = Stroke(width = 3f * scale, cap = StrokeCap.Round, join = StrokeJoin.Round))
     }
 
-    // Far side first, so the near side overlaps it.
-    limb(13f, palette.farLimbs, Joint.Hip, Joint.FarKnee, Joint.FarAnkle, Joint.FarToe)
-    limb(10f, palette.farLimbs, Joint.Shoulder, Joint.FarElbow, Joint.FarWrist)
+    // Far side first, so the near side overlaps it. From the front, both sides are equal.
+    val far = if (figure.frontView) palette.figure else palette.farLimbs
+    limb(if (figure.frontView) 14f else 13f, far, Joint.Hip, Joint.FarKnee, Joint.FarAnkle, Joint.FarToe)
+    limb(if (figure.frontView) 11f else 10f, far, Joint.Shoulder, Joint.FarElbow, Joint.FarWrist)
     limb(20f, palette.figure, Joint.Shoulder, Joint.Hip)
     limb(14f, palette.figure, Joint.Hip, Joint.Knee, Joint.Ankle, Joint.Toe)
     drawCircle(palette.figure, radius = 13.5f * scale, center = at(Joint.Head))

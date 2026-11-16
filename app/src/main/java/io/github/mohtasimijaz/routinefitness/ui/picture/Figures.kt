@@ -48,6 +48,9 @@ sealed interface Prop {
 
     /** A flat bench under the figure (seat from x = 50 to 128, top at y = 139). */
     data object Bench : Prop
+
+    /** A piece of furniture (box, step, chair part, table part, wall) drawn behind the figure. */
+    data class Block(val x: Float, val y: Float, val w: Float, val h: Float, val r: Float = 3f) : Prop
 }
 
 /** The green arrow showing the direction of movement (vertical, at x). */
@@ -60,46 +63,14 @@ data class Figure(
     val arrow: Arrow? = null,
     /** A still hold (plank, wall sit): gentle "breathing" instead of a full movement. */
     val hold: Boolean = false,
+    /** Seen from the front (jumping jacks, side lunge): both sides drawn in the main colour. */
+    val frontView: Boolean = false,
 )
 
-/** All exercise pictures, by exercise id. */
+/** All exercise pictures, by exercise id (the data is in FigureData.kt). */
 object ExerciseFigures {
 
-    private val figures: Map<String, Figure> = mapOf(
-        // Approved samples (step 7a).
-        "goblet_squat" to Figure(
-            start = pose(100 to 38, 100 to 57, 98 to 110, 101 to 146, 99 to 181, 115 to 182, 97 to 146, 95 to 181, 111 to 182,
-                108 to 82, 113 to 66, 104 to 82, 109 to 66),
-            end = pose(101 to 75, 94 to 92, 76 to 140, 113 to 144, 101 to 181, 117 to 182, 109 to 144, 97 to 181, 113 to 182,
-                110 to 116, 116 to 99, 106 to 116, 112 to 99),
-            props = listOf(Prop.Dumbbell(Joint.Wrist, dx = 1f, dy = -2f, angle = 90f)),
-            arrow = Arrow(48f, 92f, 140f, bothWays = true),
-        ),
-        "push_up" to Figure(
-            start = pose(162 to 132, 142 to 138, 92 to 150, 66 to 163, 40 to 175, 37 to 183, 66 to 161, 40 to 173, 36 to 182,
-                143 to 160, 144 to 182, 139 to 160, 140 to 182),
-            end = pose(159 to 158, 140 to 161, 91 to 169, 65 to 173, 40 to 177, 37 to 183, 65 to 171, 40 to 175, 36 to 182,
-                123 to 163, 144 to 182, 119 to 162, 140 to 182),
-            arrow = Arrow(182f, 124f, 166f, bothWays = true),
-        ),
-        "one_arm_dumbbell_row" to Figure(
-            start = pose(143 to 105, 124 to 108, 72 to 116, 80 to 149, 84 to 181, 99 to 182, 72 to 133, 46 to 133, 42 to 127,
-                124 to 132, 124 to 156, 122 to 122, 124 to 135),
-            end = pose(143 to 105, 124 to 108, 72 to 116, 80 to 149, 84 to 181, 99 to 182, 72 to 133, 46 to 133, 42 to 127,
-                104 to 96, 110 to 118, 122 to 122, 124 to 135),
-            props = listOf(Prop.Bench, Prop.Dumbbell(Joint.Wrist, dy = 3f)),
-            arrow = Arrow(164f, 168f, 126f, bothWays = false),
-        ),
-        "plank" to Figure(
-            start = pose(159 to 155, 140 to 158, 90 to 161, 65 to 168, 40 to 175, 37 to 183, 65 to 166, 40 to 173, 36 to 182,
-                141 to 178, 164 to 179, 137 to 178, 160 to 179),
-            end = pose(159 to 154, 140 to 157, 90 to 159, 65 to 167, 40 to 175, 37 to 183, 65 to 165, 40 to 173, 36 to 182,
-                141 to 178, 164 to 179, 137 to 178, 160 to 179),
-            hold = true,
-        ),
-    )
+    fun forExercise(id: String): Figure? = generatedFigures[id]
 
-    fun forExercise(id: String): Figure? = figures[id]
-
-    val ids: Set<String> get() = figures.keys
+    val ids: Set<String> get() = generatedFigures.keys
 }
