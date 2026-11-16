@@ -1,8 +1,6 @@
 package io.github.mohtasimijaz.routinefitness.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,7 +9,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -35,12 +34,12 @@ import io.github.mohtasimijaz.routinefitness.ui.components.ScreenHorizontalPaddi
 import io.github.mohtasimijaz.routinefitness.ui.icons.RfIcons
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.currentLocale
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.planDate
+import io.github.mohtasimijaz.routinefitness.ui.picture.ExerciseThumbnail
 import io.github.mohtasimijaz.routinefitness.ui.plan.Pill
 import io.github.mohtasimijaz.routinefitness.ui.plan.PlanLoading
 import io.github.mohtasimijaz.routinefitness.ui.plan.SectionTitle
 import io.github.mohtasimijaz.routinefitness.ui.plan.amountText
 import io.github.mohtasimijaz.routinefitness.ui.plan.labelRes
-import io.github.mohtasimijaz.routinefitness.ui.theme.EnglishTypography
 import io.github.mohtasimijaz.routinefitness.ui.theme.RoutineFitnessTheme
 import java.time.LocalDate
 
@@ -161,14 +160,14 @@ private fun ExerciseSection(title: String, items: List<PlannedExercise>, showDet
         RfCard {
             items.forEachIndexed { index, planned ->
                 if (index > 0) HorizontalDivider(color = colors.line)
-                ExerciseRow(number = index + 1, planned = planned, showDetails = showDetails)
+                ExerciseRow(planned = planned, showDetails = showDetails)
             }
         }
     }
 }
 
 @Composable
-private fun ExerciseRow(number: Int, planned: PlannedExercise, showDetails: Boolean) {
+private fun ExerciseRow(planned: PlannedExercise, showDetails: Boolean) {
     val colors = RoutineFitnessTheme.colors
     Row(
         modifier = Modifier
@@ -178,14 +177,12 @@ private fun ExerciseRow(number: Int, planned: PlannedExercise, showDetails: Bool
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Box(
+        ExerciseThumbnail(
+            exercise = planned.exercise,
             modifier = Modifier
-                .size(28.dp)
-                .background(colors.surfaceAlt, CircleShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(text = number.toString(), style = EnglishTypography.labelMedium, color = colors.inkSecondary)
-        }
+                .size(52.dp)
+                .clip(RoundedCornerShape(14.dp)),
+        )
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(text = stringResource(planned.exercise.nameRes), style = MaterialTheme.typography.titleSmall, color = colors.ink)
             if (showDetails && planned.exercise.measure != Measure.Minutes) {

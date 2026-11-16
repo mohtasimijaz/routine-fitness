@@ -67,6 +67,7 @@ import io.github.mohtasimijaz.routinefitness.ui.components.RfPrimaryButton
 import io.github.mohtasimijaz.routinefitness.ui.components.ScreenHorizontalPadding
 import io.github.mohtasimijaz.routinefitness.ui.icons.RfIcons
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.OnboardingDraft
+import io.github.mohtasimijaz.routinefitness.ui.picture.ExercisePicture
 import io.github.mohtasimijaz.routinefitness.ui.plan.Pill
 import io.github.mohtasimijaz.routinefitness.ui.plan.PlanLoading
 import io.github.mohtasimijaz.routinefitness.ui.plan.amountText
@@ -291,7 +292,7 @@ private fun ColumnScope.PlayerView(
     ActionArea(active, item, state, now)
 }
 
-/** Picture of the exercise. The moving pictures arrive in step 7c; until then a clear placeholder. */
+/** The exercise's moving picture on its soft green card. */
 @Composable
 private fun PictureCard(item: PlayerItem) {
     val colors = RoutineFitnessTheme.colors
@@ -303,11 +304,11 @@ private fun PictureCard(item: PlayerItem) {
             .background(colors.illustrationBackground),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(
-            imageVector = RfIcons.Workout,
-            contentDescription = null,
-            tint = colors.illustrationInk.copy(alpha = 0.55f),
-            modifier = Modifier.size(84.dp),
+        ExercisePicture(
+            exercise = item.exercise,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(vertical = 6.dp),
         )
         Pill(
             text = stringResource(item.part.labelRes()),
