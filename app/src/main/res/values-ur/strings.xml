@@ -201,4 +201,50 @@
     </plurals>
     <string name="review_plan_ends">%1$s · اختتام %2$s</string>
     <string name="review_disclaimer">روٹین فٹنس عام فٹنس اور غذا کی رہنمائی دیتا ہے، طبی مشورہ نہیں۔ اگر آپ کو کوئی بیماری ہے، آپ حاملہ ہیں یا کوئی دوا لیتے ہیں تو پہلے ڈاکٹر سے مشورہ کریں۔</string>
+
+    <!-- Plan ready -->
+    <string name="plan_ready_title">آپ کا پلان تیار ہے</string>
+    <string name="plan_ready_dates">%1$s · %2$s – %3$s</string>
+    <string name="plan_ready_building">آپ کا پلان بن رہا ہے…</string>
+    <string name="plan_daily_target">روزانہ ہدف</string>
+    <string name="plan_target_lose" formatted="false">آپ کے جسم کی ضرورت سے تقریباً 20% کم، تاکہ وزن آہستہ اور محفوظ طریقے سے کم ہو۔</string>
+    <string name="plan_target_build" formatted="false">آپ کے جسم کی ضرورت سے تقریباً 10% زیادہ، تاکہ مسلز بنیں۔</string>
+    <string name="plan_target_fit">آپ کے جسم کی ضرورت کے برابر، تاکہ وزن برقرار رہے۔</string>
+    <string name="unit_kcal">کیلوریز</string>
+    <string name="unit_grams">%d گرام</string>
+    <string name="macro_protein">پروٹین</string>
+    <string name="macro_carbs">کاربز</string>
+    <string name="macro_fat">چکنائی</string>
+    <string name="plan_your_week">آپ کا ہفتہ</string>
+    <string name="plan_rest_day">آرام</string>
+    <string name="plan_first_workout">آپ کی پہلی ورزش</string>
+    <string name="plan_workout_minutes">تقریباً %d منٹ</string>
+    <string name="plan_finisher">آخر میں کارڈیو</string>
+    <string name="plan_first_meals">پہلے دن کے کھانے</string>
+    <string name="plan_meals_total">%1$s کیلوریز · پروٹین %2$d گرام</string>
+    <string name="plan_recovery_weeks">ریپس اور سیٹس آہستہ آہستہ بڑھیں گے۔ یہ ہلکے ہفتے جسم کو بحال ہونے کا موقع دیں گے: ہفتہ %s۔</string>
+    <string name="action_start_plan">اپنا پلان شروع کریں</string>
+
+    <!-- Workout day types -->
+    <string name="day_full_body_a">فل باڈی A</string>
+    <string name="day_full_body_b">فل باڈی B</string>
+    <string name="day_full_body_c">فل باڈی C</string>
+    <string name="day_upper">اپر باڈی</string>
+    <string name="day_lower">لوئر باڈی</string>
+    <string name="day_push">پُش</string>
+    <string name="day_pull">پُل</string>
+    <string name="day_legs">ٹانگیں</string>
+
+    <!-- Meal times -->
+    <string name="slot_breakfast">ناشتہ</string>
+    <string name="slot_lunch">دوپہر کا کھانا</string>
+    <string name="slot_dinner">رات کا کھانا</string>
+    <string name="slot_snack">اسنیک</string>
+
+    <!-- Exercise amounts: sets × reps / seconds -->
+    <string name="amount_reps">%1$d × %2$d</string>
+    <string name="amount_reps_side">%1$d × %2$d ہر طرف</string>
+    <string name="amount_seconds">%1$d × %2$d سیکنڈ</string>
+    <string name="amount_seconds_side">%1$d × %2$d سیکنڈ ہر طرف</string>
+    <string name="amount_minutes">%d منٹ</string>
 </resources>

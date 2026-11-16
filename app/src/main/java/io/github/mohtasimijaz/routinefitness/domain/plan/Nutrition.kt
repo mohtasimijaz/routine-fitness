@@ -1,0 +1,88 @@
+package io.github.mohtasimijaz.routinefitness.domain.plan
+
+import io.github.mohtasimijaz.routinefitness.data.profile.Goal
+import io.github.mohtasimijaz.routinefitness.data.profile.Sex
+import io.github.mohtasimijaz.routinefitness.data.profile.UserProfile
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
+
+/** Daily food targets. */
+data class NutritionTargets(
+    /** Energy the body uses at complete rest. */
+    val bmrKcal: Int,
+    /** Energy to keep the current weight with this much training. */
+    val maintenanceKcal: Int,
+    val kcal: Int,
+    val proteinG: Int,
+    val carbsG: Int,
+    val fatG: Int,
+)
+
+/**
+ * The approved calorie rules (notes/fitness-content-v1.md, Part 3 and notes/plan-brain-6c.md).
+ * All plain maths, so it is easy to check by hand.
+ */
+object NutritionCalculator {
+
+    const val MIN_KCAL_MEN = 1500
+    const val MIN_KCAL_WOMEN = 1200
+    private const val FAT_SHARE = 0.28
+    /** BMI 30 is where "well above a healthy weight" (obesity) starts. */
+    private const val PROTEIN_CAP_BMI = 30.0
+
+    /** Mifflin-St Jeor. */
+    fun bmr(sex: Sex, weightKg: Double, heightCm: Double, ageYears: Int): Double {
+        val base = 10 * weightKg + 6.25 * heightCm - 5 * ageYears
+        return when (sex) {
+            Sex.Male -> base + 5
+            Sex.Female -> base - 161
+        }
+    }
+
+    fun activityFactor(trainingDaysPerWeek: Int): Double = when {
+        trainingDaysPerWeek <= 3 -> 1.375
+        trainingDaysPerWeek <= 5 -> 1.55
+        else -> 1.725
+    }
+
+    fun goalFactor(goal: Goal): Double = when (goal) {
+        Goal.LoseWeight -> 0.80
+        Goal.BuildMuscle -> 1.10
+        Goal.StayFit -> 1.00
+    }
+
+    fun proteinPerKg(goal: Goal): Double = if (goal == Goal.BuildMuscle) 2.0 else 1.6
+
+    /**
+     * Protein is worked out from body weight, but never from more than the
+     * weight at BMI 30. This only affects people well above a healthy weight,
+     * who would otherwise get unrealistic targets.
+     */
+    fun proteinWeightKg(weightKg: Double, heightCm: Double): Double {
+        val heightM = heightCm / 100
+        return min(weightKg, PROTEIN_CAP_BMI * heightM * heightM)
+    }
+
+    fun targets(profile: UserProfile): NutritionTargets {
+        val bmr = bmr(profile.sex, profile.weightKg, profile.heightCm, profile.ageYears)
+        val maintenance = bmr * activityFactor(profile.trainingDays.size)
+        val floor = if (profile.sex == Sex.Male) MIN_KCAL_MEN else MIN_KCAL_WOMEN
+        val kcal = max(floor, roundToNearest50(maintenance * goalFactor(profile.goal)))
+
+        val proteinG = (proteinPerKg(profile.goal) * proteinWeightKg(profile.weightKg, profile.heightCm)).roundToInt()
+        val fatG = (kcal * FAT_SHARE / 9).roundToInt()
+        val carbsG = max(0, ((kcal - proteinG * 4 - fatG * 9) / 4.0).roundToInt())
+
+        return NutritionTargets(
+            bmrKcal = bmr.roundToInt(),
+            maintenanceKcal = maintenance.roundToInt(),
+            kcal = kcal,
+            proteinG = proteinG,
+            carbsG = carbsG,
+            fatG = fatG,
+        )
+    }
+
+    fun roundToNearest50(value: Double): Int = (value / 50).roundToInt() * 50
+}

@@ -205,4 +205,50 @@
     </plurals>
     <string name="review_plan_ends">%1$s · ends %2$s</string>
     <string name="review_disclaimer">Routine Fitness gives general fitness and food guidance, not medical advice. If you have a health condition, are pregnant or take medicine, check with a doctor first.</string>
+
+    <!-- Plan ready -->
+    <string name="plan_ready_title">Your plan is ready</string>
+    <string name="plan_ready_dates">%1$s · %2$s – %3$s</string>
+    <string name="plan_ready_building">Building your plan…</string>
+    <string name="plan_daily_target">Daily target</string>
+    <string name="plan_target_lose" formatted="false">About 20% below what your body uses, for steady, safe fat loss.</string>
+    <string name="plan_target_build" formatted="false">About 10% above what your body uses, to build muscle.</string>
+    <string name="plan_target_fit">Matches what your body uses, to keep your weight steady.</string>
+    <string name="unit_kcal">kcal</string>
+    <string name="unit_grams">%d g</string>
+    <string name="macro_protein">Protein</string>
+    <string name="macro_carbs">Carbs</string>
+    <string name="macro_fat">Fat</string>
+    <string name="plan_your_week">Your week</string>
+    <string name="plan_rest_day">Rest</string>
+    <string name="plan_first_workout">Your first workout</string>
+    <string name="plan_workout_minutes">about %d min</string>
+    <string name="plan_finisher">Cardio finisher</string>
+    <string name="plan_first_meals">Your first day of meals</string>
+    <string name="plan_meals_total">%1$s kcal · protein %2$d g</string>
+    <string name="plan_recovery_weeks">Reps and sets build up gradually. These lighter weeks let your body recover: week %s.</string>
+    <string name="action_start_plan">Start my plan</string>
+
+    <!-- Workout day types -->
+    <string name="day_full_body_a">Full body A</string>
+    <string name="day_full_body_b">Full body B</string>
+    <string name="day_full_body_c">Full body C</string>
+    <string name="day_upper">Upper body</string>
+    <string name="day_lower">Lower body</string>
+    <string name="day_push">Push</string>
+    <string name="day_pull">Pull</string>
+    <string name="day_legs">Legs</string>
+
+    <!-- Meal times -->
+    <string name="slot_breakfast">Breakfast</string>
+    <string name="slot_lunch">Lunch</string>
+    <string name="slot_dinner">Dinner</string>
+    <string name="slot_snack">Snack</string>
+
+    <!-- Exercise amounts: sets × reps / seconds -->
+    <string name="amount_reps">%1$d × %2$d</string>
+    <string name="amount_reps_side">%1$d × %2$d per side</string>
+    <string name="amount_seconds">%1$d × %2$d s</string>
+    <string name="amount_seconds_side">%1$d × %2$d s per side</string>
+    <string name="amount_minutes">%d min</string>
 </resources>

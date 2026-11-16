@@ -18,6 +18,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -36,6 +39,7 @@ import io.github.mohtasimijaz.routinefitness.data.settings.ThemeMode
 import io.github.mohtasimijaz.routinefitness.i18n.AppLanguage
 import io.github.mohtasimijaz.routinefitness.ui.icons.RfIcons
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.OnboardingFlow
+import io.github.mohtasimijaz.routinefitness.ui.plan.PlanReadyScreen
 import io.github.mohtasimijaz.routinefitness.ui.screens.DietScreen
 import io.github.mohtasimijaz.routinefitness.ui.screens.PlanScreen
 import io.github.mohtasimijaz.routinefitness.ui.screens.ProgressScreen
@@ -54,7 +58,7 @@ private object Routes {
 }
 
 /** The four tabs in the bottom menu, in display order. */
-private enum class Tab(val route: String, @StringRes val label: Int, val icon: ImageVector) {
+private enum class Tab(val route: String, @param:StringRes val label: Int, val icon: ImageVector) {
     Today(Routes.TODAY, R.string.tab_today, RfIcons.Today),
     Plan(Routes.PLAN, R.string.tab_plan, RfIcons.Plan),
     Diet(Routes.DIET, R.string.tab_diet, RfIcons.Diet),
@@ -69,14 +73,25 @@ fun RoutineFitnessApp(
     onThemeModeChange: (ThemeMode) -> Unit,
     onSaveProfile: (UserProfile) -> Unit,
 ) {
+    // Shown once after setup, and again after "Change your answers".
+    var showPlanReady by rememberSaveable { mutableStateOf(false) }
+
     // First launch: setup questions before anything else.
     if (profile == null) {
         OnboardingFlow(
             savedProfile = null,
             language = settings.language,
             onLanguageChange = onLanguageChange,
-            onFinish = onSaveProfile,
+            onFinish = { created ->
+                onSaveProfile(created)
+                showPlanReady = true
+            },
         )
+        return
+    }
+
+    if (showPlanReady) {
+        PlanReadyScreen(profile = profile, onContinue = { showPlanReady = false })
         return
     }
 
@@ -142,6 +157,7 @@ fun RoutineFitnessApp(
                     onFinish = { updated ->
                         onSaveProfile(updated)
                         navController.popBackStack()
+                        showPlanReady = true
                     },
                     onCancel = { navController.popBackStack() },
                 )
