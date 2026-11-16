@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.lerp
@@ -88,8 +89,6 @@ fun ExercisePicture(exercise: Exercise, modifier: Modifier = Modifier, animate: 
     }
 
     val palette = FigurePalette(
-        figure = colors.illustrationInk,
-        farLimbs = lerp(colors.illustrationInk, colors.illustrationBackground, 0.38f),
         floor = colors.illustrationFloor,
         furniture = lerp(colors.illustrationFloor, colors.illustrationInk, 0.18f),
         equipment = colors.energy,
@@ -104,8 +103,6 @@ fun ExercisePicture(exercise: Exercise, modifier: Modifier = Modifier, animate: 
 }
 
 private class FigurePalette(
-    val figure: Color,
-    val farLimbs: Color,
     val floor: Color,
     val furniture: Color,
     val equipment: Color,
@@ -131,15 +128,6 @@ private fun DrawScope.drawFigure(figure: Figure, pose: Pose, palette: FigurePale
     val top = (size.height - 200f * scale) / 2
     fun p(x: Float, y: Float) = Offset(left + x * scale, top + y * scale)
     fun at(joint: Joint) = p(pose.x(joint), pose.y(joint))
-
-    fun limb(width: Float, color: Color, vararg joints: Joint) {
-        val path = Path().apply {
-            val first = at(joints.first())
-            moveTo(first.x, first.y)
-            joints.drop(1).forEach { val o = at(it); lineTo(o.x, o.y) }
-        }
-        drawPath(path, color, style = Stroke(width = width * scale, cap = StrokeCap.Round, join = StrokeJoin.Round))
-    }
 
     // Floor
     drawLine(palette.floor, p(30f, 186f), p(176f, 186f), strokeWidth = 5f * scale, cap = StrokeCap.Round)
@@ -189,13 +177,77 @@ private fun DrawScope.drawFigure(figure: Figure, pose: Pose, palette: FigurePale
         drawPath(path, palette.arrow, style = Stroke(width = 3f * scale, cap = StrokeCap.Round, join = StrokeJoin.Round))
     }
 
-    // Far side first, so the near side overlaps it. From the front, both sides are equal.
-    val far = if (figure.frontView) palette.figure else palette.farLimbs
-    limb(if (figure.frontView) 14f else 13f, far, Joint.Hip, Joint.FarKnee, Joint.FarAnkle, Joint.FarToe)
-    limb(if (figure.frontView) 11f else 10f, far, Joint.Shoulder, Joint.FarElbow, Joint.FarWrist)
-    limb(20f, palette.figure, Joint.Shoulder, Joint.Hip)
-    limb(14f, palette.figure, Joint.Hip, Joint.Knee, Joint.Ankle, Joint.Toe)
-    drawCircle(palette.figure, radius = 13.5f * scale, center = at(Joint.Head))
+    // ---- The person: skin, hair, T-shirt, trousers and trainers, with a soft outline.
+    // The far side is drawn first and a shade darker, so the near side reads in front.
+    val front = figure.frontView
+    fun shade(c: Color) = if (front) c else lerp(c, Body.outline, 0.22f)
+    val outlineExtra = 3.2f
+
+    // (Offset can't be a vararg in Kotlin, so points are passed as lists.)
+    fun path(points: List<Offset>) = Path().apply {
+        moveTo(points.first().x, points.first().y)
+        points.drop(1).forEach { lineTo(it.x, it.y) }
+    }
+    fun line(color: Color, width: Float, points: List<Offset>) =
+        drawPath(path(points), color, style = Stroke(width = width * scale, cap = StrokeCap.Round, join = StrokeJoin.Round))
+    fun outlined(color: Color, width: Float, points: List<Offset>) {
+        line(Body.outline, width + outlineExtra, points)
+        line(color, width, points)
+    }
+    fun between(a: Offset, b: Offset, t: Float) = Offset(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)
+
+    fun leg(knee: Joint, ankle: Joint, toe: Joint, far: Boolean) {
+        val trousers = if (far) shade(Body.trousers) else Body.trousers
+        val shoe = if (far) shade(Body.shoe) else Body.shoe
+        line(Body.outline, 14f + outlineExtra, listOf(at(Joint.Hip), at(knee), at(ankle)))
+        line(Body.outline, 10f + outlineExtra, listOf(at(ankle), at(toe)))
+        line(trousers, 14f, listOf(at(Joint.Hip), at(knee), at(ankle)))
+        line(shoe, 10f, listOf(at(ankle), at(toe)))
+    }
+    fun arm(elbow: Joint, wrist: Joint, far: Boolean) {
+        val shirt = if (far) shade(Body.shirt) else Body.shirt
+        val skin = if (far) shade(Body.skin) else Body.skin
+        val sleeveEnd = between(at(Joint.Shoulder), at(elbow), 0.55f)
+        line(Body.outline, 11f + outlineExtra, listOf(at(Joint.Shoulder), at(elbow), at(wrist)))
+        line(skin, 10f, listOf(sleeveEnd, at(elbow), at(wrist)))
+        line(shirt, 12f, listOf(at(Joint.Shoulder), sleeveEnd))
+        drawCircle(Body.outline, radius = (6f + outlineExtra / 2) * scale, center = at(wrist))
+        drawCircle(skin, radius = 6f * scale, center = at(wrist))
+    }
+
+    // Soft shadow on the floor under the person.
+    val shadowX = (pose.x(Joint.Hip) + pose.x(Joint.Ankle) + pose.x(Joint.FarAnkle)) / 3
+    drawOval(
+        color = Body.outline.copy(alpha = 0.12f),
+        topLeft = p(shadowX - 36f, 182.5f),
+        size = Size(72f * scale, 7f * scale),
+    )
+
+    leg(Joint.FarKnee, Joint.FarAnkle, Joint.FarToe, far = true)
+    arm(Joint.FarElbow, Joint.FarWrist, far = true)
+
+    // Body: T-shirt over the chest, trousers at the hips.
+    outlined(Body.shirt, 21f, listOf(at(Joint.Shoulder), at(Joint.Hip)))
+    drawCircle(Body.trousers, radius = 10.5f * scale, center = at(Joint.Hip))
+    leg(Joint.Knee, Joint.Ankle, Joint.Toe, far = false)
+
+    // Neck and head, with hair on the top and back of the head.
+    val head = at(Joint.Head)
+    val shoulder = at(Joint.Shoulder)
+    outlined(Body.skin, 9f, listOf(shoulder, between(shoulder, head, 0.7f)))
+    val headRadius = 13.5f * scale
+    drawCircle(Body.outline, radius = headRadius + outlineExtra / 2 * scale, center = head)
+    drawCircle(Body.skin, radius = headRadius, center = head)
+    val upX = head.x - shoulder.x
+    val upY = head.y - shoulder.y
+    val upLength = kotlin.math.hypot(upX, upY).coerceAtLeast(0.001f)
+    val ux = upX / upLength
+    val uy = upY / upLength
+    // Forward is the direction the face looks; hair sits up and to the back.
+    val (hx, hy) = if (front) ux to uy else (ux * 0.75f + uy * 0.6f) to (uy * 0.75f - ux * 0.6f)
+    clipPath(Path().apply { addOval(androidx.compose.ui.geometry.Rect(head, headRadius)) }) {
+        drawCircle(Body.hair, radius = headRadius, center = Offset(head.x + hx * 6.5f * scale, head.y + hy * 6.5f * scale))
+    }
 
     // Bands, cables and ropes.
     val cord = Stroke(width = 3.5f * scale, cap = StrokeCap.Round)
@@ -240,7 +292,17 @@ private fun DrawScope.drawFigure(figure: Figure, pose: Pose, palette: FigurePale
         drawCircle(palette.furniture, radius = 3.5f * scale, center = c)
     }
 
-    limb(11f, palette.figure, Joint.Shoulder, Joint.Elbow, Joint.Wrist)
+    arm(Joint.Elbow, Joint.Wrist, far = false)
+}
+
+/** Colours of the person in the pictures (the same in light and dark mode, like a photo). */
+private object Body {
+    val skin = Color(0xFFF1C7A5)
+    val hair = Color(0xFF3B2B22)
+    val shirt = Color(0xFF2F6FB0)
+    val trousers = Color(0xFF2C313B)
+    val shoe = Color(0xFFF7F8F6)
+    val outline = Color(0xFF1A1E24)
 }
 
 /** A still picture on the soft green background, for small thumbnails in lists. */

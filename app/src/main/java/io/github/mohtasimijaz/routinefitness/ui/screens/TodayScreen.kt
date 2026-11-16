@@ -3,6 +3,10 @@ package io.github.mohtasimijaz.routinefitness.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import io.github.mohtasimijaz.routinefitness.ui.picture.ExercisePicture
+import io.github.mohtasimijaz.routinefitness.data.library.Exercise
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -200,6 +204,7 @@ private fun WorkoutCard(
         onClick = { if (finishedAt != null) onOpenWorkout(day.date) else onStartWorkout(day.date) },
         secondaryText = if (finishedAt == null) stringResource(R.string.action_see_exercises) else null,
         onSecondary = { onOpenWorkout(day.date) },
+        preview = workout.main.firstOrNull()?.exercise,
     )
 }
 
@@ -236,6 +241,7 @@ private fun HeroCard(
     onClick: () -> Unit,
     secondaryText: String? = null,
     onSecondary: () -> Unit = {},
+    preview: Exercise? = null,
 ) {
     val colors = RoutineFitnessTheme.colors
     Column(
@@ -246,19 +252,34 @@ private fun HeroCard(
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Text(
-            text = label.uppercase(currentLocale()),
-            style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 1.sp),
-            color = colors.heroSubtle,
-        )
-        Text(
-            text = title,
-            style = MaterialTheme.typography.headlineSmall,
-            color = colors.heroContent,
-            modifier = Modifier.semantics { heading() },
-        )
-        if (meta != null) {
-            Text(text = meta, style = MaterialTheme.typography.bodySmall, color = colors.heroSubtle)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = label.uppercase(currentLocale()),
+                    style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 1.sp),
+                    color = colors.heroSubtle,
+                )
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = colors.heroContent,
+                    modifier = Modifier.semantics { heading() },
+                )
+                if (meta != null) {
+                    Text(text = meta, style = MaterialTheme.typography.bodySmall, color = colors.heroSubtle)
+                }
+            }
+            // The first exercise, moving, as a taste of the workout.
+            if (preview != null) {
+                Box(
+                    modifier = Modifier
+                        .size(96.dp)
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(colors.illustrationBackground),
+                ) {
+                    ExercisePicture(preview, Modifier.fillMaxSize())
+                }
+            }
         }
         if (body != null) {
             Text(text = body, style = MaterialTheme.typography.bodySmall, color = colors.heroContent)

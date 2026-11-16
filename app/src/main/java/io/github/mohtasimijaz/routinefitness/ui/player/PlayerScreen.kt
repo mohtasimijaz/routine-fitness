@@ -43,6 +43,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.res.stringArrayResource
+import io.github.mohtasimijaz.routinefitness.data.library.ExerciseGuide
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -282,6 +286,20 @@ private fun ColumnScope.PlayerView(
             )
         }
 
+        // A short description of how to do it (the how-to steps as one paragraph).
+        ExerciseGuide.forExercise(item.exercise.id)?.let { guide ->
+            Text(
+                text = stringArrayResource(guide.steps).joinToString(" "),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.ink,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(colors.surface)
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+            )
+        }
+
         if (item.part == Part.Main) {
             SetsCard(active, item, state, weightUnit)
         }
@@ -302,9 +320,13 @@ private fun PictureCard(item: PlayerItem, onHowTo: () -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(200.dp)
+            .height(250.dp)
             .clip(RoundedCornerShape(28.dp))
-            .background(colors.illustrationBackground),
+            .background(
+                Brush.verticalGradient(
+                    listOf(colors.illustrationBackground, lerp(colors.illustrationBackground, colors.illustrationFloor, 0.45f)),
+                ),
+            ),
         contentAlignment = Alignment.Center,
     ) {
         ExercisePicture(
