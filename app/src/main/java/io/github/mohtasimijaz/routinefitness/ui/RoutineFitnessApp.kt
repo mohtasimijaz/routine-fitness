@@ -17,12 +17,15 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -35,6 +38,9 @@ import androidx.navigation.navArgument
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import io.github.mohtasimijaz.routinefitness.R
+import io.github.mohtasimijaz.routinefitness.data.log.AppDatabase
+import io.github.mohtasimijaz.routinefitness.data.log.WorkoutSession
+import io.github.mohtasimijaz.routinefitness.ui.player.PlayerScreen
 import io.github.mohtasimijaz.routinefitness.data.profile.UserProfile
 import io.github.mohtasimijaz.routinefitness.data.settings.AppSettings
 import io.github.mohtasimijaz.routinefitness.data.settings.ThemeMode
@@ -62,6 +68,9 @@ private object Routes {
     const val EDIT_PROFILE = "edit_profile"
     const val NEW_PLAN = "new_plan"
     const val WORKOUT = "workout/{day}"
+    const val PLAYER = "player/{day}"
+
+    fun player(date: LocalDate) = "player/${date.toEpochDay()}"
 
     fun workout(date: LocalDate) = "workout/${date.toEpochDay()}"
 }
@@ -80,6 +89,7 @@ fun RoutineFitnessApp(
     profile: UserProfile?,
     onLanguageChange: (AppLanguage) -> Unit,
     onThemeModeChange: (ThemeMode) -> Unit,
+    onWorkoutSoundChange: (Boolean) -> Unit,
     onSaveProfile: (UserProfile) -> Unit,
 ) {
     // Shown once after setup, and again after "Change your answers".
@@ -108,6 +118,18 @@ fun RoutineFitnessApp(
     val plan = rememberPlan(profile)
     val navController = rememberNavController()
     val openWorkout: (LocalDate) -> Unit = { date -> navController.navigate(Routes.workout(date)) }
+    val startWorkout: (LocalDate) -> Unit = { date -> navController.navigate(Routes.player(date)) }
+
+    // Finished and in-progress workouts, saved on the phone.
+    val context = LocalContext.current
+    val dao = remember { AppDatabase.get(context).workoutLogDao() }
+    val sessions by remember(dao) { dao.observeSessions() }.collectAsState(initial = emptyList())
+    val sessionByDay = remember(sessions) {
+        // A finished workout counts even if the day was started again later.
+        sessions.groupBy { it.epochDay }.mapValues { (_, list) -> list.firstOrNull { it.finishedAtMillis != null } ?: list.first() }
+    }
+    val sessionFor: (LocalDate) -> WorkoutSession? = { date -> sessionByDay[date.toEpochDay()] }
+    val isDone: (LocalDate) -> Boolean = { date -> sessionByDay[date.toEpochDay()]?.finishedAtMillis != null }
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
     val showBottomBar = Tab.entries.any { tab -> currentDestination?.route == tab.route }
@@ -149,6 +171,8 @@ fun RoutineFitnessApp(
                     plan = plan,
                     onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                     onOpenWorkout = openWorkout,
+                    onStartWorkout = startWorkout,
+                    sessionFor = sessionFor,
                     onOpenDiet = {
                         navController.navigate(Routes.DIET) {
                             popUpTo(navController.graph.findStartDestination().id) { saveState = true }
@@ -159,14 +183,41 @@ fun RoutineFitnessApp(
                     onNewPlan = { navController.navigate(Routes.NEW_PLAN) },
                 )
             }
-            composable(Routes.PLAN) { PlanScreen(plan = plan, onOpenWorkout = openWorkout) }
+            composable(Routes.PLAN) { PlanScreen(plan = plan, isDone = isDone, onOpenWorkout = openWorkout) }
             composable(Routes.DIET) { DietScreen(plan = plan) }
             composable(
                 route = Routes.WORKOUT,
                 arguments = listOf(navArgument("day") { type = NavType.LongType }),
             ) { entry ->
-                val day = entry.arguments?.getLong("day") ?: LocalDate.now().toEpochDay()
-                WorkoutScreen(plan = plan, date = LocalDate.ofEpochDay(day), onBack = { navController.popBackStack() })
+                val date = LocalDate.ofEpochDay(entry.arguments?.getLong("day") ?: LocalDate.now().toEpochDay())
+                WorkoutScreen(
+                    plan = plan,
+                    date = date,
+                    session = sessionFor(date),
+                    onStart = { startWorkout(date) },
+                    onBack = { navController.popBackStack() },
+                )
+            }
+            composable(
+                route = Routes.PLAYER,
+                arguments = listOf(navArgument("day") { type = NavType.LongType }),
+            ) { entry ->
+                val date = LocalDate.ofEpochDay(entry.arguments?.getLong("day") ?: LocalDate.now().toEpochDay())
+                PlayerScreen(
+                    plan = plan,
+                    date = date,
+                    dao = dao,
+                    weightUnit = profile.weightUnit,
+                    soundOn = settings.workoutSound,
+                    onToggleSound = { onWorkoutSoundChange(!settings.workoutSound) },
+                    onExit = {
+                        // Back to Today, whichever screen the workout was started from.
+                        navController.navigate(Routes.TODAY) {
+                            popUpTo(navController.graph.findStartDestination().id) { inclusive = false }
+                            launchSingleTop = true
+                        }
+                    },
+                )
             }
             composable(Routes.PROGRESS) { ProgressScreen() }
             composable(Routes.SETTINGS) {

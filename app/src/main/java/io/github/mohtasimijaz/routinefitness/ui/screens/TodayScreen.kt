@@ -18,6 +18,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,6 +29,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.mohtasimijaz.routinefitness.R
+import io.github.mohtasimijaz.routinefitness.data.log.WorkoutSession
 import io.github.mohtasimijaz.routinefitness.data.profile.TrainingPlace
 import io.github.mohtasimijaz.routinefitness.domain.plan.FitnessPlan
 import io.github.mohtasimijaz.routinefitness.domain.plan.PlanDay
@@ -58,6 +60,8 @@ fun TodayScreen(
     plan: FitnessPlan?,
     onOpenSettings: () -> Unit,
     onOpenWorkout: (LocalDate) -> Unit,
+    onStartWorkout: (LocalDate) -> Unit,
+    sessionFor: (LocalDate) -> WorkoutSession?,
     onOpenDiet: () -> Unit,
     onNewPlan: () -> Unit,
 ) {
@@ -111,7 +115,7 @@ fun TodayScreen(
                 }
 
                 if (day.workout != null) {
-                    WorkoutCard(plan, day, onOpenWorkout)
+                    WorkoutCard(plan, day, sessionFor(day.date), onOpenWorkout, onStartWorkout)
                 } else {
                     RestDayCard(plan, day, onOpenWorkout)
                 }
@@ -156,22 +160,39 @@ fun TodayScreen(
     }
 }
 
-/** Green card with today's workout and a button to open it. */
+/** Green card with today's workout: start it, continue it, or see that it's done. */
 @Composable
-private fun WorkoutCard(plan: FitnessPlan, day: PlanDay, onOpenWorkout: (LocalDate) -> Unit) {
+private fun WorkoutCard(
+    plan: FitnessPlan,
+    day: PlanDay,
+    session: WorkoutSession?,
+    onOpenWorkout: (LocalDate) -> Unit,
+    onStartWorkout: (LocalDate) -> Unit,
+) {
     val workout = day.workout ?: return
-    val meta = buildList {
-        add(stringResource(R.string.plan_workout_minutes, workout.estimatedMinutes))
-        add(stringResource(R.string.workout_exercise_count, workout.main.size))
-        if (plan.profile.place == TrainingPlace.Both) add(stringResource(workout.venue.labelRes()))
-    }.joinToString(" · ")
+    val finishedAt = session?.finishedAtMillis
+    val meta = if (session != null && finishedAt != null) {
+        stringResource(R.string.workout_done_meta, ((finishedAt - session.startedAtMillis) / 60_000).toInt().coerceAtLeast(1))
+    } else {
+        buildList {
+            add(stringResource(R.string.plan_workout_minutes, workout.estimatedMinutes))
+            add(stringResource(R.string.workout_exercise_count, workout.main.size))
+            if (plan.profile.place == TrainingPlace.Both) add(stringResource(workout.venue.labelRes()))
+        }.joinToString(" · ")
+    }
     HeroCard(
-        label = stringResource(R.string.today_workout_label),
+        label = stringResource(if (finishedAt != null) R.string.workout_done else R.string.today_workout_label),
         title = stringResource(workout.dayType.labelRes()),
         meta = meta,
         body = null,
-        buttonText = stringResource(R.string.action_see_workout),
-        onClick = { onOpenWorkout(day.date) },
+        buttonText = when {
+            finishedAt != null -> stringResource(R.string.action_see_workout)
+            session != null -> stringResource(R.string.action_continue_workout)
+            else -> stringResource(R.string.action_start_workout)
+        },
+        onClick = { if (finishedAt != null) onOpenWorkout(day.date) else onStartWorkout(day.date) },
+        secondaryText = if (finishedAt == null) stringResource(R.string.action_see_exercises) else null,
+        onSecondary = { onOpenWorkout(day.date) },
     )
 }
 
@@ -206,6 +227,8 @@ private fun HeroCard(
     body: String?,
     buttonText: String?,
     onClick: () -> Unit,
+    secondaryText: String? = null,
+    onSecondary: () -> Unit = {},
 ) {
     val colors = RoutineFitnessTheme.colors
     Column(
@@ -249,6 +272,11 @@ private fun HeroCard(
                 Text(text = buttonText, style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.width(10.dp))
                 Icon(imageVector = RfIcons.ArrowForward, contentDescription = null, modifier = Modifier.size(20.dp))
+            }
+        }
+        if (secondaryText != null) {
+            TextButton(onClick = onSecondary, modifier = Modifier.fillMaxWidth()) {
+                Text(text = secondaryText, style = MaterialTheme.typography.labelLarge, color = colors.heroContent)
             }
         }
     }

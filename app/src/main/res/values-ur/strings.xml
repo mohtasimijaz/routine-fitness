@@ -290,4 +290,44 @@
     <string name="diet_day_total">دن کا کل: %1$s کیلوریز · ہدف %2$s کیلوریز</string>
     <string name="meal_kcal">%s کیلوریز</string>
     <string name="meal_macros">پروٹین %1$d گرام · کاربز %2$d گرام · چکنائی %3$d گرام</string>
+
+    <!-- Workout player -->
+    <string name="action_start_workout">ورزش شروع کریں</string>
+    <string name="action_continue_workout">ورزش جاری رکھیں</string>
+    <string name="action_see_exercises">ورزشیں دیکھیں</string>
+    <string name="workout_done">مکمل ✓</string>
+    <string name="workout_done_meta">مکمل · %d منٹ</string>
+    <string name="plan_week_done">%1$d/%2$d مکمل</string>
+    <string name="player_exercise_of">ورزش %1$d از %2$d · %3$s</string>
+    <string name="player_set">سیٹ %d</string>
+    <string name="player_set_now">سیٹ %d · ابھی</string>
+    <string name="player_set_done_rest">سیٹ مکمل · %d سیکنڈ آرام</string>
+    <string name="player_done">ہو گیا</string>
+    <string name="player_start">شروع کریں</string>
+    <string name="player_pause">روکیں</string>
+    <string name="player_resume">جاری رکھیں</string>
+    <string name="player_rest">آرام</string>
+    <string name="player_add_rest">+15 سیکنڈ</string>
+    <string name="player_skip_rest">آرام چھوڑیں</string>
+    <string name="player_skip_exercise">یہ ورزش چھوڑیں</string>
+    <string name="player_up_next">اس کے بعد</string>
+    <string name="player_up_next_rest">اس کے بعد · %d سیکنڈ آرام کے بعد</string>
+    <string name="player_switch_sides">طرف بدلیں</string>
+    <string name="player_reps">ریپس</string>
+    <string name="player_weight">وزن</string>
+    <string name="player_add_weight">وزن لکھیں</string>
+    <string name="player_end_title">ورزش ختم کریں؟</string>
+    <string name="player_end_body">آپ کے مکمل سیٹ محفوظ ہیں۔ آپ ایپ بند کر کے بعد میں \"آج\" سے بھی جاری رکھ سکتے ہیں۔</string>
+    <string name="player_end_confirm">ابھی ختم کریں</string>
+    <string name="player_keep_going">جاری رکھیں</string>
+    <string name="finish_title">ورزش مکمل!</string>
+    <string name="finish_body">شاباش۔ ہر مکمل سیٹ محفوظ ہو گیا ہے۔</string>
+    <string name="finish_time">وقت</string>
+    <string name="finish_sets">سیٹس</string>
+    <string name="action_back_today">\"آج\" پر واپس</string>
+    <string name="cd_end_workout">ورزش ختم کریں</string>
+    <string name="cd_sound_on">آواز آن</string>
+    <string name="cd_sound_off">آواز بند</string>
+    <string name="cd_less">کم</string>
+    <string name="cd_more">زیادہ</string>
 </resources>

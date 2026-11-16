@@ -1,0 +1,113 @@
+package io.github.mohtasimijaz.routinefitness.data.log
+
+import android.content.Context
+import androidx.room.Dao
+import androidx.room.Database
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
+import androidx.room.Insert
+import androidx.room.PrimaryKey
+import androidx.room.Query
+import androidx.room.Room
+import androidx.room.RoomDatabase
+import kotlinx.coroutines.flow.Flow
+
+/**
+ * One workout the user started, for one day of the plan.
+ * [finishedAtMillis] is null while it is still in progress.
+ */
+@Entity(tableName = "workout_sessions", indices = [Index(value = ["epochDay"])])
+data class WorkoutSession(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    /** The plan day this workout belongs to (LocalDate.toEpochDay()). */
+    val epochDay: Long,
+    /** DayType name, e.g. "FullBodyA" (kept for history if the plan changes later). */
+    val dayType: String,
+    val startedAtMillis: Long,
+    val finishedAtMillis: Long? = null,
+)
+
+/** One finished set (or one finished warm-up, finisher or stretch item). */
+@Entity(
+    tableName = "set_logs",
+    foreignKeys = [
+        ForeignKey(
+            entity = WorkoutSession::class,
+            parentColumns = ["id"],
+            childColumns = ["sessionId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+    indices = [Index(value = ["sessionId"]), Index(value = ["exerciseId"])],
+)
+data class SetLog(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val sessionId: Long,
+    /** Position of the item in the workout (warm-up, main, finisher, stretch in order). */
+    val itemIndex: Int,
+    val exerciseId: String,
+    /** 1-based. */
+    val setNumber: Int,
+    /** Reps, seconds or minutes actually done, depending on the exercise. */
+    val amount: Int,
+    /** Weight used, in kg; null for bodyweight exercises. */
+    val weightKg: Double? = null,
+    val completedAtMillis: Long,
+)
+
+@Dao
+interface WorkoutLogDao {
+
+    @Insert
+    suspend fun insertSession(session: WorkoutSession): Long
+
+    @Query("UPDATE workout_sessions SET finishedAtMillis = :finishedAt WHERE id = :sessionId")
+    suspend fun finishSession(sessionId: Long, finishedAt: Long)
+
+    @Query("DELETE FROM workout_sessions WHERE id = :sessionId")
+    suspend fun deleteSession(sessionId: Long)
+
+    @Query("SELECT * FROM workout_sessions WHERE id = :sessionId")
+    suspend fun session(sessionId: Long): WorkoutSession?
+
+    /** The latest workout started for a plan day, finished or not. */
+    @Query("SELECT * FROM workout_sessions WHERE epochDay = :epochDay ORDER BY startedAtMillis DESC LIMIT 1")
+    suspend fun latestSessionForDay(epochDay: Long): WorkoutSession?
+
+    @Query("SELECT * FROM workout_sessions ORDER BY startedAtMillis DESC")
+    fun observeSessions(): Flow<List<WorkoutSession>>
+
+    @Insert
+    suspend fun insertSet(set: SetLog): Long
+
+    @Query("SELECT * FROM set_logs WHERE sessionId = :sessionId ORDER BY itemIndex, setNumber")
+    suspend fun setsForSession(sessionId: Long): List<SetLog>
+
+    @Query("SELECT COUNT(*) FROM set_logs WHERE sessionId = :sessionId")
+    suspend fun setCount(sessionId: Long): Int
+
+    /** Weight used the last time this exercise was done, for the suggestion next time. */
+    @Query(
+        "SELECT weightKg FROM set_logs WHERE exerciseId = :exerciseId AND weightKg IS NOT NULL " +
+            "ORDER BY completedAtMillis DESC LIMIT 1",
+    )
+    suspend fun lastWeightKg(exerciseId: String): Double?
+}
+
+@Database(entities = [WorkoutSession::class, SetLog::class], version = 1, exportSchema = true)
+abstract class AppDatabase : RoomDatabase() {
+
+    abstract fun workoutLogDao(): WorkoutLogDao
+
+    companion object {
+        @Volatile
+        private var instance: AppDatabase? = null
+
+        fun get(context: Context): AppDatabase = instance ?: synchronized(this) {
+            instance ?: Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, "routine_fitness.db")
+                .build()
+                .also { instance = it }
+        }
+    }
+}

@@ -51,6 +51,7 @@ class MainActivity : ComponentActivity() {
                         profile = profile,
                         onLanguageChange = settingsRepository::setLanguage,
                         onThemeModeChange = settingsRepository::setThemeMode,
+                        onWorkoutSoundChange = settingsRepository::setWorkoutSound,
                         onSaveProfile = profileRepository::save,
                     )
                 }

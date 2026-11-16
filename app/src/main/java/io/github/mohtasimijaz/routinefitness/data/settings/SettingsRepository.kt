@@ -22,6 +22,8 @@ enum class ThemeMode(val key: String) {
 data class AppSettings(
     val language: AppLanguage = AppLanguage.English,
     val themeMode: ThemeMode = ThemeMode.System,
+    /** Beep at the end of rest and countdowns in the workout player. */
+    val workoutSound: Boolean = true,
 )
 
 /**
@@ -37,6 +39,7 @@ class SettingsRepository(context: Context) {
         AppSettings(
             language = AppLanguage.fromTag(prefs.getString(KEY_LANGUAGE, null)),
             themeMode = ThemeMode.fromKey(prefs.getString(KEY_THEME_MODE, null)),
+            workoutSound = prefs.getBoolean(KEY_WORKOUT_SOUND, true),
         )
     )
     val settings: StateFlow<AppSettings> = _settings.asStateFlow()
@@ -51,9 +54,15 @@ class SettingsRepository(context: Context) {
         _settings.update { it.copy(themeMode = mode) }
     }
 
+    fun setWorkoutSound(on: Boolean) {
+        prefs.edit { putBoolean(KEY_WORKOUT_SOUND, on) }
+        _settings.update { it.copy(workoutSound = on) }
+    }
+
     private companion object {
         const val PREFS_NAME = "routine_fitness_settings"
         const val KEY_LANGUAGE = "language"
         const val KEY_THEME_MODE = "theme_mode"
+        const val KEY_WORKOUT_SOUND = "workout_sound"
     }
 }

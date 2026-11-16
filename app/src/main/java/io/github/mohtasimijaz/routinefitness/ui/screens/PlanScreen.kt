@@ -57,7 +57,7 @@ import java.time.format.DateTimeFormatter
 
 /** The whole plan, week by week. The current week starts open. */
 @Composable
-fun PlanScreen(plan: FitnessPlan?, onOpenWorkout: (LocalDate) -> Unit) {
+fun PlanScreen(plan: FitnessPlan?, isDone: (LocalDate) -> Boolean, onOpenWorkout: (LocalDate) -> Unit) {
     if (plan == null) {
         TabScreenLayout {
             ScreenHeader(title = stringResource(R.string.plan_title))
@@ -112,6 +112,7 @@ fun PlanScreen(plan: FitnessPlan?, onOpenWorkout: (LocalDate) -> Unit) {
                 isCurrent = week == current,
                 open = open,
                 today = today,
+                isDone = isDone,
                 onToggle = { openWeeks = if (open) openWeeks - week else openWeeks + week },
                 onOpenWorkout = onOpenWorkout,
             )
@@ -137,6 +138,7 @@ private fun WeekCard(
     isCurrent: Boolean,
     open: Boolean,
     today: LocalDate,
+    isDone: (LocalDate) -> Boolean,
     onToggle: () -> Unit,
     onOpenWorkout: (LocalDate) -> Unit,
 ) {
@@ -176,6 +178,15 @@ private fun WeekCard(
                     color = colors.inkSecondary,
                 )
             }
+            val trainingDays = days.filter { it.workout != null }
+            val doneCount = trainingDays.count { isDone(it.date) }
+            if (doneCount > 0) {
+                Pill(
+                    text = stringResource(R.string.plan_week_done, doneCount, trainingDays.size),
+                    background = colors.surfaceAlt,
+                    content = colors.inkSecondary,
+                )
+            }
             if (isCurrent) {
                 Pill(text = stringResource(R.string.plan_this_week), background = colors.primarySoft, content = colors.primaryInk)
             }
@@ -191,14 +202,14 @@ private fun WeekCard(
         if (open) {
             days.forEach { day ->
                 HorizontalDivider(color = colors.line)
-                DayRow(plan, day, isToday = day.date == today, onOpenWorkout = onOpenWorkout)
+                DayRow(plan, day, isToday = day.date == today, done = isDone(day.date), onOpenWorkout = onOpenWorkout)
             }
         }
     }
 }
 
 @Composable
-private fun DayRow(plan: FitnessPlan, day: PlanDay, isToday: Boolean, onOpenWorkout: (LocalDate) -> Unit) {
+private fun DayRow(plan: FitnessPlan, day: PlanDay, isToday: Boolean, done: Boolean, onOpenWorkout: (LocalDate) -> Unit) {
     val colors = RoutineFitnessTheme.colors
     val locale = currentLocale()
     val workout = day.workout
@@ -233,6 +244,9 @@ private fun DayRow(plan: FitnessPlan, day: PlanDay, isToday: Boolean, onOpenWork
                 }.joinToString(" · ")
                 Text(text = meta, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)
             }
+        }
+        if (done && workout != null) {
+            Pill(text = stringResource(R.string.workout_done), background = colors.primarySoft, content = colors.primaryInk)
         }
         if (isToday) {
             Pill(text = stringResource(R.string.tab_today), background = colors.primary, content = colors.onPrimary)

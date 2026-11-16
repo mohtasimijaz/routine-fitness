@@ -294,4 +294,44 @@
     <string name="diet_day_total">Day total: %1$s kcal · target %2$s kcal</string>
     <string name="meal_kcal">%s kcal</string>
     <string name="meal_macros">Protein %1$d g · Carbs %2$d g · Fat %3$d g</string>
+
+    <!-- Workout player -->
+    <string name="action_start_workout">Start workout</string>
+    <string name="action_continue_workout">Continue workout</string>
+    <string name="action_see_exercises">See the exercises</string>
+    <string name="workout_done">Done ✓</string>
+    <string name="workout_done_meta">Finished · %d min</string>
+    <string name="plan_week_done">%1$d/%2$d done</string>
+    <string name="player_exercise_of">Exercise %1$d of %2$d · %3$s</string>
+    <string name="player_set">Set %d</string>
+    <string name="player_set_now">Set %d · now</string>
+    <string name="player_set_done_rest">Set done · rest %d s</string>
+    <string name="player_done">Done</string>
+    <string name="player_start">Start</string>
+    <string name="player_pause">Pause</string>
+    <string name="player_resume">Resume</string>
+    <string name="player_rest">Rest</string>
+    <string name="player_add_rest">+15 s</string>
+    <string name="player_skip_rest">Skip rest</string>
+    <string name="player_skip_exercise">Skip this exercise</string>
+    <string name="player_up_next">Up next</string>
+    <string name="player_up_next_rest">Up next · after %d s rest</string>
+    <string name="player_switch_sides">Switch sides</string>
+    <string name="player_reps">Reps</string>
+    <string name="player_weight">Weight</string>
+    <string name="player_add_weight">Add weight</string>
+    <string name="player_end_title">End workout?</string>
+    <string name="player_end_body">Your finished sets are saved. You can also close the app and continue later from Today.</string>
+    <string name="player_end_confirm">Finish now</string>
+    <string name="player_keep_going">Keep going</string>
+    <string name="finish_title">Workout complete!</string>
+    <string name="finish_body">Great work. Every finished set is saved.</string>
+    <string name="finish_time">Time</string>
+    <string name="finish_sets">Sets</string>
+    <string name="action_back_today">Back to Today</string>
+    <string name="cd_end_workout">End workout</string>
+    <string name="cd_sound_on">Sound on</string>
+    <string name="cd_sound_off">Sound off</string>
+    <string name="cd_less">Less</string>
+    <string name="cd_more">More</string>
 </resources>
