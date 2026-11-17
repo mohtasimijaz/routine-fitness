@@ -58,7 +58,8 @@ import java.time.LocalDate
  * @param savedProfile null on first launch. When set, the flow opens on the
  *   review page with the saved answers, for "Change your answers" in Settings.
  * @param onCancel only used when changing answers: leave without saving.
- * @param startFresh when changing answers, start the plan again from today ("Make a new plan").
+ * @param startFresh "Start a new plan": every answer starts empty, the questions start at step 1,
+ *   and the new plan starts today. Back on step 1 leaves without changing anything.
  */
 @Composable
 fun OnboardingFlow(
@@ -69,17 +70,23 @@ fun OnboardingFlow(
     modifier: Modifier = Modifier,
     onCancel: () -> Unit = {},
     startFresh: Boolean = false,
-    /** After "Delete plan": keep the person's details, clear the plan choices to pick again. */
-    personalDetailsOnly: Boolean = false,
 ) {
     val isEditing = savedProfile != null
     var draft by rememberSaveable {
         mutableStateOf(
-            savedProfile?.let { OnboardingDraft.from(it).let { draft -> if (personalDetailsOnly) draft.forNewPlan() else draft } }
+            savedProfile?.let { OnboardingDraft.from(it).let { draft -> if (startFresh) draft.forNewPlan() else draft } }
                 ?: OnboardingDraft(),
         )
     }
-    var page by rememberSaveable { mutableStateOf(if (isEditing) OnboardingPage.Review else OnboardingPage.Welcome) }
+    var page by rememberSaveable {
+        mutableStateOf(
+            when {
+                startFresh -> FIRST_QUESTION
+                isEditing -> OnboardingPage.Review
+                else -> OnboardingPage.Welcome
+            },
+        )
+    }
     // True while the user is changing one answer from the review page:
     // Continue and Back then return straight to the review page.
     var editingFromReview by rememberSaveable { mutableStateOf(false) }
@@ -105,11 +112,13 @@ fun OnboardingFlow(
 
     fun goBack() {
         when {
-            page == OnboardingPage.Review && isEditing -> onCancel()
+            page == OnboardingPage.Review && isEditing && !startFresh -> onCancel()
             editingFromReview -> {
                 editingFromReview = false
                 goTo(OnboardingPage.Review)
             }
+            // A new plan: Back on step 1 leaves without changing anything.
+            page == FIRST_QUESTION && startFresh -> onCancel()
             page.ordinal > 0 -> goTo(OnboardingPage.entries[page.ordinal - 1])
         }
     }
@@ -271,3 +280,6 @@ private fun BottomAction(
             .padding(top = 12.dp, bottom = 16.dp),
     )
 }
+
+/** "Start a new plan" begins here (step 1); the welcome page is only for the first launch. */
+private val FIRST_QUESTION = OnboardingPage.Language

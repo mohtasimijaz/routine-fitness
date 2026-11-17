@@ -401,7 +401,7 @@ fun RoutineFitnessApp(
                 )
             }
             composable(Routes.NEW_PLAN) {
-                // Same as changing answers, but the new plan starts today.
+                // A new plan: all questions answered again from empty, starting today.
                 OnboardingFlow(
                     savedProfile = profile,
                     language = settings.language,
@@ -412,9 +412,8 @@ fun RoutineFitnessApp(
                         showPlanReady = true
                     },
                     onCancel = { navController.popBackStack() },
+                    // Every answer starts empty, from step 1.
                     startFresh = true,
-                    // After "Delete plan" only the person's details carry over; plan choices are picked again.
-                    personalDetailsOnly = !hasPlan,
                 )
             }
         }

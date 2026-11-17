@@ -199,19 +199,13 @@ data class OnboardingDraft(
     )
 
     /**
-     * For a new plan after "Delete plan": keeps who the person is (name, sex, age,
-     * height, weight and their units) and clears every plan choice, which they pick again.
+     * For "Start a new plan": every answer starts empty again (name, body, goal, days, food...),
+     * so the person answers each question afresh. Only the kg/lb and cm/ft choices are kept,
+     * because they are app settings, not answers.
      */
     fun forNewPlan(): OnboardingDraft = OnboardingDraft(
-        name = name,
-        sex = sex,
-        ageText = ageText,
         heightUnit = heightUnit,
-        heightCmText = heightCmText,
-        heightFeetText = heightFeetText,
-        heightInchesText = heightInchesText,
         weightUnit = weightUnit,
-        weightText = weightText,
         planLengthChosen = false,
         reminderChosen = false,
     )

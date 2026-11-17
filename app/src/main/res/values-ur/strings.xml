@@ -398,9 +398,9 @@
     <string name="settings_new_plan">نیا پلان شروع کریں</string>
     <string name="settings_new_plan_body">آج سے شروع ہوگا۔ آپ کی ورزشوں کا ریکارڈ اور وزن کا لاگ محفوظ رہیں گے۔</string>
     <string name="settings_delete_plan">پلان حذف کریں</string>
-    <string name="settings_delete_plan_body">یہ پلان ہٹا دیں۔ آپ کا نام، جسم کی تفصیلات، ترتیبات اور وزن کا لاگ محفوظ رہیں گے۔</string>
+    <string name="settings_delete_plan_body">یہ پلان ہٹا دیں۔ آپ کی ترتیبات اور وزن کا لاگ محفوظ رہیں گے۔</string>
     <string name="delete_plan_title">اپنا پلان حذف کریں؟</string>
-    <string name="delete_plan_body">اس سے آپ کا موجودہ پلان، اس کی مکمل ورزشیں اور بدلے گئے کھانے حذف ہو جائیں گے، اور یاد دہانی بند ہو جائے گی۔ آپ کا نام، جسم کی تفصیلات، زبان، ظاہری انداز اور وزن کا لاگ محفوظ رہیں گے، اس لیے نیا پلان ایک منٹ میں بن جائے گا۔ یہ واپس نہیں ہو سکتا۔</string>
+    <string name="delete_plan_body">اس سے آپ کا موجودہ پلان، اس کی مکمل ورزشیں اور بدلے گئے کھانے حذف ہو جائیں گے، اور یاد دہانی بند ہو جائے گی۔ آپ کی زبان، ظاہری انداز اور وزن کا لاگ محفوظ رہیں گے۔ نیا پلان بناتے وقت سب سوال دوبارہ پوچھے جائیں گے۔ یہ واپس نہیں ہو سکتا۔</string>
     <string name="delete_plan_confirm">حذف کریں</string>
 
     <!-- No plan (after Delete plan) -->

@@ -402,9 +402,9 @@
     <string name="settings_new_plan">Start a new plan</string>
     <string name="settings_new_plan_body">Starts today. Your workout history and weight log are kept.</string>
     <string name="settings_delete_plan">Delete plan</string>
-    <string name="settings_delete_plan_body">Remove this plan. Your name, body details, settings and weight log are kept.</string>
+    <string name="settings_delete_plan_body">Remove this plan. Your settings and weight log are kept.</string>
     <string name="delete_plan_title">Delete your plan?</string>
-    <string name="delete_plan_body">This deletes your current plan, its finished workouts and meal swaps, and turns off the reminder. Your name, body details, language, theme and weight log are kept, so a new plan takes a minute. This can\'t be undone.</string>
+    <string name="delete_plan_body">This deletes your current plan, its finished workouts and meal swaps, and turns off the reminder. Your language, theme and weight log are kept. A new plan asks every question again. This can\'t be undone.</string>
     <string name="delete_plan_confirm">Delete</string>
 
     <!-- No plan (after Delete plan) -->
