@@ -133,6 +133,9 @@
     <string name="days_too_few">Pick at least 3 days.</string>
     <string name="days_too_many">Leave at least 1 rest day.</string>
     <string name="days_suggested">We\'ve suggested days that suit your level. Change them if you like.</string>
+    <string name="days_beginner_title">Tip: start with 3 days</string>
+    <string name="days_beginner_body">For beginners, 3 days a week with rest days in between gives the best results. You can still keep your days.</string>
+    <string name="days_beginner_use_three">Use Mon, Wed and Fri</string>
 
     <string name="diet_type_title">How do you eat?</string>
     <string name="diet_type_body">Your meals will only use foods that fit.</string>

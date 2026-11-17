@@ -61,6 +61,9 @@ object Foods {
     val greekYogurt = Food("greek_yogurt", R.string.ingredient_greek_yogurt, AmountUnit.Grams, unitGrams = 1.0f, cupGrams = 245.0f)
     val milk = Food("milk", R.string.ingredient_milk, AmountUnit.Millilitres, unitGrams = 1.03f, cupGrams = null)
     val milkLow = Food("milk_low", R.string.ingredient_milk_low, AmountUnit.Millilitres, unitGrams = 1.03f, cupGrams = null)
+    val milkSkim = Food("milk_skim", R.string.ingredient_milk_skim, AmountUnit.Millilitres, unitGrams = 1.035f, cupGrams = null)
+    val whey = Food("whey", R.string.ingredient_whey, AmountUnit.Grams, unitGrams = 1.0f, cupGrams = null)
+    val soyNuts = Food("soy_nuts", R.string.ingredient_soy_nuts, AmountUnit.Grams, unitGrams = 1.0f, cupGrams = null)
     val egg = Food("egg", R.string.ingredient_egg, AmountUnit.Piece, unitGrams = 50.0f, cupGrams = null)
     val eggWhite = Food("egg_white", R.string.ingredient_egg_white, AmountUnit.Piece, unitGrams = 33.0f, cupGrams = null)
     val chai = Food("chai", R.string.ingredient_chai, AmountUnit.Piece, unitGrams = 154.0f, cupGrams = null)
@@ -144,6 +147,10 @@ object MealRecipes {
         "b23" to listOf(Ingredient(Foods.besan, 45.0f), Ingredient(Foods.paneer, 50.0f), Ingredient(Foods.onion, 15.0f), Ingredient(Foods.oil, 4.5f), Ingredient(Foods.yogurt, 80.0f)),
         "b24" to listOf(Ingredient(Foods.greekYogurt, 250.0f), Ingredient(Foods.oats, 25.0f), Ingredient(Foods.blueberries, 80.0f), Ingredient(Foods.almonds, 10.0f), Ingredient(Foods.chia, 5.0f)),
         "b25" to listOf(Ingredient(Foods.tofu, 150.0f), Ingredient(Foods.spinach, 30.0f), Ingredient(Foods.tomato, 30.0f), Ingredient(Foods.oil, 4.5f), Ingredient(Foods.bread, 32.0f)),
+        "b26" to listOf(Ingredient(Foods.besan, 30.0f), Ingredient(Foods.soya, 20.0f), Ingredient(Foods.onion, 15.0f), Ingredient(Foods.oil, 4.5f), Ingredient(Foods.greekYogurt, 120.0f), Ingredient(Foods.cucumber, 30.0f)),
+        "b27" to listOf(Ingredient(Foods.oats, 35.0f), Ingredient(Foods.whey, 25.0f), Ingredient(Foods.milkSkim, 207.0f), Ingredient(Foods.blueberries, 50.0f)),
+        "b28" to listOf(Ingredient(Foods.tofu, 150.0f), Ingredient(Foods.onion, 20.0f), Ingredient(Foods.tomato, 40.0f), Ingredient(Foods.oil, 4.5f), Ingredient(Foods.roti, 35.0f)),
+        "b29" to listOf(Ingredient(Foods.paneer, 40.0f), Ingredient(Foods.soya, 20.0f), Ingredient(Foods.tomato, 40.0f), Ingredient(Foods.onion, 20.0f), Ingredient(Foods.oil, 2.25f), Ingredient(Foods.roti, 35.0f), Ingredient(Foods.greekYogurt, 100.0f)),
         "l1" to listOf(Ingredient(Foods.moong, 200.0f), Ingredient(Foods.oil, 4.5f), Ingredient(Foods.rice, 150.0f), Ingredient(Foods.salad, 80.0f)),
         "l2" to listOf(Ingredient(Foods.chana, 160.0f), Ingredient(Foods.tomato, 50.0f), Ingredient(Foods.onion, 30.0f), Ingredient(Foods.oil, 4.5f), Ingredient(Foods.roti, 70.0f), Ingredient(Foods.yogurt, 100.0f), Ingredient(Foods.cucumber, 30.0f)),
         "l3" to listOf(Ingredient(Foods.mixedVeg, 200.0f), Ingredient(Foods.oil, 9.0f), Ingredient(Foods.roti, 70.0f), Ingredient(Foods.yogurt, 120.0f)),
@@ -171,6 +178,9 @@ object MealRecipes {
         "l25" to listOf(Ingredient(Foods.soya, 40.0f), Ingredient(Foods.tomato, 80.0f), Ingredient(Foods.onion, 40.0f), Ingredient(Foods.yogurt, 40.0f), Ingredient(Foods.oil, 9.0f), Ingredient(Foods.rice, 150.0f)),
         "l26" to listOf(Ingredient(Foods.rajma, 180.0f), Ingredient(Foods.tomato, 50.0f), Ingredient(Foods.onion, 30.0f), Ingredient(Foods.oil, 4.5f), Ingredient(Foods.rice, 140.0f), Ingredient(Foods.yogurt, 100.0f)),
         "l27" to listOf(Ingredient(Foods.tofu, 150.0f), Ingredient(Foods.edamame, 60.0f), Ingredient(Foods.broccoli, 60.0f), Ingredient(Foods.capsicum, 50.0f), Ingredient(Foods.oil, 4.5f), Ingredient(Foods.soySauce, 10.0f), Ingredient(Foods.rice, 140.0f)),
+        "l28" to listOf(Ingredient(Foods.soya, 45.0f), Ingredient(Foods.peas, 50.0f), Ingredient(Foods.tomato, 60.0f), Ingredient(Foods.onion, 30.0f), Ingredient(Foods.oil, 4.5f), Ingredient(Foods.roti, 35.0f), Ingredient(Foods.greekYogurt, 100.0f)),
+        "l29" to listOf(Ingredient(Foods.masoor, 150.0f), Ingredient(Foods.tofu, 100.0f), Ingredient(Foods.spinach, 40.0f), Ingredient(Foods.quinoa, 80.0f), Ingredient(Foods.oliveOil, 4.5f), Ingredient(Foods.greekYogurt, 50.0f)),
+        "l30" to listOf(Ingredient(Foods.soya, 40.0f), Ingredient(Foods.rice, 120.0f), Ingredient(Foods.peas, 40.0f), Ingredient(Foods.onion, 20.0f), Ingredient(Foods.oil, 4.5f), Ingredient(Foods.greekYogurt, 120.0f)),
         "d1" to listOf(Ingredient(Foods.mash, 200.0f), Ingredient(Foods.ghee, 4.5f), Ingredient(Foods.brownRice, 180.0f)),
         "d2" to listOf(Ingredient(Foods.masoor, 200.0f), Ingredient(Foods.oil, 4.5f), Ingredient(Foods.roti, 70.0f), Ingredient(Foods.salad, 80.0f)),
         "d3" to listOf(Ingredient(Foods.potato, 100.0f), Ingredient(Foods.cauliflower, 120.0f), Ingredient(Foods.oil, 9.0f), Ingredient(Foods.roti, 70.0f), Ingredient(Foods.yogurt, 100.0f), Ingredient(Foods.cucumber, 30.0f)),
@@ -197,6 +207,9 @@ object MealRecipes {
         "d24" to listOf(Ingredient(Foods.soya, 25.0f), Ingredient(Foods.paneer, 60.0f), Ingredient(Foods.yogurt, 40.0f), Ingredient(Foods.capsicum, 40.0f), Ingredient(Foods.onion, 30.0f), Ingredient(Foods.oil, 4.5f), Ingredient(Foods.roti, 35.0f), Ingredient(Foods.salad, 80.0f)),
         "d25" to listOf(Ingredient(Foods.masoor, 180.0f), Ingredient(Foods.paneer, 50.0f), Ingredient(Foods.oil, 4.5f), Ingredient(Foods.roti, 35.0f), Ingredient(Foods.yogurt, 80.0f), Ingredient(Foods.cucumber, 20.0f)),
         "d26" to listOf(Ingredient(Foods.tofu, 150.0f), Ingredient(Foods.chana, 60.0f), Ingredient(Foods.cannedTomato, 100.0f), Ingredient(Foods.onion, 30.0f), Ingredient(Foods.oil, 4.5f), Ingredient(Foods.rice, 140.0f)),
+        "d27" to listOf(Ingredient(Foods.spinach, 150.0f), Ingredient(Foods.soya, 35.0f), Ingredient(Foods.tomato, 40.0f), Ingredient(Foods.onion, 30.0f), Ingredient(Foods.oil, 4.5f), Ingredient(Foods.roti, 35.0f), Ingredient(Foods.greekYogurt, 80.0f)),
+        "d28" to listOf(Ingredient(Foods.tofu, 150.0f), Ingredient(Foods.greekYogurt, 40.0f), Ingredient(Foods.quinoa, 100.0f), Ingredient(Foods.cucumber, 50.0f), Ingredient(Foods.tomato, 50.0f), Ingredient(Foods.oliveOil, 4.5f)),
+        "d29" to listOf(Ingredient(Foods.soya, 40.0f), Ingredient(Foods.besan, 10.0f), Ingredient(Foods.tomato, 60.0f), Ingredient(Foods.onion, 30.0f), Ingredient(Foods.greekYogurt, 50.0f), Ingredient(Foods.oil, 4.5f), Ingredient(Foods.roti, 35.0f)),
         "s1" to listOf(Ingredient(Foods.chana, 130.0f), Ingredient(Foods.onion, 20.0f), Ingredient(Foods.tomato, 30.0f), Ingredient(Foods.cucumber, 30.0f)),
         "s2" to listOf(Ingredient(Foods.apple, 80.0f), Ingredient(Foods.banana, 60.0f), Ingredient(Foods.guava, 60.0f), Ingredient(Foods.papaya, 60.0f)),
         "s3" to listOf(Ingredient(Foods.roastedChana, 45.0f)),
@@ -220,6 +233,11 @@ object MealRecipes {
         "s21" to listOf(Ingredient(Foods.greekYogurt, 150.0f), Ingredient(Foods.milkLow, 103.0f), Ingredient(Foods.sugar, 4.2f)),
         "s22" to listOf(Ingredient(Foods.edamame, 120.0f)),
         "s23" to listOf(Ingredient(Foods.cottage, 150.0f), Ingredient(Foods.strawberries, 80.0f)),
+        "s24" to listOf(Ingredient(Foods.soyNuts, 30.0f)),
+        "s25" to listOf(Ingredient(Foods.whey, 30.0f), Ingredient(Foods.milkSkim, 259.0f), Ingredient(Foods.banana, 50.0f)),
+        "s26" to listOf(Ingredient(Foods.chana, 100.0f), Ingredient(Foods.greekYogurt, 80.0f), Ingredient(Foods.onion, 15.0f), Ingredient(Foods.tomato, 30.0f)),
+        "s27" to listOf(Ingredient(Foods.tofu, 100.0f), Ingredient(Foods.soySauce, 5.0f)),
+        "s28" to listOf(Ingredient(Foods.greekYogurt, 120.0f), Ingredient(Foods.milkSkim, 155.0f)),
     )
 
     fun forMeal(mealId: String): List<Ingredient> = recipes[mealId].orEmpty()

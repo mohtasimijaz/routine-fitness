@@ -42,9 +42,10 @@ class PlanGeneratorTest {
         assertEquals(1733, t.bmrKcal)
         assertEquals(2383, t.maintenanceKcal)
         assertEquals(1900, t.kcal)
-        assertEquals(125, t.proteinG)
+        // Weight loss: 1.8 g/kg × 78.4 kg = 141 g.
+        assertEquals(141, t.proteinG)
         assertEquals(59, t.fatG)
-        assertEquals(217, t.carbsG)
+        assertEquals(201, t.carbsG)
     }
 
     @Test
@@ -68,10 +69,35 @@ class PlanGeneratorTest {
     @Test
     fun `protein is capped for people well above a healthy weight`() {
         val heavy = NutritionCalculator.targets(profile(weightKg = 140.0))
-        // Weight at BMI 30 for 175 cm is about 91.9 kg → about 147 g, not 224 g.
-        assertTrue(heavy.proteinG in 145..149)
-        // Ali (BMI 25.6) is not affected: 1.6 × 78.4 = 125 g.
-        assertEquals(125, NutritionCalculator.targets(ali).proteinG)
+        // Weight at BMI 30 for 175 cm is about 91.9 kg → about 165 g, not 252 g.
+        assertTrue(heavy.proteinG in 163..167)
+        // Ali (BMI 25.6) is not affected: 1.8 × 78.4 = 141 g.
+        assertEquals(141, NutritionCalculator.targets(ali).proteinG)
+    }
+
+    @Test
+    fun `protein per kg follows the goal`() {
+        assertEquals(1.8, NutritionCalculator.proteinPerKg(Goal.LoseWeight), 0.0)
+        assertEquals(2.0, NutritionCalculator.proteinPerKg(Goal.BuildMuscle), 0.0)
+        assertEquals(1.6, NutritionCalculator.proteinPerKg(Goal.StayFit), 0.0)
+        // Stay fit: 1.6 × 78.4 = 125 g.
+        assertEquals(125, NutritionCalculator.targets(profile(goal = Goal.StayFit)).proteinG)
+    }
+
+    @Test
+    fun `protein never goes above 35 percent of calories`() {
+        // A short, older woman at the 1,200 kcal floor: 1.8 g/kg would be 122 g (41% of calories).
+        val small = NutritionCalculator.targets(profile(sex = Sex.Female, age = 70, heightCm = 150.0, weightKg = 68.0))
+        assertEquals(NutritionCalculator.MIN_KCAL_WOMEN, small.kcal)
+        assertEquals(105, small.proteinG) // 35% of 1,200 kcal ÷ 4
+        // Across many people, protein stays within the range and every macro is positive.
+        for (sex in Sex.entries) for (goal in Goal.entries) for (kg in listOf(40.0, 60.0, 90.0, 150.0)) {
+            for (cm in listOf(145.0, 170.0, 200.0)) for (age in listOf(16, 40, 80)) {
+                val t = NutritionCalculator.targets(profile(sex = sex, goal = goal, age = age, heightCm = cm, weightKg = kg))
+                assertTrue("$sex $goal $kg $cm $age", t.proteinG * 4 <= t.kcal * NutritionCalculator.MAX_PROTEIN_SHARE + 2)
+                assertTrue("$sex $goal $kg $cm $age", t.carbsG > 0 && t.fatG > 0)
+            }
+        }
     }
 
     // ------------------------------------------------------------ Splits and progression

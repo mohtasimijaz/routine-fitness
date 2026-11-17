@@ -24,11 +24,11 @@ class LibraryTest {
     fun `library has all approved items`() {
         assertEquals(82, exercises.size)
         assertEquals((1..82).toList(), exercises.map { it.number })
-        assertEquals(101, meals.size)
-        assertEquals(25, meals.count { it.slot == MealSlot.Breakfast })
-        assertEquals(27, meals.count { it.slot == MealSlot.Lunch })
-        assertEquals(26, meals.count { it.slot == MealSlot.Dinner })
-        assertEquals(23, meals.count { it.slot == MealSlot.Snack })
+        assertEquals(116, meals.size)
+        assertEquals(29, meals.count { it.slot == MealSlot.Breakfast })
+        assertEquals(30, meals.count { it.slot == MealSlot.Lunch })
+        assertEquals(29, meals.count { it.slot == MealSlot.Dinner })
+        assertEquals(28, meals.count { it.slot == MealSlot.Snack })
     }
 
     @Test
@@ -63,14 +63,15 @@ class LibraryTest {
     @Test
     fun `meal choices match the approved meal-count table`() {
         // Breakfast, lunch, dinner, snacks (notes/fitness-content-v1.md, "Meal counts per setup choice",
-        // plus the 14 high-protein vegetarian meals added on 2026-11-17, notes/nutrition/meal_data.py).
+        // plus the 14 high-protein vegetarian meals added on 2026-11-17 and 15 more for the 1.8 g/kg
+        // weight-loss protein target (10 Pakistani, 5 international), notes/nutrition/meal_data.py).
         val expected = mapOf(
-            DietType.Veg to FoodStyle.Pakistani to listOf(8, 8, 8, 10),
-            DietType.Veg to FoodStyle.International to listOf(8, 6, 6, 9),
-            DietType.VegEggs to FoodStyle.Pakistani to listOf(11, 8, 8, 11),
-            DietType.VegEggs to FoodStyle.International to listOf(11, 6, 8, 10),
-            DietType.NonVeg to FoodStyle.Pakistani to listOf(13, 15, 14, 12),
-            DietType.NonVeg to FoodStyle.International to listOf(12, 12, 12, 11),
+            DietType.Veg to FoodStyle.Pakistani to listOf(11, 10, 10, 13),
+            DietType.Veg to FoodStyle.International to listOf(9, 7, 7, 11),
+            DietType.VegEggs to FoodStyle.Pakistani to listOf(14, 10, 10, 14),
+            DietType.VegEggs to FoodStyle.International to listOf(12, 7, 9, 12),
+            DietType.NonVeg to FoodStyle.Pakistani to listOf(16, 17, 16, 15),
+            DietType.NonVeg to FoodStyle.International to listOf(13, 13, 13, 13),
         )
         expected.forEach { (choice, counts) ->
             val (diet, style) = choice

@@ -152,4 +152,18 @@ class OnboardingDraftTest {
         assertEquals(11, OnboardingPage.STEP_COUNT)
         assertEquals(10, OnboardingPage.PlanLength.stepNumber)
     }
+
+    @Test
+    fun `beginners picking more than 3 days get the 3-day tip`() {
+        assertFalse(complete.beginnerHasManyDays) // Mon, Wed, Fri
+        val five = complete.withDayToggled(DayOfWeek.TUESDAY).withDayToggled(DayOfWeek.SATURDAY)
+        assertTrue(five.beginnerHasManyDays)
+        // Not shown for other levels.
+        assertFalse(five.withLevel(Level.Intermediate).beginnerHasManyDays)
+        // One tap goes back to Mon, Wed, Fri.
+        val back = five.withBeginnerDays()
+        assertEquals(OnboardingDraft.suggestedDays(Level.Beginner), back.trainingDays)
+        assertFalse(back.beginnerHasManyDays)
+        assertTrue(back.daysChosenByUser)
+    }
 }

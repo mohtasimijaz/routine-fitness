@@ -38,6 +38,9 @@
     <string name="ingredient_greek_yogurt">Greek yogurt (plain, non-fat)</string>
     <string name="ingredient_milk">Milk (whole)</string>
     <string name="ingredient_milk_low">Milk (low-fat, 2%)</string>
+    <string name="ingredient_milk_skim">Milk (skimmed, fat-free)</string>
+    <string name="ingredient_whey">Whey protein powder (plain)</string>
+    <string name="ingredient_soy_nuts">Roasted soya beans</string>
     <string name="ingredient_egg">Egg</string>
     <string name="ingredient_egg_white">Egg white</string>
     <string name="ingredient_chai">Chai with milk, 1 tsp sugar</string>

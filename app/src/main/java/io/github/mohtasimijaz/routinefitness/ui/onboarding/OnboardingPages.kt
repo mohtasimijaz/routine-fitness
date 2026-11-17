@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -40,6 +41,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDefaults
 import androidx.compose.material3.rememberTimePickerState
@@ -184,7 +186,13 @@ private fun ErrorText(text: String) {
 
 /** A soft green box with an icon, used for tips and notes. */
 @Composable
-private fun TipBox(icon: ImageVector, title: String?, body: String) {
+private fun TipBox(
+    icon: ImageVector,
+    title: String?,
+    body: String,
+    actionLabel: String? = null,
+    onAction: () -> Unit = {},
+) {
     val colors = RoutineFitnessTheme.colors
     Row(
         modifier = Modifier
@@ -207,6 +215,14 @@ private fun TipBox(icon: ImageVector, title: String?, body: String) {
                 Text(text = title, style = MaterialTheme.typography.labelLarge, color = colors.primaryInk)
             }
             Text(text = body, style = MaterialTheme.typography.bodySmall, color = colors.ink)
+            if (actionLabel != null) {
+                TextButton(
+                    onClick = onAction,
+                    contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp),
+                ) {
+                    Text(text = actionLabel, style = MaterialTheme.typography.labelLarge, color = colors.primaryInk)
+                }
+            }
         }
     }
 }
@@ -729,7 +745,15 @@ private fun DaysPage(draft: OnboardingDraft, onDraftChange: (OnboardingDraft) ->
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
-        if (!draft.daysChosenByUser) {
+        if (draft.beginnerHasManyDays && count in ProfileLimits.TRAINING_DAYS) {
+            TipBox(
+                icon = RfIcons.Plan,
+                title = stringResource(R.string.days_beginner_title),
+                body = stringResource(R.string.days_beginner_body),
+                actionLabel = stringResource(R.string.days_beginner_use_three),
+                onAction = { onDraftChange(draft.withBeginnerDays()) },
+            )
+        } else if (!draft.daysChosenByUser) {
             TipBox(icon = RfIcons.Plan, title = null, body = stringResource(R.string.days_suggested))
         }
     }

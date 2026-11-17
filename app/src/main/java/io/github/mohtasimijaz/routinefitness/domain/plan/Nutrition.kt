@@ -28,6 +28,8 @@ object NutritionCalculator {
     const val MIN_KCAL_MEN = 1500
     const val MIN_KCAL_WOMEN = 1200
     private const val FAT_SHARE = 0.28
+    /** US Dietary Reference Intakes (AMDR): protein 10–35% of calories. */
+    const val MAX_PROTEIN_SHARE = 0.35
     /** BMI 30 is where "well above a healthy weight" (obesity) starts. */
     private const val PROTEIN_CAP_BMI = 30.0
 
@@ -52,7 +54,16 @@ object NutritionCalculator {
         Goal.StayFit -> 1.00
     }
 
-    fun proteinPerKg(goal: Goal): Double = if (goal == Goal.BuildMuscle) 2.0 else 1.6
+    /**
+     * ISSN 2017 (Jäger et al.): 1.4–2.0 g/kg a day for people who exercise. Weight loss uses
+     * 1.8 (not 1.6) because more protein in a calorie deficit helps keep muscle
+     * (Helms et al. 2014; 2024 meta-analysis: >1.3 g/kg protects muscle during weight loss).
+     */
+    fun proteinPerKg(goal: Goal): Double = when (goal) {
+        Goal.BuildMuscle -> 2.0
+        Goal.LoseWeight -> 1.8
+        Goal.StayFit -> 1.6
+    }
 
     /**
      * Protein is worked out from body weight, but never from more than the
@@ -70,7 +81,9 @@ object NutritionCalculator {
         // calorieAdjustmentKcal: small changes the user accepted after weight check-ins (CalorieCheck).
         val kcal = max(floorKcal(profile.sex), roundToNearest50(maintenance * goalFactor(profile.goal)) + profile.calorieAdjustmentKcal)
 
-        val proteinG = (proteinPerKg(profile.goal) * proteinWeightKg(profile.weightKg, profile.heightCm)).roundToInt()
+        val proteinByWeight = proteinPerKg(profile.goal) * proteinWeightKg(profile.weightKg, profile.heightCm)
+        // Only matters for small, low-calorie targets: protein stays within 35% of calories.
+        val proteinG = min(proteinByWeight, kcal * MAX_PROTEIN_SHARE / 4).roundToInt()
         val fatG = (kcal * FAT_SHARE / 9).roundToInt()
         val carbsG = max(0, ((kcal - proteinG * 4 - fatG * 9) / 4.0).roundToInt())
 

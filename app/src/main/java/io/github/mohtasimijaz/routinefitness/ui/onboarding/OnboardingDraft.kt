@@ -156,6 +156,18 @@ data class OnboardingDraft(
     fun withLevel(level: Level): OnboardingDraft =
         if (daysChosenByUser) copy(level = level) else copy(level = level, trainingDays = suggestedDays(level))
 
+    /**
+     * A beginner picked more training days than advised. ACSM 2009 (Progression models in
+     * resistance training): novices train 2–3 days a week, so the app suggests 3 days.
+     * It is only advice; the user can keep their days.
+     */
+    val beginnerHasManyDays: Boolean
+        get() = level == Level.Beginner && trainingDays.size > BEGINNER_ADVISED_DAYS
+
+    /** Switches to the 3 days suggested for beginners (Mon, Wed, Fri). */
+    fun withBeginnerDays(): OnboardingDraft =
+        copy(trainingDays = suggestedDays(Level.Beginner), daysChosenByUser = true)
+
     fun withDayToggled(day: DayOfWeek): OnboardingDraft = copy(
         trainingDays = if (day in trainingDays) trainingDays - day else trainingDays + day,
         daysChosenByUser = true,
@@ -212,6 +224,9 @@ data class OnboardingDraft(
     }
 
     companion object {
+
+        /** ACSM 2009: 2–3 strength days a week for novices. */
+        const val BEGINNER_ADVISED_DAYS = 3
 
         /** Prefills the setup screens with saved answers, for "Change your answers". */
         fun from(profile: UserProfile): OnboardingDraft {

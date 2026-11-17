@@ -38,6 +38,9 @@
     <string name="ingredient_greek_yogurt">یونانی دہی (سادہ، بغیر چکنائی)</string>
     <string name="ingredient_milk">دودھ</string>
     <string name="ingredient_milk_low">دودھ (کم چکنائی)</string>
+    <string name="ingredient_milk_skim">دودھ (بغیر چکنائی)</string>
+    <string name="ingredient_whey">وے پروٹین پاؤڈر (سادہ)</string>
+    <string name="ingredient_soy_nuts">بھنی ہوئی سویا بین</string>
     <string name="ingredient_egg">انڈا</string>
     <string name="ingredient_egg_white">انڈے کی سفیدی</string>
     <string name="ingredient_chai">دودھ والی چائے، 1 چائے کا چمچ چینی</string>

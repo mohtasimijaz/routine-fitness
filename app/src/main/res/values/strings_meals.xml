@@ -102,4 +102,19 @@
     <string name="meal_s21">Thick lassi (Greek yogurt &amp; milk)</string>
     <string name="meal_s22">Edamame with a pinch of salt</string>
     <string name="meal_s23">Cottage cheese &amp; berries</string>
+    <string name="meal_b26">Soya-besan chilla &amp; Greek yogurt raita</string>
+    <string name="meal_b27">Protein oats (whey &amp; skimmed milk)</string>
+    <string name="meal_b28">Masala tofu bhurji &amp; roti</string>
+    <string name="meal_l28">Soya keema matar, roti &amp; raita</string>
+    <string name="meal_l29">Lentil, tofu &amp; quinoa bowl</string>
+    <string name="meal_d27">Palak soya, roti &amp; Greek yogurt</string>
+    <string name="meal_d28">Tofu tikka with quinoa salad</string>
+    <string name="meal_s24">Roasted soya beans</string>
+    <string name="meal_s25">Whey shake with skimmed milk &amp; banana</string>
+    <string name="meal_s26">Chana chaat with Greek yogurt</string>
+    <string name="meal_s27">Spiced tofu bites</string>
+    <string name="meal_b29">Paneer-soya bhurji, roti &amp; dahi</string>
+    <string name="meal_l30">Soya chunk pulao &amp; raita</string>
+    <string name="meal_d29">Soya kofta curry &amp; roti</string>
+    <string name="meal_s28">Namkeen lassi (Greek yogurt &amp; skimmed milk)</string>
 </resources>

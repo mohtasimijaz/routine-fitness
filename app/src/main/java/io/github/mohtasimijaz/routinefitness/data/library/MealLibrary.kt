@@ -36,6 +36,10 @@ object MealLibrary {
         Meal("b23", R.string.meal_b23, MealSlot.Breakfast, Cuisine.Pakistani, MealKind.Veg, kcal = 425, proteinG = 25, carbsG = 34, fatG = 21), // Besan chilla with paneer & raita
         Meal("b24", R.string.meal_b24, MealSlot.Breakfast, Cuisine.International, MealKind.Veg, kcal = 370, proteinG = 32, carbsG = 42, fatG = 9), // Greek yogurt bowl with oats, berries & almonds
         Meal("b25", R.string.meal_b25, MealSlot.Breakfast, Cuisine.International, MealKind.Veg, kcal = 349, proteinG = 31, carbsG = 20, fatG = 19), // Tofu scramble & wholegrain toast
+        Meal("b26", R.string.meal_b26, MealSlot.Breakfast, Cuisine.Pakistani, MealKind.Veg, kcal = 301, proteinG = 30, carbsG = 30, fatG = 7), // Soya-besan chilla & Greek yogurt raita
+        Meal("b27", R.string.meal_b27, MealSlot.Breakfast, Cuisine.International, MealKind.Veg, kcal = 320, proteinG = 31, carbsG = 43, fatG = 3), // Protein oats (whey & skimmed milk)
+        Meal("b28", R.string.meal_b28, MealSlot.Breakfast, Cuisine.Pakistani, MealKind.Veg, kcal = 390, proteinG = 31, carbsG = 33, fatG = 19), // Masala tofu bhurji & roti
+        Meal("b29", R.string.meal_b29, MealSlot.Breakfast, Cuisine.Pakistani, MealKind.Veg, kcal = 402, proteinG = 34, carbsG = 40, fatG = 14), // Paneer-soya bhurji, roti & dahi
         Meal("l1", R.string.meal_l1, MealSlot.Lunch, Cuisine.Pakistani, MealKind.Veg, kcal = 460, proteinG = 19, carbsG = 84, fatG = 6), // Moong daal, rice & salad
         Meal("l2", R.string.meal_l2, MealSlot.Lunch, Cuisine.Pakistani, MealKind.Veg, kcal = 627, proteinG = 30, carbsG = 107, fatG = 12), // Chana masala, roti & raita
         Meal("l3", R.string.meal_l3, MealSlot.Lunch, Cuisine.Pakistani, MealKind.Veg, kcal = 523, proteinG = 21, carbsG = 85, fatG = 13), // Mix sabzi, 2 roti & yogurt
@@ -63,6 +67,9 @@ object MealLibrary {
         Meal("l25", R.string.meal_l25, MealSlot.Lunch, Cuisine.Pakistani, MealKind.Veg, kcal = 461, proteinG = 28, carbsG = 65, fatG = 11), // Soya chunk curry & rice
         Meal("l26", R.string.meal_l26, MealSlot.Lunch, Cuisine.Pakistani, MealKind.Veg, kcal = 534, proteinG = 25, carbsG = 92, fatG = 7), // Rajma, rice & raita
         Meal("l27", R.string.meal_l27, MealSlot.Lunch, Cuisine.International, MealKind.Veg, kcal = 547, proteinG = 40, carbsG = 56, fatG = 21), // Tofu & edamame stir-fry with rice
+        Meal("l28", R.string.meal_l28, MealSlot.Lunch, Cuisine.Pakistani, MealKind.Veg, kcal = 427, proteinG = 41, carbsG = 56, fatG = 7), // Soya keema matar, roti & raita
+        Meal("l29", R.string.meal_l29, MealSlot.Lunch, Cuisine.International, MealKind.Veg, kcal = 492, proteinG = 41, carbsG = 53, fatG = 16), // Lentil, tofu & quinoa bowl
+        Meal("l30", R.string.meal_l30, MealSlot.Lunch, Cuisine.Pakistani, MealKind.Veg, kcal = 437, proteinG = 38, carbsG = 59, fatG = 6), // Soya chunk pulao & raita
         Meal("d1", R.string.meal_d1, MealSlot.Dinner, Cuisine.Pakistani, MealKind.Veg, kcal = 472, proteinG = 20, carbsG = 83, fatG = 7), // Daal mash & brown rice
         Meal("d2", R.string.meal_d2, MealSlot.Dinner, Cuisine.Pakistani, MealKind.Veg, kcal = 525, proteinG = 28, carbsG = 94, fatG = 7), // Mixed daal, roti & salad
         Meal("d3", R.string.meal_d3, MealSlot.Dinner, Cuisine.Pakistani, MealKind.Veg, kcal = 500, proteinG = 19, carbsG = 84, fatG = 13), // Aloo gobi (light), roti & raita
@@ -89,6 +96,9 @@ object MealLibrary {
         Meal("d24", R.string.meal_d24, MealSlot.Dinner, Cuisine.Pakistani, MealKind.Veg, kcal = 487, proteinG = 33, carbsG = 46, fatG = 21), // Soya & paneer tikka, roti & salad
         Meal("d25", R.string.meal_d25, MealSlot.Dinner, Cuisine.Pakistani, MealKind.Veg, kcal = 575, proteinG = 35, carbsG = 69, fatG = 19), // Daal with paneer, roti & raita
         Meal("d26", R.string.meal_d26, MealSlot.Dinner, Cuisine.International, MealKind.Veg, kcal = 564, proteinG = 36, carbsG = 66, fatG = 20), // Tofu & chickpea curry with rice
+        Meal("d27", R.string.meal_d27, MealSlot.Dinner, Cuisine.Pakistani, MealKind.Veg, kcal = 374, proteinG = 36, carbsG = 50, fatG = 7), // Palak soya, roti & Greek yogurt
+        Meal("d28", R.string.meal_d28, MealSlot.Dinner, Cuisine.International, MealKind.Veg, kcal = 413, proteinG = 35, carbsG = 30, fatG = 20), // Tofu tikka with quinoa salad
+        Meal("d29", R.string.meal_d29, MealSlot.Dinner, Cuisine.Pakistani, MealKind.Veg, kcal = 381, proteinG = 33, carbsG = 51, fatG = 7), // Soya kofta curry & roti
         Meal("s1", R.string.meal_s1, MealSlot.Snack, Cuisine.Pakistani, MealKind.Veg, kcal = 230, proteinG = 12, carbsG = 39, fatG = 3), // Chana chaat
         Meal("s2", R.string.meal_s2, MealSlot.Snack, Cuisine.Pakistani, MealKind.Veg, kcal = 162, proteinG = 3, carbsG = 40, fatG = 1), // Fruit chaat
         Meal("s3", R.string.meal_s3, MealSlot.Snack, Cuisine.Pakistani, MealKind.Veg, kcal = 170, proteinG = 9, carbsG = 28, fatG = 3), // Bhunay chanay (roasted chickpeas)
@@ -112,6 +122,11 @@ object MealLibrary {
         Meal("s21", R.string.meal_s21, MealSlot.Snack, Cuisine.Pakistani, MealKind.Veg, kcal = 156, proteinG = 19, carbsG = 15, fatG = 3), // Thick lassi (Greek yogurt & milk)
         Meal("s22", R.string.meal_s22, MealSlot.Snack, Cuisine.International, MealKind.Veg, kcal = 145, proteinG = 14, carbsG = 11, fatG = 6), // Edamame with a pinch of salt
         Meal("s23", R.string.meal_s23, MealSlot.Snack, Cuisine.International, MealKind.Veg, kcal = 147, proteinG = 16, carbsG = 13, fatG = 4), // Cottage cheese & berries
+        Meal("s24", R.string.meal_s24, MealSlot.Snack, Cuisine.Pakistani, MealKind.Veg, kcal = 135, proteinG = 13, carbsG = 9, fatG = 6), // Roasted soya beans
+        Meal("s25", R.string.meal_s25, MealSlot.Snack, Cuisine.International, MealKind.Veg, kcal = 238, proteinG = 33, carbsG = 26, fatG = 1), // Whey shake with skimmed milk & banana
+        Meal("s26", R.string.meal_s26, MealSlot.Snack, Cuisine.Pakistani, MealKind.Veg, kcal = 223, proteinG = 17, carbsG = 33, fatG = 3), // Chana chaat with Greek yogurt
+        Meal("s27", R.string.meal_s27, MealSlot.Snack, Cuisine.International, MealKind.Veg, kcal = 147, proteinG = 18, carbsG = 3, fatG = 9), // Spiced tofu bites
+        Meal("s28", R.string.meal_s28, MealSlot.Snack, Cuisine.Pakistani, MealKind.Veg, kcal = 124, proteinG = 17, carbsG = 12, fatG = 1), // Namkeen lassi (Greek yogurt & skimmed milk)
     )
 
     private val byId: Map<String, Meal> = all.associateBy { it.id }

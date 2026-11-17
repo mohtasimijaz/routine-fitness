@@ -129,6 +129,9 @@
     <string name="days_too_few">کم از کم 3 دن چنیں۔</string>
     <string name="days_too_many">کم از کم 1 دن آرام کے لیے چھوڑیں۔</string>
     <string name="days_suggested">ہم نے آپ کے لیول کے مطابق دن تجویز کیے ہیں۔ چاہیں تو بدل لیں۔</string>
+    <string name="days_beginner_title">مشورہ: 3 دن سے شروع کریں</string>
+    <string name="days_beginner_body">ابتدائی لوگوں کے لیے ہفتے میں 3 دن، بیچ میں آرام کے دنوں کے ساتھ، سب سے بہتر نتیجہ دیتے ہیں۔ آپ چاہیں تو اپنے دن رکھ سکتے ہیں۔</string>
+    <string name="days_beginner_use_three">پیر، بدھ اور جمعہ رکھیں</string>
 
     <string name="diet_type_title">آپ کیا کھاتے ہیں؟</string>
     <string name="diet_type_body">آپ کے کھانوں میں صرف وہی چیزیں ہوں گی جو آپ کے لیے موزوں ہیں۔</string>
