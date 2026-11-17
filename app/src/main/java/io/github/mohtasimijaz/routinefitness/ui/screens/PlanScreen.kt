@@ -110,7 +110,7 @@ fun PlanScreen(
             ) {
                 Stat(plan.profile.trainingDays.size.toString(), stringResource(R.string.plan_stat_days), Modifier.weight(1f))
                 Stat("$current/${plan.weekCount}", stringResource(R.string.plan_stat_week), Modifier.weight(1f))
-                Stat(plan.daysToGo(today).toString(), stringResource(R.string.plan_stat_left), Modifier.weight(1f))
+                Stat(plan.daysToGo(today).toString(), pluralStringResource(R.plurals.plan_stat_left, plan.daysToGo(today)), Modifier.weight(1f))
             }
         }
         items(items = (1..plan.weekCount).toList(), key = { it }) { week ->

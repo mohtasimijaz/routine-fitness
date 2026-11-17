@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.mohtasimijaz.routinefitness.R
@@ -93,8 +94,8 @@ fun ProgressScreen(
 
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         StatTile(stats.streak.toString(), stringResource(R.string.progress_streak), Modifier.weight(1f), highlight = true)
-        StatTile(stats.workoutsDone.toString(), stringResource(R.string.progress_workouts_done), Modifier.weight(1f))
-        StatTile(groupedNumber(stats.minutesTrained), stringResource(R.string.progress_minutes), Modifier.weight(1f))
+        StatTile(stats.workoutsDone.toString(), pluralStringResource(R.plurals.progress_workouts_done, stats.workoutsDone), Modifier.weight(1f))
+        StatTile(groupedNumber(stats.minutesTrained), pluralStringResource(R.plurals.progress_minutes, stats.minutesTrained), Modifier.weight(1f))
     }
 
     RfCard {

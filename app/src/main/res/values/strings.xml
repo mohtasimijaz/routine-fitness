@@ -281,7 +281,10 @@
     <!-- Plan tab -->
     <string name="plan_stat_days">days a week</string>
     <string name="plan_stat_week">week</string>
-    <string name="plan_stat_left">days to go</string>
+    <plurals name="plan_stat_left">
+        <item quantity="one">day to go</item>
+        <item quantity="other">days to go</item>
+    </plurals>
     <string name="plan_this_week">This week</string>
     <string name="date_range">%1$s – %2$s</string>
     <string name="phase_foundation">Foundation</string>
@@ -341,8 +344,14 @@
 
     <!-- Progress tab -->
     <string name="progress_streak">day streak</string>
-    <string name="progress_workouts_done">workouts done</string>
-    <string name="progress_minutes">minutes trained</string>
+    <plurals name="progress_workouts_done">
+        <item quantity="one">workout done</item>
+        <item quantity="other">workouts done</item>
+    </plurals>
+    <plurals name="progress_minutes">
+        <item quantity="one">minute trained</item>
+        <item quantity="other">minutes trained</item>
+    </plurals>
     <string name="progress_this_week">This week</string>
     <string name="progress_count_of">%1$d of %2$d workouts</string>
     <string name="progress_plan_title">Whole plan</string>

@@ -277,7 +277,10 @@
     <!-- Plan tab -->
     <string name="plan_stat_days">دن فی ہفتہ</string>
     <string name="plan_stat_week">ہفتہ</string>
-    <string name="plan_stat_left">دن باقی</string>
+    <plurals name="plan_stat_left">
+        <item quantity="one">دن باقی</item>
+        <item quantity="other">دن باقی</item>
+    </plurals>
     <string name="plan_this_week">یہ ہفتہ</string>
     <string name="date_range">%1$s – %2$s</string>
     <string name="phase_foundation">بنیاد</string>
@@ -337,8 +340,14 @@
 
     <!-- Progress tab -->
     <string name="progress_streak">دن کا تسلسل</string>
-    <string name="progress_workouts_done">ورزشیں مکمل</string>
-    <string name="progress_minutes">منٹ ورزش</string>
+    <plurals name="progress_workouts_done">
+        <item quantity="one">ورزش مکمل</item>
+        <item quantity="other">ورزشیں مکمل</item>
+    </plurals>
+    <plurals name="progress_minutes">
+        <item quantity="one">منٹ ورزش</item>
+        <item quantity="other">منٹ ورزش</item>
+    </plurals>
     <string name="progress_this_week">یہ ہفتہ</string>
     <string name="progress_count_of">%2$d میں سے %1$d ورزشیں</string>
     <string name="progress_plan_title">پورا پلان</string>
