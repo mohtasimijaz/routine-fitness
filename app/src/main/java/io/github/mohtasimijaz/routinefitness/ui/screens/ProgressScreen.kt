@@ -49,6 +49,7 @@ fun ProgressScreen(
     sessions: List<WorkoutSession>,
     weights: List<WeightEntry>,
     onLogWeight: (Double) -> Unit,
+    onApplyCalorieChange: (Int) -> Unit,
     profile: UserProfile,
     hasPlan: Boolean = true,
     onCreatePlan: () -> Unit = {},
@@ -81,6 +82,7 @@ fun ProgressScreen(
             body = stringResource(R.string.progress_empty_body),
         )
         WeightSection(plan.profile, weights, onLogWeight)
+        CalorieCheckCard(plan, weights, onApplyCalorieChange)
         return@TabScreenLayout
     }
     val stats = Progress.stats(plan, finished, LocalDate.now())
@@ -108,6 +110,7 @@ fun ProgressScreen(
     }
 
     WeightSection(plan.profile, weights, onLogWeight)
+    CalorieCheckCard(plan, weights, onApplyCalorieChange)
 
     SectionTitle(title = stringResource(R.string.progress_recent))
     RfCard {

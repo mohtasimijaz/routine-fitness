@@ -358,6 +358,14 @@
     <string name="unit_tsp">%1$s چائے کا چمچ</string>
     <string name="unit_tbsp">%1$s کھانے کا چمچ</string>
     <string name="unit_cups">تقریباً %1$s کپ</string>
+    <string name="calorie_check_title">کیلوریز کی جانچ</string>
+    <string name="calorie_check_target">آپ کا ہدف: روزانہ %1$s کیلوریز</string>
+    <string name="calorie_check_adjusted">اس میں وزن کی جانچ کے بعد %1$s کیلوریز کی تبدیلی شامل ہے۔</string>
+    <string name="calorie_check_need_data">ہفتے میں ایک یا دو بار صبح ناشتے سے پہلے اپنا وزن کریں۔ %1$s سے ایپ دیکھے گی کہ آپ کی کیلوریز آپ کے مقصد کے لیے ٹھیک ہیں یا نہیں، کیونکہ فارمولا کسی ایک شخص کے لیے تقریباً 10٪ تک مختلف ہو سکتا ہے۔</string>
+    <string name="calorie_check_on_track">آپ درست راستے پر ہیں۔ آپ کا وزن ہر ہفتے %1$s بدل رہا ہے؛ ہدف %2$s ہے۔ کیلوریز ایسے ہی رکھیں۔</string>
+    <string name="calorie_check_adjust">آپ کا وزن ہر ہفتے %1$s بدل رہا ہے؛ ہدف %2$s ہے۔ تھوڑی سی تبدیلی مدد کرے گی۔ تبدیلی کے 2 ہفتے بعد دوبارہ جانچ ہوگی۔</string>
+    <string name="calorie_check_apply">روزانہ %1$s کیلوریز کر دیں</string>
+    <string name="calorie_check_safe_limit">آپ کا وزن ہر ہفتے %1$s بدل رہا ہے؛ ہدف %2$s ہے۔ آپ کی کیلوریز پہلے ہی محفوظ حد پر ہیں، اس لیے کھانا کم کرنے کے بجائے روزانہ تھوڑا زیادہ چلیں۔ اگر یہ جاری رہے تو ڈاکٹر یا ماہرِ غذائیت سے مشورہ کریں۔</string>
     <string name="today_walk_title">تیز چہل قدمی</string>
     <string name="today_walk_minutes">%1$d منٹ</string>
     <string name="today_walk_body">اتنا تیز چلیں کہ بات کرنا تھوڑا مشکل لگے۔ روزانہ کی سیر سے ہفتے میں 150 منٹ سے زیادہ سرگرمی پوری ہوتی ہے، جو عالمی ادارہ صحت تجویز کرتا ہے۔ یہ دل کے لیے اچھی ہے اور نتائج بہتر کرتی ہے۔</string>

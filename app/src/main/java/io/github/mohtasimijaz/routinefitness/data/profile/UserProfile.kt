@@ -96,6 +96,10 @@ data class UserProfile(
     val startDate: LocalDate,
     /** False after "Delete plan": the person's details stay, but there is no plan until a new one is made. */
     val planActive: Boolean = true,
+    /** Change to the daily calories after weight check-ins (see CalorieCheck); 0 = the formula's value. */
+    val calorieAdjustmentKcal: Int = 0,
+    /** Weigh-ins from this day count for the next calorie check (null = from the plan's second week). */
+    val calorieCheckFrom: LocalDate? = null,
 ) {
     /** Last day of the plan (a 1-week plan started on a Monday ends on Sunday). */
     val endDate: LocalDate get() = startDate.plusDays(planWeeks * 7L - 1)

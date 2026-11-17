@@ -43,6 +43,9 @@ class ProfileRepository(context: Context) {
             putInt(KEY_REMINDER_MINUTE, profile.reminderTime?.let { it.hour * 60 + it.minute } ?: NO_REMINDER)
             putLong(KEY_START_EPOCH_DAY, profile.startDate.toEpochDay())
             putBoolean(KEY_PLAN_ACTIVE, profile.planActive)
+            putInt(KEY_KCAL_ADJUSTMENT, profile.calorieAdjustmentKcal)
+            val checkFrom = profile.calorieCheckFrom
+            if (checkFrom == null) remove(KEY_KCAL_CHECK_FROM) else putLong(KEY_KCAL_CHECK_FROM, checkFrom.toEpochDay())
         }
         _profile.value = profile
     }
@@ -76,6 +79,8 @@ class ProfileRepository(context: Context) {
         const val KEY_REMINDER_MINUTE = "reminder_minute_of_day"
         const val KEY_START_EPOCH_DAY = "start_epoch_day"
         const val KEY_PLAN_ACTIVE = "plan_active"
+        const val KEY_KCAL_ADJUSTMENT = "kcal_adjustment"
+        const val KEY_KCAL_CHECK_FROM = "kcal_check_from_epoch_day"
 
         /** Returns null if setup was never finished or anything stored is unreadable. */
         fun SharedPreferences.readProfile(): UserProfile? {
@@ -109,6 +114,8 @@ class ProfileRepository(context: Context) {
                     return null
                 },
                 planActive = getBoolean(KEY_PLAN_ACTIVE, true),
+                calorieAdjustmentKcal = getInt(KEY_KCAL_ADJUSTMENT, 0),
+                calorieCheckFrom = if (contains(KEY_KCAL_CHECK_FROM)) LocalDate.ofEpochDay(getLong(KEY_KCAL_CHECK_FROM, 0)) else null,
             )
         }
     }

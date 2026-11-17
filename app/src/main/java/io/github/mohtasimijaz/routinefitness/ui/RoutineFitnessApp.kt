@@ -61,6 +61,7 @@ import io.github.mohtasimijaz.routinefitness.data.log.WorkoutSession
 import io.github.mohtasimijaz.routinefitness.ui.player.PlayerScreen
 import io.github.mohtasimijaz.routinefitness.ui.screens.ExerciseScreen
 import io.github.mohtasimijaz.routinefitness.data.profile.UserProfile
+import io.github.mohtasimijaz.routinefitness.domain.progress.CalorieCheck
 import io.github.mohtasimijaz.routinefitness.data.settings.AppSettings
 import io.github.mohtasimijaz.routinefitness.data.settings.ThemeMode
 import io.github.mohtasimijaz.routinefitness.i18n.AppLanguage
@@ -174,7 +175,7 @@ fun RoutineFitnessApp(
     val scope = rememberCoroutineScope()
     // Swaps belong to one plan: saving new answers builds a new plan, so they are cleared.
     val saveProfile: (UserProfile) -> Unit = { updated ->
-        onSaveProfile(updated)
+        onSaveProfile(CalorieCheck.carryOver(profile, updated))
         scope.launch { swapDao.clear() }
     }
 
@@ -362,6 +363,7 @@ fun RoutineFitnessApp(
                     sessions = sessions,
                     weights = weights,
                     onLogWeight = { kg -> scope.launch { weightDao.save(WeightEntry(LocalDate.now().toEpochDay(), kg)) } },
+                    onApplyCalorieChange = { change -> onSaveProfile(CalorieCheck.apply(profile, change, LocalDate.now())) },
                     profile = profile,
                     hasPlan = hasPlan,
                     onCreatePlan = createPlan,

@@ -67,8 +67,8 @@ object NutritionCalculator {
     fun targets(profile: UserProfile): NutritionTargets {
         val bmr = bmr(profile.sex, profile.weightKg, profile.heightCm, profile.ageYears)
         val maintenance = bmr * activityFactor(profile.trainingDays.size)
-        val floor = if (profile.sex == Sex.Male) MIN_KCAL_MEN else MIN_KCAL_WOMEN
-        val kcal = max(floor, roundToNearest50(maintenance * goalFactor(profile.goal)))
+        // calorieAdjustmentKcal: small changes the user accepted after weight check-ins (CalorieCheck).
+        val kcal = max(floorKcal(profile.sex), roundToNearest50(maintenance * goalFactor(profile.goal)) + profile.calorieAdjustmentKcal)
 
         val proteinG = (proteinPerKg(profile.goal) * proteinWeightKg(profile.weightKg, profile.heightCm)).roundToInt()
         val fatG = (kcal * FAT_SHARE / 9).roundToInt()
@@ -83,6 +83,9 @@ object NutritionCalculator {
             fatG = fatG,
         )
     }
+
+    /** The lowest daily target the app ever sets (2013 AHA/ACC/TOS guideline: 1,500 men, 1,200 women). */
+    fun floorKcal(sex: Sex): Int = if (sex == Sex.Male) MIN_KCAL_MEN else MIN_KCAL_WOMEN
 
     fun roundToNearest50(value: Double): Int = (value / 50).roundToInt() * 50
 }

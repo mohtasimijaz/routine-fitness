@@ -42,7 +42,7 @@ object PlanGenerator {
      * and the meal rules. Bump [MEAL_RULES_VERSION] whenever MealPlanner's choices change.
      */
     fun mealsKey(profile: UserProfile): String =
-        "v$MEAL_RULES_VERSION|${stableSeed(profile)}|${profile.planWeeks}|${mealListHash}"
+        "v$MEAL_RULES_VERSION|${stableSeed(profile)}|${profile.planWeeks}|${NutritionCalculator.targets(profile).kcal}|${mealListHash}"
 
     /** Changes whenever any meal (calories, protein, diet, style…) changes in an app update. */
     private val mealListHash: Int by lazy { MealLibrary.all.joinToString("|").hashCode() }

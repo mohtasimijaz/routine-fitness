@@ -362,6 +362,14 @@
     <string name="unit_tsp">%1$s tsp</string>
     <string name="unit_tbsp">%1$s tbsp</string>
     <string name="unit_cups">about %1$s cup</string>
+    <string name="calorie_check_title">Calorie check</string>
+    <string name="calorie_check_target">Your target: %1$s kcal a day</string>
+    <string name="calorie_check_adjusted">Includes a change of %1$s kcal from your weigh-ins.</string>
+    <string name="calorie_check_need_data">Weigh yourself once or twice a week, in the morning before eating. From %1$s the app checks whether your calories suit your goal, because a formula can be about 10%% off for one person.</string>
+    <string name="calorie_check_on_track">On track. Your weight is changing %1$s a week; the aim is %2$s. Keep your calories as they are.</string>
+    <string name="calorie_check_adjust">Your weight is changing %1$s a week; the aim is %2$s. A small change will help. The next check is 2 weeks after you change it.</string>
+    <string name="calorie_check_apply">Change to %1$s kcal a day</string>
+    <string name="calorie_check_safe_limit">Your weight is changing %1$s a week; the aim is %2$s. Your calories are already at the safe limit, so walk a little longer each day instead. If this continues, check with a doctor or dietitian.</string>
     <string name="today_walk_title">Brisk walk</string>
     <string name="today_walk_minutes">%1$d min</string>
     <string name="today_walk_body">Walk fast enough that talking takes a little effort. Every day adds up to the 150+ minutes of activity a week the WHO recommends, for your heart and better results.</string>
