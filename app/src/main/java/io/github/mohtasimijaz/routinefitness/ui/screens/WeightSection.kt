@@ -1,5 +1,7 @@
 package io.github.mohtasimijaz.routinefitness.ui.screens
 
+import java.util.Locale
+import io.github.mohtasimijaz.routinefitness.domain.plan.NutritionCalculator
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -78,6 +80,16 @@ fun WeightSection(profile: UserProfile, entries: List<WeightEntry>, onLog: (Doub
                         color = colors.inkSecondary,
                         modifier = Modifier.padding(bottom = 6.dp),
                     )
+                }
+                // Body Mass Index from the latest weight; plain number and a neutral note, no labels.
+                val bmi = NutritionCalculator.bodyMassIndex(latest, profile.heightCm)
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = stringResource(R.string.weight_bmi, String.format(Locale.US, "%.1f", bmi)),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = colors.ink,
+                    )
+                    Text(text = stringResource(R.string.weight_bmi_note), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)
                 }
                 if (points.size >= 2) {
                     val description = stringResource(R.string.weight_chart_description, weightText(points.first().second, unit), weightText(latest, unit))

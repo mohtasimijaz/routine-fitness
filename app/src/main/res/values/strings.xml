@@ -413,4 +413,12 @@
     <string name="action_create_new_plan">Create a new plan</string>
     <string name="settings_no_plan_body">You don\'t have a plan at the moment. Your name and body details are saved.</string>
     <string name="review_body_missing">Your details are filled in. Tap each missing answer to choose it, then create your plan.</string>
+    <string name="goal_maintenance_title">Tip: build muscle and lose fat together</string>
+    <string name="goal_maintenance_body">For your height and weight, building muscle works best when you eat what your body uses, with no extra calories. You still build muscle, and you lose some fat too.</string>
+    <string name="goal_maintenance_use">Use this for my plan</string>
+    <string name="goal_maintenance_on">Your plan will match what your body uses, so you build muscle and lose some fat at the same time.</string>
+    <string name="goal_maintenance_undo" formatted="false">Add 10% extra calories instead</string>
+    <string name="plan_target_build_maintenance">Matches what your body uses, so you build muscle and lose some fat at the same time.</string>
+    <string name="weight_bmi">Body Mass Index: %1$s</string>
+    <string name="weight_bmi_note">A quick check of weight for height. It doesn\'t measure muscle.</string>
 </resources>

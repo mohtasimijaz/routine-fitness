@@ -172,7 +172,7 @@ private fun TargetCard(plan: FitnessPlan) {
             text = stringResource(
                 when (plan.profile.goal) {
                     Goal.LoseWeight -> R.string.plan_target_lose
-                    Goal.BuildMuscle -> R.string.plan_target_build
+                    Goal.BuildMuscle -> if (plan.profile.buildMuscleAtMaintenance) R.string.plan_target_build_maintenance else R.string.plan_target_build
                     Goal.StayFit -> R.string.plan_target_fit
                 },
             ),

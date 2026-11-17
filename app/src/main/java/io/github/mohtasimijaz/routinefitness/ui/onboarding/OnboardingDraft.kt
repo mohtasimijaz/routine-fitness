@@ -14,6 +14,7 @@ import io.github.mohtasimijaz.routinefitness.data.profile.UserProfile
 import io.github.mohtasimijaz.routinefitness.data.profile.WeightUnit
 import java.io.Serializable
 import java.math.RoundingMode
+import io.github.mohtasimijaz.routinefitness.domain.plan.NutritionCalculator
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalTime
@@ -62,6 +63,8 @@ data class OnboardingDraft(
     /** False until the reminder page has been opened (a new plan after "Delete plan" starts empty). */
     val reminderChosen: Boolean = true,
     val reminderMinuteOfDay: Int = 7 * 60,
+    /** The person chose "Build muscle" without extra calories (see [showsMaintenanceTip]). */
+    val buildAtMaintenance: Boolean = false,
 ) : Serializable {
 
     // ---- Parsed values (null while empty or out of the safe range) ----
@@ -93,6 +96,21 @@ data class OnboardingDraft(
             if (inches >= 12) return null
             return feet * 12 + inches
         }
+
+    /** Body Mass Index from the typed height and weight, or null until both are valid. */
+    val bodyMassIndex: Double?
+        get() {
+            val cm = heightCm ?: return null
+            val kg = weightKg ?: return null
+            return NutritionCalculator.bodyMassIndex(kg, cm)
+        }
+
+    /**
+     * "Build muscle" with a Body Mass Index of 30 or more: the goal page suggests building muscle
+     * without extra calories. The person decides; a muscular person can keep the extra calories.
+     */
+    val showsMaintenanceTip: Boolean
+        get() = goal == Goal.BuildMuscle && (bodyMassIndex ?: 0.0) >= NutritionCalculator.MAINTENANCE_TIP_BMI
 
     // ---- Field errors: only shown once something has been typed ----
 
@@ -197,6 +215,8 @@ data class OnboardingDraft(
         planWeeks = planWeeks,
         reminderTime = if (remindersOn) LocalTime.of(reminderMinuteOfDay / 60, reminderMinuteOfDay % 60) else null,
         startDate = startDate,
+        // Only when the tip applies (if the goal or body changed, the choice no longer counts).
+        buildMuscleAtMaintenance = buildAtMaintenance && showsMaintenanceTip,
     )
 
     /**
@@ -251,6 +271,7 @@ data class OnboardingDraft(
                 planWeeks = profile.planWeeks,
                 remindersOn = profile.reminderTime != null,
                 reminderMinuteOfDay = profile.reminderTime?.let { it.hour * 60 + it.minute } ?: (7 * 60),
+                buildAtMaintenance = profile.buildMuscleAtMaintenance,
             )
         }
 

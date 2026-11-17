@@ -106,6 +106,11 @@ data class UserProfile(
      * 0 for plans made before this was saved: then every workout counts, as before.
      */
     val planCreatedAtMillis: Long = 0,
+    /**
+     * "Build muscle" without extra calories (eat what the body uses). Offered when the Body Mass Index
+     * is 30 or more: building muscle while losing some fat at the same time (body recomposition).
+     */
+    val buildMuscleAtMaintenance: Boolean = false,
 ) {
     /** Last day of the plan (a 1-week plan started on a Monday ends on Sunday). */
     val endDate: LocalDate get() = startDate.plusDays(planWeeks * 7L - 1)

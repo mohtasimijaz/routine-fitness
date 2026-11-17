@@ -409,4 +409,12 @@
     <string name="action_create_new_plan">نیا پلان بنائیں</string>
     <string name="settings_no_plan_body">اس وقت آپ کا کوئی پلان نہیں۔ آپ کا نام اور جسم کی تفصیلات محفوظ ہیں۔</string>
     <string name="review_body_missing">آپ کی تفصیلات بھری ہوئی ہیں۔ ہر خالی جواب پر ٹیپ کر کے اسے چنیں، پھر اپنا پلان بنائیں۔</string>
+    <string name="goal_maintenance_title">مشورہ: مسلز بنائیں اور ساتھ چربی بھی کم کریں</string>
+    <string name="goal_maintenance_body">آپ کے قد اور وزن کے لیے مسلز بنانے کا بہترین طریقہ یہ ہے کہ آپ اتنا کھائیں جتنا آپ کا جسم استعمال کرتا ہے، اضافی کیلوریز کے بغیر۔ مسلز پھر بھی بنیں گے، اور کچھ چربی بھی کم ہوگی۔</string>
+    <string name="goal_maintenance_use">میرے پلان میں یہی رکھیں</string>
+    <string name="goal_maintenance_on">آپ کا پلان آپ کے جسم کی ضرورت کے برابر ہوگا، تاکہ مسلز بنیں اور ساتھ کچھ چربی بھی کم ہو۔</string>
+    <string name="goal_maintenance_undo" formatted="false">اس کے بجائے 10% اضافی کیلوریز رکھیں</string>
+    <string name="plan_target_build_maintenance">آپ کے جسم کی ضرورت کے برابر، تاکہ مسلز بنیں اور ساتھ کچھ چربی بھی کم ہو۔</string>
+    <string name="weight_bmi">باڈی ماس انڈیکس: %1$s</string>
+    <string name="weight_bmi_note">قد کے لحاظ سے وزن کا ایک سادہ اندازہ۔ یہ مسلز کو نہیں ناپتا۔</string>
 </resources>

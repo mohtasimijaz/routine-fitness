@@ -596,6 +596,26 @@ private fun GoalPage(draft: OnboardingDraft, onDraftChange: (OnboardingDraft) ->
                 )
             }
         }
+        // Build muscle with a Body Mass Index of 30 or more: suggest no extra calories, in friendly words.
+        if (draft.showsMaintenanceTip) {
+            if (draft.buildAtMaintenance) {
+                TipBox(
+                    icon = RfIcons.Heart,
+                    title = stringResource(R.string.goal_maintenance_title),
+                    body = stringResource(R.string.goal_maintenance_on),
+                    actionLabel = stringResource(R.string.goal_maintenance_undo),
+                    onAction = { onDraftChange(draft.copy(buildAtMaintenance = false)) },
+                )
+            } else {
+                TipBox(
+                    icon = RfIcons.Heart,
+                    title = stringResource(R.string.goal_maintenance_title),
+                    body = stringResource(R.string.goal_maintenance_body),
+                    actionLabel = stringResource(R.string.goal_maintenance_use),
+                    onAction = { onDraftChange(draft.copy(buildAtMaintenance = true)) },
+                )
+            }
+        }
     }
 }
 

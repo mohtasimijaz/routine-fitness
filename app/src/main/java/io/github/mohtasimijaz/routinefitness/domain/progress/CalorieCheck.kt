@@ -44,6 +44,10 @@ object CalorieCheck {
         Goal.StayFit -> -0.25..0.25
     }
 
+    /** "Build muscle" at maintenance aims for a steady weight (muscle up, some fat down), like "Stay fit". */
+    fun aim(profile: UserProfile): ClosedFloatingPointRange<Double> =
+        if (profile.goal == Goal.BuildMuscle && profile.buildMuscleAtMaintenance) aim(Goal.StayFit) else aim(profile.goal)
+
     fun evaluate(profile: UserProfile, entries: List<WeightEntry>, today: LocalDate): Result {
         val from = maxOf(
             profile.calorieCheckFrom ?: profile.startDate.plusDays(SKIP_FIRST_DAYS),
@@ -63,7 +67,7 @@ object CalorieCheck {
         val slopeKgPerDay = points.sumOf { (it.first - meanX) * (it.second - meanY) } /
             points.sumOf { (it.first - meanX) * (it.first - meanX) }
         val weeklyPercent = slopeKgPerDay * 7 / meanY * 100
-        val aim = aim(profile.goal)
+        val aim = aim(profile)
         if (weeklyPercent in aim) return OnTrack(weeklyPercent, aim)
 
         val middle = (aim.start + aim.endInclusive) / 2
@@ -94,7 +98,8 @@ object CalorieCheck {
         val sameBasis = old.startDate == updated.startDate &&
             old.sex == updated.sex && old.ageYears == updated.ageYears &&
             old.heightCm == updated.heightCm && old.weightKg == updated.weightKg &&
-            old.goal == updated.goal && old.trainingDays.size == updated.trainingDays.size
+            old.goal == updated.goal && old.trainingDays.size == updated.trainingDays.size &&
+            old.buildMuscleAtMaintenance == updated.buildMuscleAtMaintenance
         return if (sameBasis) {
             updated.copy(calorieAdjustmentKcal = old.calorieAdjustmentKcal, calorieCheckFrom = old.calorieCheckFrom)
         } else {

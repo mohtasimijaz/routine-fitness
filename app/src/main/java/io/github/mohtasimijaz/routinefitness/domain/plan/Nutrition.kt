@@ -48,6 +48,22 @@ object NutritionCalculator {
         else -> 1.725
     }
 
+    /**
+     * Body Mass Index: weight (kg) divided by height (m) squared. A quick weight-for-height check
+     * (WHO); it does not tell muscle from fat.
+     */
+    fun bodyMassIndex(weightKg: Double, heightCm: Double): Double {
+        val heightM = heightCm / 100
+        return weightKg / (heightM * heightM)
+    }
+
+    /** From a Body Mass Index of 30, "Build muscle" offers to keep calories at what the body uses. */
+    const val MAINTENANCE_TIP_BMI = 30.0
+
+    /** The goal factor for this person: "Build muscle" at maintenance uses no extra calories. */
+    fun goalFactor(profile: UserProfile): Double =
+        if (profile.goal == Goal.BuildMuscle && profile.buildMuscleAtMaintenance) 1.00 else goalFactor(profile.goal)
+
     fun goalFactor(goal: Goal): Double = when (goal) {
         Goal.LoseWeight -> 0.80
         Goal.BuildMuscle -> 1.10
@@ -79,7 +95,7 @@ object NutritionCalculator {
         val bmr = bmr(profile.sex, profile.weightKg, profile.heightCm, profile.ageYears)
         val maintenance = bmr * activityFactor(profile.trainingDays.size)
         // calorieAdjustmentKcal: small changes the user accepted after weight check-ins (CalorieCheck).
-        val kcal = max(floorKcal(profile.sex), roundToNearest50(maintenance * goalFactor(profile.goal)) + profile.calorieAdjustmentKcal)
+        val kcal = max(floorKcal(profile.sex), roundToNearest50(maintenance * goalFactor(profile)) + profile.calorieAdjustmentKcal)
 
         val proteinByWeight = proteinPerKg(profile.goal) * proteinWeightKg(profile.weightKg, profile.heightCm)
         // Only matters for small, low-calorie targets: protein stays within 35% of calories.
