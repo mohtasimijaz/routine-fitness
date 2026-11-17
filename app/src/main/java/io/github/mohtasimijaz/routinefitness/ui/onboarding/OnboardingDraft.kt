@@ -72,19 +72,18 @@ data class OnboardingDraft(
         get() = when (heightUnit) {
             HeightUnit.Cm -> heightCmText.toDoubleOrNull()
                 ?.takeIf { it >= ProfileLimits.HEIGHT_CM.first && it <= ProfileLimits.HEIGHT_CM.last }
-            HeightUnit.FeetInches -> totalInches
-                ?.takeIf { it >= ProfileLimits.HEIGHT_INCHES.first && it <= ProfileLimits.HEIGHT_INCHES.last }
-                ?.let { it * Units.CM_PER_INCH }
+            HeightUnit.FeetInches -> totalInches?.let(ProfileLimits::heightCmFromInches)
         }
 
     val weightKg: Double?
         get() {
             val value = weightText.toDoubleOrNull() ?: return null
-            return when (weightUnit) {
-                WeightUnit.Kg -> value.takeIf { it >= ProfileLimits.WEIGHT_KG.first && it <= ProfileLimits.WEIGHT_KG.last }
-                WeightUnit.Lb -> value.takeIf { it >= ProfileLimits.WEIGHT_LB.first && it <= ProfileLimits.WEIGHT_LB.last }
-                    ?.let { it / Units.LB_PER_KG }
-            }
+            return ProfileLimits.weightKgOrNull(
+                when (weightUnit) {
+                    WeightUnit.Kg -> value
+                    WeightUnit.Lb -> value / Units.LB_PER_KG
+                },
+            )
         }
 
     private val totalInches: Double?
@@ -147,7 +146,9 @@ data class OnboardingDraft(
             }
             HeightUnit.Cm -> {
                 val inches = totalInches ?: return copy(heightUnit = unit)
-                copy(heightUnit = unit, heightCmText = (inches * Units.CM_PER_INCH).roundToInt().toString())
+                // A valid height stays valid: 7 ft 7 in is 231.1 cm, but counts as 230 cm (see ProfileLimits).
+                val cm = heightCm ?: (inches * Units.CM_PER_INCH)
+                copy(heightUnit = unit, heightCmText = cm.roundToInt().toString())
             }
         }
     }

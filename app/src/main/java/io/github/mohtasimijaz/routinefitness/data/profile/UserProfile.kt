@@ -115,9 +115,27 @@ data class UserProfile(
 object ProfileLimits {
     val AGE_YEARS = 18..80
     val HEIGHT_CM = 120..230
-    val HEIGHT_INCHES = 48..90 // 4 ft 0 in to 7 ft 6 in
+    val HEIGHT_INCHES = 47..91 // 3 ft 11 in to 7 ft 7 in: the same range as 120–230 cm
     val WEIGHT_KG = 35..250
-    val WEIGHT_LB = 77..550
+    val WEIGHT_LB = 78..551 // the same range as 35–250 kg (shown in the error message)
+
+    /**
+     * A height typed in feet and inches, in cm, or null if outside the allowed range.
+     * 3 ft 11 in (119.4 cm) and 7 ft 7 in (231.1 cm) are the nearest whole inches to the cm limits,
+     * so they count as 120 and 230 cm. This way switching units never turns a valid height into an error.
+     */
+    fun heightCmFromInches(inches: Double): Double? =
+        inches.takeIf { it >= HEIGHT_INCHES.first && it <= HEIGHT_INCHES.last }
+            ?.let { (it * Units.CM_PER_INCH).coerceIn(HEIGHT_CM.first.toDouble(), HEIGHT_CM.last.toDouble()) }
+
+    /**
+     * A weight in kg, or null if outside 35–250 kg. Weights typed in lb are converted first, and anything
+     * that rounds to 35.0–250.0 kg counts (e.g. 551.2 lb = 250.02 kg is 250 kg), so the same limits apply
+     * in both units, in setup and in the weight log.
+     */
+    fun weightKgOrNull(kg: Double): Double? =
+        kg.takeIf { it >= WEIGHT_KG.first - 0.05 && it <= WEIGHT_KG.last + 0.05 }
+            ?.coerceIn(WEIGHT_KG.first.toDouble(), WEIGHT_KG.last.toDouble())
     val TRAINING_DAYS = 3..6
     val PLAN_WEEKS = 1..52
 }

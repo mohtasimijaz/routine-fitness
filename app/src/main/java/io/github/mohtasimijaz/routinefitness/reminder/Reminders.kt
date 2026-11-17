@@ -107,7 +107,18 @@ class ReminderReceiver : BroadcastReceiver() {
 /** Alarms are cleared when the phone restarts or the clock changes, so set the reminder again. */
 class ReminderRestoreReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        // Only the system events listed in the manifest; ignore anything else sent to this receiver.
+        if (intent.action !in RESTORE_ACTIONS) return
         val profile = ProfileRepository(context).profile.value
         Reminders.schedule(context, profile?.reminderTime?.takeIf { profile.planActive })
+    }
+
+    private companion object {
+        val RESTORE_ACTIONS = setOf(
+            Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_TIMEZONE_CHANGED,
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+        )
     }
 }

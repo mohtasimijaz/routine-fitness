@@ -152,8 +152,9 @@ private fun LogWeightDialog(startKg: Double, unit: WeightUnit, onDismiss: () -> 
         mutableStateOf(OnboardingDraft.formatOneDecimal(if (unit == WeightUnit.Kg) startKg else startKg * Units.LB_PER_KG))
     }
     val value = text.toDoubleOrNull()
-    val kg = value?.let { if (unit == WeightUnit.Kg) it else it / Units.LB_PER_KG }
-    val valid = kg != null && kg >= ProfileLimits.WEIGHT_KG.first && kg <= ProfileLimits.WEIGHT_KG.last
+    // Same limits as setup, in either unit.
+    val kg = value?.let { ProfileLimits.weightKgOrNull(if (unit == WeightUnit.Kg) it else it / Units.LB_PER_KG) }
+    val valid = kg != null
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.weight_log_title)) },

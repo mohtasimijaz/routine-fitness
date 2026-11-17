@@ -85,7 +85,7 @@
     <string name="body_weight">وزن</string>
     <string name="error_age">%1$d سے %2$d سال کے درمیان عمر درج کریں۔</string>
     <string name="error_height_cm">%1$d سے %2$d سینٹی میٹر کے درمیان قد درج کریں۔</string>
-    <string name="error_height_ft">4 فٹ سے 7 فٹ 6 انچ کے درمیان قد درج کریں (انچ 0 سے 11)۔</string>
+    <string name="error_height_ft">3 فٹ 11 انچ سے 7 فٹ 7 انچ کے درمیان قد درج کریں (انچ 0 سے 11)۔</string>
     <string name="error_weight">%1$d سے %2$d %3$s کے درمیان وزن درج کریں۔</string>
 
     <string name="goal_title">آپ کا سب سے بڑا مقصد کیا ہے؟</string>

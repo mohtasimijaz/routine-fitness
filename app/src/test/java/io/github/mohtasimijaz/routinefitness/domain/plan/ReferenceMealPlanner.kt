@@ -32,11 +32,17 @@ internal class ReferenceMealPlanner(
 
     /** High targets (big, active people) may need bigger portions and a 3rd snack. */
     private val portions = when {
+        targets.kcal > MealPlanner.HUGE_TARGET_KCAL -> 3..16 // up to 4 portions (only bodies of about 200 kg or more)
+        targets.kcal > MealPlanner.EXTREME_TARGET_KCAL -> 3..12 // up to 3 portions (very big, very active people)
         targets.kcal > VERY_HIGH_TARGET_KCAL -> 3..10 // up to 2½ portions
         targets.kcal > HIGH_TARGET_KCAL -> 3..8 // up to 2 portions
         else -> 3..6 // ¾ to 1½ portions
     }
-    private val snackCounts = if (targets.kcal > HIGH_TARGET_KCAL) 1..3 else 1..2
+    private val snackCounts = when {
+        targets.kcal > MealPlanner.EXTREME_TARGET_KCAL -> 1..4
+        targets.kcal > HIGH_TARGET_KCAL -> 1..3
+        else -> 1..2
+    }
 
     private val recentDays = ArrayDeque<Set<String>>()
     private val weeklyUses = mutableMapOf<String, Int>()

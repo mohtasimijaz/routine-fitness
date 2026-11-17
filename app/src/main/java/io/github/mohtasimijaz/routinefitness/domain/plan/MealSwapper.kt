@@ -36,7 +36,7 @@ object MealSwapper {
     }
 
     /** Portion (in quarters) that gives about [kcal]: from ¾ up to 2½ portions. */
-    fun quartersFor(meal: Meal, kcal: Double): Int = (kcal * 4 / meal.kcal).roundToInt().coerceIn(3, 10)
+    fun quartersFor(meal: Meal, kcal: Double): Int = (kcal * 4 / meal.kcal).roundToInt().coerceIn(3, 16)
 }
 
 /** The day's meals with the user's swaps applied ([swaps] maps position to the chosen portion). */

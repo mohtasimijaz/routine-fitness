@@ -9,6 +9,7 @@ import android.os.Vibrator
 import android.os.VibratorManager
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import io.github.mohtasimijaz.routinefitness.data.library.Measure
@@ -49,7 +50,7 @@ class ActiveWorkout internal constructor(
     /** Null while the saved progress is being loaded. */
     var state: PlayerState? by mutableStateOf(null)
         private set
-    var startedAtMs: Long by mutableStateOf(System.currentTimeMillis())
+    var startedAtMs: Long by mutableLongStateOf(System.currentTimeMillis())
         private set
     var finishedAtMs: Long? by mutableStateOf(null)
         private set

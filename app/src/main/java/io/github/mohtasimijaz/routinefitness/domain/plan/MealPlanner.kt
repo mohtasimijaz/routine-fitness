@@ -28,11 +28,17 @@ internal class MealPlanner(
 
     /** High targets (big, active people) may need bigger portions and a 3rd snack. */
     private val portions = when {
+        targets.kcal > HUGE_TARGET_KCAL -> 3..16 // up to 4 portions (only bodies of about 200 kg or more)
+        targets.kcal > EXTREME_TARGET_KCAL -> 3..12 // up to 3 portions (very big, very active people)
         targets.kcal > VERY_HIGH_TARGET_KCAL -> 3..10 // up to 2½ portions
         targets.kcal > HIGH_TARGET_KCAL -> 3..8 // up to 2 portions
         else -> 3..6 // ¾ to 1½ portions
     }
-    private val snackCounts = if (targets.kcal > HIGH_TARGET_KCAL) 1..3 else 1..2
+    private val snackCounts = when {
+        targets.kcal > EXTREME_TARGET_KCAL -> 1..4
+        targets.kcal > HIGH_TARGET_KCAL -> 1..3
+        else -> 1..2
+    }
 
     private val recentDays = ArrayDeque<Set<String>>()
     private val weeklyUses = mutableMapOf<String, Int>()
@@ -204,6 +210,10 @@ internal class MealPlanner(
         const val TOLERANCE = 0.05
         const val HIGH_TARGET_KCAL = 2600
         const val VERY_HIGH_TARGET_KCAL = 3600
+        /** Above this (e.g. a 2.3 m, 250 kg man), the day needs up to 3 portions and a 4th snack. */
+        const val EXTREME_TARGET_KCAL = 4500
+        /** Above this, up to 4 portions per meal. */
+        const val HUGE_TARGET_KCAL = 6000
         const val MAX_LUNCH_DINNER_PER_WEEK = 2
         /** A meal eaten today is not offered again for the next 2 days. */
         const val REPEAT_GAP_DAYS = 2
@@ -211,8 +221,8 @@ internal class MealPlanner(
         private const val SNACK_CHOICES = 4
         private const val WIDE_CHOICES = 7
         private const val FINE_TUNE_STEPS = 8
-        /** Breakfast, lunch, dinner and up to 3 snacks. */
-        private const val MAX_ITEMS = 6
+        /** Breakfast, lunch, dinner and up to 4 snacks. */
+        private const val MAX_ITEMS = 7
     }
 }
 

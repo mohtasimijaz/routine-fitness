@@ -20,6 +20,14 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // The app switches between English and Urdu itself, so both languages must always be installed.
+    // (By default the Play Store would only download the phone's language, and the Urdu text would be missing.)
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     buildTypes {
         release {
             optimization {
