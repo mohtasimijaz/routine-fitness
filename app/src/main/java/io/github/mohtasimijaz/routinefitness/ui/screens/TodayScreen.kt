@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.sp
 import io.github.mohtasimijaz.routinefitness.R
 import io.github.mohtasimijaz.routinefitness.data.log.WorkoutSession
 import io.github.mohtasimijaz.routinefitness.data.profile.TrainingPlace
+import io.github.mohtasimijaz.routinefitness.domain.plan.DailyWalk
 import io.github.mohtasimijaz.routinefitness.domain.plan.DayMeals
 import io.github.mohtasimijaz.routinefitness.domain.plan.FitnessPlan
 import io.github.mohtasimijaz.routinefitness.domain.plan.PlanDay
@@ -130,6 +131,7 @@ fun TodayScreen(
                 } else {
                     RestDayCard(plan, day, onOpenWorkout)
                 }
+                WalkCard(DailyWalk.minutes(plan.profile.goal, day))
 
                 SectionTitle(title = stringResource(R.string.today_food_title))
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -167,6 +169,37 @@ fun TodayScreen(
                     }
                 }
             }
+        }
+    }
+}
+
+/** Today's brisk walk (WHO: 150–300 minutes of moderate activity a week). */
+@Composable
+private fun WalkCard(minutes: Int) {
+    val colors = RoutineFitnessTheme.colors
+    RfCard {
+        Column(
+            modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    text = stringResource(R.string.today_walk_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = colors.ink,
+                    modifier = Modifier.weight(1f),
+                )
+                Pill(
+                    text = stringResource(R.string.today_walk_minutes, minutes),
+                    background = colors.primarySoft,
+                    content = colors.primaryInk,
+                )
+            }
+            Text(
+                text = stringResource(R.string.today_walk_body),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.inkSecondary,
+            )
         }
     }
 }

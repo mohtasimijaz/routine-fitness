@@ -81,11 +81,25 @@
     <string name="meal_s10">Chicken tikka bites</string>
     <string name="meal_s11">Apple &amp; peanut butter</string>
     <string name="meal_s12">Greek yogurt &amp; honey</string>
-    <string name="meal_s13">Mixed nuts (30 g)</string>
+    <string name="meal_s13">Mixed nuts</string>
     <string name="meal_s14">Hummus with carrot &amp; cucumber</string>
     <string name="meal_s15">Milk &amp; banana smoothie</string>
     <string name="meal_s16">Paneer &amp; fruit</string>
     <string name="meal_s17">Rice cakes &amp; peanut butter</string>
     <string name="meal_s18">Tuna on crackers</string>
     <string name="meal_s19">Egg &amp; avocado toast (small)</string>
+    <string name="meal_b22">Soya keema &amp; roti</string>
+    <string name="meal_b23">Besan chilla with paneer &amp; raita</string>
+    <string name="meal_b24">Greek yogurt bowl with oats, berries &amp; almonds</string>
+    <string name="meal_b25">Tofu scramble &amp; wholegrain toast</string>
+    <string name="meal_l25">Soya chunk curry &amp; rice</string>
+    <string name="meal_l26">Rajma, rice &amp; raita</string>
+    <string name="meal_l27">Tofu &amp; edamame stir-fry with rice</string>
+    <string name="meal_d24">Soya &amp; paneer tikka, roti &amp; salad</string>
+    <string name="meal_d25">Daal with paneer, roti &amp; raita</string>
+    <string name="meal_d26">Tofu &amp; chickpea curry with rice</string>
+    <string name="meal_s20">Soya chunk chaat</string>
+    <string name="meal_s21">Thick lassi (Greek yogurt &amp; milk)</string>
+    <string name="meal_s22">Edamame with a pinch of salt</string>
+    <string name="meal_s23">Cottage cheese &amp; berries</string>
 </resources>

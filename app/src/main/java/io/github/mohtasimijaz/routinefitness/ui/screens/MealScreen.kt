@@ -34,6 +34,7 @@ import io.github.mohtasimijaz.routinefitness.ui.components.ScreenHorizontalPaddi
 import io.github.mohtasimijaz.routinefitness.ui.icons.RfIcons
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.currentLocale
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.planDate
+import io.github.mohtasimijaz.routinefitness.ui.plan.IngredientsCard
 import io.github.mohtasimijaz.routinefitness.ui.plan.MacroCard
 import io.github.mohtasimijaz.routinefitness.ui.plan.Pill
 import io.github.mohtasimijaz.routinefitness.ui.plan.PlanLoading
@@ -144,6 +145,7 @@ fun MealScreen(
             Text(text = stringResource(R.string.meal_portion_note), style = MaterialTheme.typography.bodySmall, color = colors.heroSubtle)
         }
         MacroCard(current.proteinG.toInt(), current.carbsG.toInt(), current.fatG.toInt())
+        IngredientsCard(mealId = meal.id, quarters = current.quarters)
 
         if (current != original) {
             Text(

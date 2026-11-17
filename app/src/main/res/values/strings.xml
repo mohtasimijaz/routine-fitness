@@ -355,6 +355,16 @@
     <string name="meal_kind_meat">Meat, chicken or fish</string>
     <string name="meal_swap">Swap meal</string>
     <string name="meal_undo_swap">Back to the original meal</string>
+    <string name="meal_ingredients_title">What goes in your portion</string>
+    <string name="meal_ingredients_note">Meat, rice, daal and pasta are cooked weights. Weigh them once on a kitchen scale, then use the same bowl or cup every time. Calories come from USDA food data.</string>
+    <string name="amount_grams">%1$s g</string>
+    <string name="unit_ml">%1$s ml</string>
+    <string name="unit_tsp">%1$s tsp</string>
+    <string name="unit_tbsp">%1$s tbsp</string>
+    <string name="unit_cups">about %1$s cup</string>
+    <string name="today_walk_title">Brisk walk</string>
+    <string name="today_walk_minutes">%1$d min</string>
+    <string name="today_walk_body">Walk fast enough that talking takes a little effort. Every day adds up to the 150+ minutes of activity a week the WHO recommends, for your heart and better results.</string>
     <string name="meal_swapped_from">Swapped from: %s</string>
     <string name="meal_swapped">swapped</string>
     <string name="meal_swap_none">No other meal fits here today.</string>

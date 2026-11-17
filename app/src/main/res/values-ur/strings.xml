@@ -351,6 +351,16 @@
     <string name="meal_kind_meat">گوشت، مرغی یا مچھلی</string>
     <string name="meal_swap">کھانا بدلیں</string>
     <string name="meal_undo_swap">اصل کھانے پر واپس</string>
+    <string name="meal_ingredients_title">آپ کے حصے میں کیا ہے</string>
+    <string name="meal_ingredients_note">گوشت، چاول، دال اور پاستا کا وزن پکنے کے بعد کا ہے۔ ایک بار کچن اسکیل پر تول لیں، پھر ہر بار وہی پیالہ یا کپ استعمال کریں۔ کیلوریز USDA کے غذائی ڈیٹا سے لی گئی ہیں۔</string>
+    <string name="amount_grams">%1$s گرام</string>
+    <string name="unit_ml">%1$s ملی لیٹر</string>
+    <string name="unit_tsp">%1$s چائے کا چمچ</string>
+    <string name="unit_tbsp">%1$s کھانے کا چمچ</string>
+    <string name="unit_cups">تقریباً %1$s کپ</string>
+    <string name="today_walk_title">تیز چہل قدمی</string>
+    <string name="today_walk_minutes">%1$d منٹ</string>
+    <string name="today_walk_body">اتنا تیز چلیں کہ بات کرنا تھوڑا مشکل لگے۔ روزانہ کی سیر سے ہفتے میں 150 منٹ سے زیادہ سرگرمی پوری ہوتی ہے، جو عالمی ادارہ صحت تجویز کرتا ہے۔ یہ دل کے لیے اچھی ہے اور نتائج بہتر کرتی ہے۔</string>
     <string name="meal_swapped_from">اس کی جگہ: %s</string>
     <string name="meal_swapped">بدلا گیا</string>
     <string name="meal_swap_none">آج یہاں کوئی اور کھانا موزوں نہیں۔</string>
