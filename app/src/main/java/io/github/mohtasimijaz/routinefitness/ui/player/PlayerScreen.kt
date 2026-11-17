@@ -99,7 +99,8 @@ fun PlayerScreen(
         PlanLoading()
         return
     }
-    val active = remember(date, workout) { ActiveWorkouts.get(date, workout, dao) }
+    val planCreatedAt = plan?.profile?.planCreatedAtMillis ?: 0L
+    val active = remember(date, workout, planCreatedAt) { ActiveWorkouts.get(date, workout, dao, planCreatedAt) }
 
     // Sound and buzz cues.
     val context = LocalContext.current

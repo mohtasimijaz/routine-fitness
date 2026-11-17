@@ -40,6 +40,8 @@ class ActiveWorkout internal constructor(
     val workout: Workout,
     private val dao: WorkoutLogDao,
     private val scope: CoroutineScope,
+    /** Unfinished workouts started before this time belong to an older plan and are not resumed. */
+    val planCreatedAtMillis: Long = 0,
 ) {
     val rules = PlayerRules(playerItems(workout))
     val items: List<PlayerItem> get() = rules.items
@@ -71,7 +73,7 @@ class ActiveWorkout internal constructor(
     init {
         scope.launch {
             val existing = dao.latestSessionForDay(date.toEpochDay())
-            val session = if (existing != null && existing.finishedAtMillis == null) existing else null
+            val session = existing?.takeIf { it.finishedAtMillis == null && it.startedAtMillis >= planCreatedAtMillis }
             val done = mutableMapOf<Int, Int>()
             if (session != null) {
                 sessionId = session.id
@@ -197,10 +199,10 @@ object ActiveWorkouts {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var current: ActiveWorkout? = null
 
-    fun get(date: LocalDate, workout: Workout, dao: WorkoutLogDao): ActiveWorkout =
-        // Same workout (even if just finished, so turning the phone keeps the finish screen).
-        current?.takeIf { it.date == date && it.workout == workout }
-            ?: ActiveWorkout(date, workout, dao, scope).also { current = it }
+    fun get(date: LocalDate, workout: Workout, dao: WorkoutLogDao, planCreatedAtMillis: Long = 0): ActiveWorkout =
+        // Same workout of the same plan (even if just finished, so turning the phone keeps the finish screen).
+        current?.takeIf { it.date == date && it.workout == workout && it.planCreatedAtMillis == planCreatedAtMillis }
+            ?: ActiveWorkout(date, workout, dao, scope, planCreatedAtMillis).also { current = it }
 
     /** Forget any workout in progress (used by "Delete plan"). */
     fun reset() {

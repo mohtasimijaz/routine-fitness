@@ -100,6 +100,12 @@ data class UserProfile(
     val calorieAdjustmentKcal: Int = 0,
     /** Weigh-ins from this day count for the next calorie check (null = from the plan's second week). */
     val calorieCheckFrom: LocalDate? = null,
+    /**
+     * When this plan was made (System.currentTimeMillis). Workouts started before it belong to an
+     * older plan, so they never count as this plan's workouts, even on the same day.
+     * 0 for plans made before this was saved: then every workout counts, as before.
+     */
+    val planCreatedAtMillis: Long = 0,
 ) {
     /** Last day of the plan (a 1-week plan started on a Monday ends on Sunday). */
     val endDate: LocalDate get() = startDate.plusDays(planWeeks * 7L - 1)

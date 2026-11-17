@@ -21,8 +21,17 @@ data class ProgressStats(
 
 object Progress {
 
-    fun stats(plan: FitnessPlan, finished: List<FinishedWorkout>, today: LocalDate): ProgressStats {
-        val doneDays = finished.map { it.date }.toSet()
+    /**
+     * @param finished every finished workout (for the all-time totals).
+     * @param planFinished the ones that belong to this plan (for streak and plan/week progress).
+     */
+    fun stats(
+        plan: FitnessPlan,
+        finished: List<FinishedWorkout>,
+        today: LocalDate,
+        planFinished: List<FinishedWorkout> = finished,
+    ): ProgressStats {
+        val doneDays = planFinished.map { it.date }.toSet()
         val workoutDays = plan.days.filter { it.workout != null }
 
         // Walk back from today over planned workout days. Today only counts once it is done.

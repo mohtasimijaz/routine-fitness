@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import io.github.mohtasimijaz.routinefitness.R
 import io.github.mohtasimijaz.routinefitness.data.log.WeightEntry
 import io.github.mohtasimijaz.routinefitness.data.log.WorkoutSession
+import io.github.mohtasimijaz.routinefitness.data.log.forPlan
 import io.github.mohtasimijaz.routinefitness.data.profile.UserProfile
 import io.github.mohtasimijaz.routinefitness.domain.plan.DayType
 import io.github.mohtasimijaz.routinefitness.domain.plan.FitnessPlan
@@ -67,7 +68,7 @@ fun ProgressScreen(
         PlanLoading(Modifier.height(280.dp))
         return@TabScreenLayout
     }
-    val finished = sessions.mapNotNull { session ->
+    fun List<WorkoutSession>.finishedWorkouts() = mapNotNull { session ->
         session.finishedAtMillis?.let {
             FinishedWorkout(
                 date = LocalDate.ofEpochDay(session.epochDay),
@@ -75,6 +76,9 @@ fun ProgressScreen(
             )
         }
     }.distinctBy { it.date }
+    val finished = sessions.finishedWorkouts()
+    // Only workouts done since this plan was made count towards its streak and progress.
+    val planFinished = sessions.forPlan(profile.planCreatedAtMillis).finishedWorkouts()
     if (finished.isEmpty()) {
         EmptyStateCard(
             icon = RfIcons.Progress,
@@ -85,7 +89,7 @@ fun ProgressScreen(
         CalorieCheckCard(plan, weights, onApplyCalorieChange)
         return@TabScreenLayout
     }
-    val stats = Progress.stats(plan, finished, LocalDate.now())
+    val stats = Progress.stats(plan, finished, LocalDate.now(), planFinished)
 
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         StatTile(stats.streak.toString(), stringResource(R.string.progress_streak), Modifier.weight(1f), highlight = true)

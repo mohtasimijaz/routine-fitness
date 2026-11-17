@@ -126,3 +126,11 @@ abstract class AppDatabase : RoomDatabase() {
         }
     }
 }
+
+/**
+ * The workouts that belong to the current plan: those started after it was made.
+ * A new plan started on a day when the old plan's workout was already done (or half done)
+ * then starts that day fresh. The full history is still kept for "Recent workouts".
+ */
+fun List<WorkoutSession>.forPlan(planCreatedAtMillis: Long): List<WorkoutSession> =
+    filter { it.startedAtMillis >= planCreatedAtMillis }

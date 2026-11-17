@@ -58,6 +58,7 @@ import io.github.mohtasimijaz.routinefitness.data.library.MealLibrary
 import io.github.mohtasimijaz.routinefitness.data.log.MealSwap
 import io.github.mohtasimijaz.routinefitness.data.log.AppDatabase
 import io.github.mohtasimijaz.routinefitness.data.log.WorkoutSession
+import io.github.mohtasimijaz.routinefitness.data.log.forPlan
 import io.github.mohtasimijaz.routinefitness.ui.player.PlayerScreen
 import io.github.mohtasimijaz.routinefitness.ui.screens.ExerciseScreen
 import io.github.mohtasimijaz.routinefitness.data.profile.UserProfile
@@ -130,7 +131,7 @@ fun RoutineFitnessApp(
             language = settings.language,
             onLanguageChange = onLanguageChange,
             onFinish = { created ->
-                onSaveProfile(created)
+                onSaveProfile(created.copy(planCreatedAtMillis = System.currentTimeMillis()))
                 showPlanReady = true
             },
         )
@@ -154,9 +155,9 @@ fun RoutineFitnessApp(
     val context = LocalContext.current
     val dao = remember { AppDatabase.get(context).workoutLogDao() }
     val sessions by remember(dao) { dao.observeSessions() }.collectAsState(initial = emptyList())
-    val sessionByDay = remember(sessions) {
-        // A finished workout counts even if the day was started again later.
-        sessions.groupBy { it.epochDay }.mapValues { (_, list) -> list.firstOrNull { it.finishedAtMillis != null } ?: list.first() }
+    val sessionByDay = remember(sessions, profile.planCreatedAtMillis) {
+        // Only workouts started since this plan was made; a finished one counts even if the day was started again later.
+        sessions.forPlan(profile.planCreatedAtMillis).groupBy { it.epochDay }.mapValues { (_, list) -> list.firstOrNull { it.finishedAtMillis != null } ?: list.first() }
     }
     val sessionFor: (LocalDate) -> WorkoutSession? = { date -> sessionByDay[date.toEpochDay()] }
     val isDone: (LocalDate) -> Boolean = { date -> sessionByDay[date.toEpochDay()]?.finishedAtMillis != null }
@@ -393,7 +394,8 @@ fun RoutineFitnessApp(
                     language = settings.language,
                     onLanguageChange = onLanguageChange,
                     onFinish = { updated ->
-                        saveProfile(updated)
+                        // Same plan with changed answers: its workouts still count.
+                        saveProfile(updated.copy(planCreatedAtMillis = profile.planCreatedAtMillis))
                         navController.popBackStack()
                         showPlanReady = true
                     },
@@ -407,7 +409,8 @@ fun RoutineFitnessApp(
                     language = settings.language,
                     onLanguageChange = onLanguageChange,
                     onFinish = { updated ->
-                        saveProfile(updated)
+                        // A new plan: workouts done before this moment belong to the old plan.
+                        saveProfile(updated.copy(planCreatedAtMillis = System.currentTimeMillis()))
                         navController.popBackStack()
                         showPlanReady = true
                     },

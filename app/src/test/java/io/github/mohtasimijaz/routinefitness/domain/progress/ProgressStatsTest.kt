@@ -1,5 +1,7 @@
 package io.github.mohtasimijaz.routinefitness.domain.progress
 
+import io.github.mohtasimijaz.routinefitness.data.log.WorkoutSession
+import io.github.mohtasimijaz.routinefitness.data.log.forPlan
 import io.github.mohtasimijaz.routinefitness.data.profile.DietType
 import io.github.mohtasimijaz.routinefitness.data.profile.Equipment
 import io.github.mohtasimijaz.routinefitness.data.profile.FoodStyle
@@ -65,5 +67,27 @@ class ProgressStatsTest {
         assertEquals(3, s.weekWorkoutsDone)
         assertEquals(3, s.planWorkoutsDone)
         assertEquals(25, s.planPercent)
+    }
+
+    @Test
+    fun `a new plan made today does not count the old plan's workout from today`() {
+        // The old plan's workout on Monday was started at 08:00 and finished; the new plan was made at 18:00.
+        val eightAm = 1_000_000L
+        val sixPm = eightAm + 10 * 3_600_000L
+        val oldMorning = WorkoutSession(id = 1, epochDay = mon.toEpochDay(), dayType = "FullBodyA", startedAtMillis = eightAm, finishedAtMillis = eightAm + 2_400_000)
+        val newEvening = WorkoutSession(id = 2, epochDay = mon.toEpochDay(), dayType = "FullBodyB", startedAtMillis = sixPm + 60_000)
+        assertEquals(emptyList<WorkoutSession>(), listOf(oldMorning).forPlan(sixPm))
+        assertEquals(listOf(newEvening), listOf(oldMorning, newEvening).forPlan(sixPm))
+        // Plans saved before this existed have time 0: every workout still counts.
+        assertEquals(listOf(oldMorning), listOf(oldMorning).forPlan(0))
+
+        // Stats: the old workout stays in the all-time totals but not in this plan's progress.
+        val all = listOf(FinishedWorkout(mon, 40))
+        val s = Progress.stats(plan, all, today = mon, planFinished = emptyList())
+        assertEquals(1, s.workoutsDone)
+        assertEquals(40, s.minutesTrained)
+        assertEquals(0, s.planWorkoutsDone)
+        assertEquals(0, s.weekWorkoutsDone)
+        assertEquals(0, s.streak)
     }
 }

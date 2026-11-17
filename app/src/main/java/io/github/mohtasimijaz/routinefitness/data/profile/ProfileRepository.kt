@@ -46,6 +46,7 @@ class ProfileRepository(context: Context) {
             putInt(KEY_KCAL_ADJUSTMENT, profile.calorieAdjustmentKcal)
             val checkFrom = profile.calorieCheckFrom
             if (checkFrom == null) remove(KEY_KCAL_CHECK_FROM) else putLong(KEY_KCAL_CHECK_FROM, checkFrom.toEpochDay())
+            putLong(KEY_PLAN_CREATED_AT, profile.planCreatedAtMillis)
         }
         _profile.value = profile
     }
@@ -81,6 +82,7 @@ class ProfileRepository(context: Context) {
         const val KEY_PLAN_ACTIVE = "plan_active"
         const val KEY_KCAL_ADJUSTMENT = "kcal_adjustment"
         const val KEY_KCAL_CHECK_FROM = "kcal_check_from_epoch_day"
+        const val KEY_PLAN_CREATED_AT = "plan_created_at_millis"
 
         /** Returns null if setup was never finished or anything stored is unreadable. */
         fun SharedPreferences.readProfile(): UserProfile? {
@@ -116,6 +118,7 @@ class ProfileRepository(context: Context) {
                 planActive = getBoolean(KEY_PLAN_ACTIVE, true),
                 calorieAdjustmentKcal = getInt(KEY_KCAL_ADJUSTMENT, 0),
                 calorieCheckFrom = if (contains(KEY_KCAL_CHECK_FROM)) LocalDate.ofEpochDay(getLong(KEY_KCAL_CHECK_FROM, 0)) else null,
+                planCreatedAtMillis = getLong(KEY_PLAN_CREATED_AT, 0),
             )
         }
     }
