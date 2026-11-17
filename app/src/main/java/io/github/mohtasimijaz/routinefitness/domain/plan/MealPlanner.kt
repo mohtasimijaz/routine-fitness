@@ -61,35 +61,129 @@ internal class MealPlanner(
         return DayMeals(chosen)
     }
 
+    /**
+     * Tries every combination of the first few options and keeps the best-scoring day.
+     * This runs hundreds of times per day of the plan, so it works on plain number arrays
+     * (no lists or objects per try), which keeps building a whole plan well under a second.
+     */
     private fun bestDay(options: Map<MealSlot, List<Meal>>, mainChoices: Int, snackChoices: Int): List<MealPortion> {
         val breakfasts = options.getValue(MealSlot.Breakfast).take(mainChoices)
         val lunches = options.getValue(MealSlot.Lunch).take(mainChoices)
         val dinners = options.getValue(MealSlot.Dinner).take(mainChoices)
         val snacks = options.getValue(MealSlot.Snack).take(snackChoices)
-        val snackSets = snackCounts.flatMap { count -> snacks.combinations(count) }
+        val snackSets: List<IntArray> = snackCounts.flatMap { count -> snacks.indices.toList().combinations(count) }
+            .map { it.toIntArray() }
+        val snackRanks = IntArray(snackSets.size) { snackSets[it].sum() }
 
-        var best: Pair<Double, List<MealPortion>>? = null
-        for ((bRank, breakfast) in breakfasts.withIndex()) {
-            for ((lRank, lunch) in lunches.withIndex()) {
-                for ((dRank, dinner) in dinners.withIndex()) {
-                    for (snackSet in snackSets) {
+        val target = targets.kcal
+        val lowQ = portions.first
+        val highQ = portions.last
+        val kcal = IntArray(MAX_ITEMS)
+        val protein = IntArray(MAX_ITEMS)
+        val q = IntArray(MAX_ITEMS)
+        val bestQ = IntArray(MAX_ITEMS)
+        var bestScore = Double.MAX_VALUE
+        var bestB = -1
+        var bestL = -1
+        var bestD = -1
+        var bestSet = -1
+
+        for (b in breakfasts.indices) {
+            for (l in lunches.indices) {
+                for (d in dinners.indices) {
+                    for ((setIndex, set) in snackSets.withIndex()) {
+                        // Every part of the score is zero or more, so a day can never score below its
+                        // variety and snack terms. Skip days that can't beat the best one found so far
+                        // (this gives exactly the same choice, just much faster).
+                        val variety = (b + l + d + snackRanks[setIndex]) * 0.03
+                        val extra = set.size * 0.02
+                        val manySnacks = if (set.size > 2) 0.05 else 0.0
+                        if (bestSet >= 0 && 0.0 + variety + extra + manySnacks >= bestScore) continue
+
                         // Display order: breakfast, lunch, evening snack, dinner, any other snacks.
-                        val day = buildList {
-                            add(breakfast)
-                            add(lunch)
-                            add(snackSet.first())
-                            add(dinner)
-                            addAll(snackSet.drop(1))
+                        val n = 3 + set.size
+                        kcal[0] = breakfasts[b].kcal
+                        protein[0] = breakfasts[b].proteinG
+                        kcal[1] = lunches[l].kcal
+                        protein[1] = lunches[l].proteinG
+                        kcal[2] = snacks[set[0]].kcal
+                        protein[2] = snacks[set[0]].proteinG
+                        kcal[3] = dinners[d].kcal
+                        protein[3] = dinners[d].proteinG
+                        for (s in 1 until set.size) {
+                            kcal[3 + s] = snacks[set[s]].kcal
+                            protein[3 + s] = snacks[set[s]].proteinG
                         }
-                        val portioned = fitPortions(day)
-                        val variety = (bRank + lRank + dRank + snackSet.sumOf { snacks.indexOf(it) }) * 0.03
-                        val score = score(portioned) + variety + snackSet.size * 0.02 + if (snackSet.size > 2) 0.05 else 0.0
-                        if (best == null || score < best.first) best = score to portioned
+
+                        // Portions: scale every item to the calorie target, then fine-tune one quarter at a time,
+                        // changing the item that brings the total closest to the target.
+                        var standard = 0
+                        for (i in 0 until n) standard += kcal[i]
+                        val scale = target / standard.toDouble()
+                        for (i in 0 until n) q[i] = (4 * scale).roundToInt().coerceIn(lowQ, highQ)
+                        for (step in 0 until FINE_TUNE_STEPS) {
+                            var total = 0.0
+                            for (i in 0 until n) total += kcal[i] * q[i] / 4.0
+                            val error = total - target
+                            if (abs(error) <= target * 0.02) continue
+                            val dir = if (error > 0) -1 else 1
+                            var index = -1
+                            var closest = 0.0
+                            for (i in 0 until n) {
+                                if (q[i] + dir !in lowQ..highQ) continue
+                                val after = abs(error + dir * kcal[i] / 4.0)
+                                if (index < 0 || after < closest) {
+                                    index = i
+                                    closest = after
+                                }
+                            }
+                            if (index < 0) continue
+                            if (abs(error + dir * kcal[index] / 4.0) < abs(error)) q[index] += dir
+                        }
+
+                        // Score: calories within ±5%, enough protein (not far too much),
+                        // and normal portions (above 1½ only when really needed). Lower is better.
+                        var proteinSum = 0.0
+                        var kcalSum = 0.0
+                        var offStandard = 0
+                        var aboveOneAndHalf = 0
+                        for (i in 0 until n) {
+                            proteinSum += protein[i] * q[i] / 4.0
+                            kcalSum += kcal[i] * q[i] / 4.0
+                            offStandard += abs(q[i] - 4)
+                            aboveOneAndHalf += max(0, q[i] - 6)
+                        }
+                        val kcalError = abs(kcalSum - target) / target
+                        var score = kcalError * 4
+                        if (kcalError > TOLERANCE) score += 10 + kcalError * 10
+                        score += max(0.0, targets.proteinG - proteinSum) / targets.proteinG * 4
+                        score += max(0.0, proteinSum - targets.proteinG * 1.4) / targets.proteinG
+                        score += offStandard * 0.01
+                        score += aboveOneAndHalf * 0.02
+
+                        val total = score + variety + extra + manySnacks
+                        if (bestSet < 0 || total < bestScore) {
+                            bestScore = total
+                            bestB = b
+                            bestL = l
+                            bestD = d
+                            bestSet = setIndex
+                            q.copyInto(bestQ, 0, 0, n)
+                        }
                     }
                 }
             }
         }
-        return checkNotNull(best).second
+
+        val set = snackSets[bestSet]
+        val meals = buildList {
+            add(breakfasts[bestB])
+            add(lunches[bestL])
+            add(snacks[set[0]])
+            add(dinners[bestD])
+            for (s in 1 until set.size) add(snacks[set[s]])
+        }
+        return meals.mapIndexed { i, meal -> MealPortion(meal, bestQ[i]) }
     }
 
     private fun kcalError(items: List<MealPortion>): Double =
@@ -106,39 +200,6 @@ internal class MealPlanner(
             .shuffled(random)
     }
 
-    /** Scales every portion to hit the calorie target, then fine-tunes one quarter at a time. */
-    private fun fitPortions(meals: List<Meal>): List<MealPortion> {
-        val standard = meals.sumOf { it.kcal }.toDouble()
-        val scale = targets.kcal / standard
-        val quarters = meals.map { (4 * scale).roundToInt().coerceIn(portions) }.toMutableList()
-        repeat(FINE_TUNE_STEPS) {
-            val total = meals.indices.sumOf { meals[it].kcal * quarters[it] / 4.0 }
-            val error = total - targets.kcal
-            if (abs(error) <= targets.kcal * 0.02) return@repeat
-            val step = if (error > 0) -1 else 1
-            // Change the item that brings the total closest to the target.
-            val index = meals.indices
-                .filter { quarters[it] + step in portions }
-                .minByOrNull { abs(error + step * meals[it].kcal / 4.0) }
-                ?: return@repeat
-            if (abs(error + step * meals[index].kcal / 4.0) < abs(error)) quarters[index] += step
-        }
-        return meals.mapIndexed { i, meal -> MealPortion(meal, quarters[i]) }
-    }
-
-    private fun score(items: List<MealPortion>): Double {
-        val protein = items.sumOf { it.proteinG }
-        val kcalError = kcalError(items)
-        var score = kcalError * 4
-        if (kcalError > TOLERANCE) score += 10 + kcalError * 10
-        score += max(0.0, targets.proteinG - protein) / targets.proteinG * 4
-        score += max(0.0, protein - targets.proteinG * 1.4) / targets.proteinG
-        // Prefer normal portions; portions above 1½ only when really needed.
-        score += items.sumOf { abs(it.quarters - 4) } * 0.01
-        score += items.sumOf { max(0, it.quarters - 6) } * 0.02
-        return score
-    }
-
     companion object {
         const val TOLERANCE = 0.05
         const val HIGH_TARGET_KCAL = 2600
@@ -150,6 +211,8 @@ internal class MealPlanner(
         private const val SNACK_CHOICES = 4
         private const val WIDE_CHOICES = 7
         private const val FINE_TUNE_STEPS = 8
+        /** Breakfast, lunch, dinner and up to 3 snacks. */
+        private const val MAX_ITEMS = 6
     }
 }
 

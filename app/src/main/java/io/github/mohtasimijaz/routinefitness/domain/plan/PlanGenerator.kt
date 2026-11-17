@@ -1,5 +1,6 @@
 package io.github.mohtasimijaz.routinefitness.domain.plan
 
+import io.github.mohtasimijaz.routinefitness.data.library.MealLibrary
 import io.github.mohtasimijaz.routinefitness.data.profile.UserProfile
 import java.util.Locale
 
@@ -9,14 +10,20 @@ import java.util.Locale
  */
 object PlanGenerator {
 
-    fun generate(profile: UserProfile): FitnessPlan {
+    /**
+     * [savedMeals]: the meal days saved from an earlier build of this same plan (see [mealsKey]).
+     * Choosing meals is the slow part, so reusing them makes opening the app instant.
+     */
+    fun generate(profile: UserProfile, savedMeals: List<DayMeals>? = null): FitnessPlan {
         val targets = NutritionCalculator.targets(profile)
         val seed = stableSeed(profile)
         val workouts = WorkoutPlanner(profile, seed)
-        val meals = MealPlanner(profile, targets, seed)
+        val dayCount = profile.planWeeks * 7
+        val reuse = savedMeals?.takeIf { it.size == dayCount }
+        val meals = if (reuse == null) MealPlanner(profile, targets, seed) else null
         val trainingOrder = profile.trainingDays.sorted()
 
-        val days = (0 until profile.planWeeks * 7).map { dayIndex ->
+        val days = (0 until dayCount).map { dayIndex ->
             val date = profile.startDate.plusDays(dayIndex.toLong())
             val week = dayIndex / 7 + 1
             val trainingIndex = trainingOrder.indexOf(date.dayOfWeek)
@@ -24,11 +31,23 @@ object PlanGenerator {
                 date = date,
                 weekNumber = week,
                 workout = if (trainingIndex >= 0) workouts.workout(trainingIndex, week) else null,
-                meals = meals.mealsFor(dayIndex, week),
+                meals = reuse?.get(dayIndex) ?: checkNotNull(meals).mealsFor(dayIndex, week),
             )
         }
         return FitnessPlan(profile, targets, workouts.split, days)
     }
+
+    /**
+     * Identifies one exact set of meal days: the answers that shape the plan, the meal list
+     * and the meal rules. Bump [MEAL_RULES_VERSION] whenever MealPlanner's choices change.
+     */
+    fun mealsKey(profile: UserProfile): String =
+        "v$MEAL_RULES_VERSION|${stableSeed(profile)}|${profile.planWeeks}|${mealListHash}"
+
+    /** Changes whenever any meal (calories, protein, diet, style…) changes in an app update. */
+    private val mealListHash: Int by lazy { MealLibrary.all.joinToString("|").hashCode() }
+
+    private const val MEAL_RULES_VERSION = 1
 
     /**
      * A fixed number made from the answers that shape the plan (not the name or reminder),
