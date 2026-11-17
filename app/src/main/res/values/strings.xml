@@ -324,6 +324,7 @@
     <string name="player_end_body">Your finished sets are saved. You can also close the app and continue later from Today.</string>
     <string name="player_end_confirm">Finish now</string>
     <string name="player_keep_going">Keep going</string>
+    <string name="player_weight_tip">How heavy: pick a weight (or band) that lets you do every rep with good form, where the last 1–2 reps feel hard. If all sets feel easy, go a little heavier next time.</string>
     <string name="finish_title">Workout complete!</string>
     <string name="finish_body">Great work. Every finished set is saved.</string>
     <string name="finish_time">Time</string>

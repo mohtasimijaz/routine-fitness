@@ -320,6 +320,7 @@
     <string name="player_end_body">آپ کے مکمل سیٹ محفوظ ہیں۔ آپ ایپ بند کر کے بعد میں \"آج\" سے بھی جاری رکھ سکتے ہیں۔</string>
     <string name="player_end_confirm">ابھی ختم کریں</string>
     <string name="player_keep_going">جاری رکھیں</string>
+    <string name="player_weight_tip">کتنا وزن: ایسا وزن (یا بینڈ) چنیں جس سے آپ ہر ریپ درست طریقے سے کر سکیں، اور آخری 1–2 ریپ مشکل لگیں۔ اگر سارے سیٹ آسان لگیں تو اگلی بار تھوڑا زیادہ وزن لیں۔</string>
     <string name="finish_title">ورزش مکمل!</string>
     <string name="finish_body">شاباش۔ ہر مکمل سیٹ محفوظ ہو گیا ہے۔</string>
     <string name="finish_time">وقت</string>

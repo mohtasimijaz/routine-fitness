@@ -203,13 +203,12 @@ internal class WorkoutPlanner(private val profile: UserProfile, private val seed
             Measure.Seconds -> Progression.seconds(level, week, planWeeks)
             Measure.Minutes -> Progression.finisherMinutes(week, planWeeks)
         }
-        val weighted = exercise.gear !in setOf(Gear.None, Gear.PullUpBar, Gear.Treadmill, Gear.StationaryBike, Gear.SkippingRope)
         return PlannedExercise(
             exercise = exercise,
             sets = Progression.sets(level, week, planWeeks, exercise.compound, goalExtraSet),
             target = target,
             restSeconds = Progression.restSeconds(level, exercise.compound),
-            tryMoreWeight = weighted && Progression.blockIndex(week) > 0 && Progression.weekInBlock(week) == 0,
+            tryMoreWeight = exercise.usesLoad &&Progression.blockIndex(week) > 0 && Progression.weekInBlock(week) == 0,
         )
     }
 

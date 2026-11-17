@@ -78,6 +78,10 @@ data class Exercise(
     }
 
     fun suits(userLevel: Level): Boolean = level <= userLevel
+
+    /** Done with a weight, machine, cable or band, so the user chooses how heavy. */
+    val usesLoad: Boolean
+        get() = gear !in setOf(Gear.None, Gear.PullUpBar, Gear.Treadmill, Gear.StationaryBike, Gear.SkippingRope)
 }
 
 // ================================================================ Meals

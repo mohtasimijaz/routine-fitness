@@ -300,6 +300,16 @@ private fun ColumnScope.PlayerView(
             )
         }
 
+        // How heavy to go, for main exercises done with weights, machines or bands.
+        if (item.part == Part.Main && item.exercise.measure == Measure.Reps && item.exercise.usesLoad) {
+            Text(
+                text = stringResource(R.string.player_weight_tip),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.inkSecondary,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+            )
+        }
+
         if (item.part == Part.Main) {
             SetsCard(active, item, state, weightUnit)
         }
