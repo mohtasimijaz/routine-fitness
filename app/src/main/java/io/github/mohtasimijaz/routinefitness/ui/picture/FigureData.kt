@@ -33,12 +33,12 @@ internal val generatedFigures: Map<String, Figure> = mapOf(
         "one_arm_dumbbell_row" to Figure(
             start = pose(
                 143 to 105, 124 to 108, 72 to 116, 80 to 149, 84 to 181,
-                99 to 182, 72 to 133, 46 to 133, 42 to 127, 124 to 132,
+                99 to 182, 72 to 133, 46 to 133, 42 to 139, 124 to 132,
                 124 to 156, 122 to 122, 124 to 135,
             ),
             end = pose(
                 143 to 105, 124 to 108, 72 to 116, 80 to 149, 84 to 181,
-                99 to 182, 72 to 133, 46 to 133, 42 to 127, 104 to 96,
+                99 to 182, 72 to 133, 46 to 133, 42 to 139, 104 to 96,
                 110 to 118, 122 to 122, 124 to 135,
             ),
             props = listOf(Prop.Bench, Prop.Dumbbell(Joint.Wrist, dx = 0f, dy = 3f, angle = 0f)),
@@ -333,29 +333,29 @@ internal val generatedFigures: Map<String, Figure> = mapOf(
         "superman" to Figure(
             start = pose(
                 157 to 170, 138 to 174, 85 to 176, 50 to 177, 16 to 178,
-                13 to 183, 50 to 175, 16 to 176, 13 to 181, 154 to 158,
-                174 to 166, 151 to 157, 171 to 165,
+                13 to 183, 50 to 175, 16 to 176, 13 to 181, 162 to 176,
+                186 to 176, 159 to 175, 183 to 175,
             ),
             end = pose(
                 156 to 156, 138 to 164, 85 to 176, 50 to 170, 18 to 162,
-                12 to 158, 50 to 168, 18 to 160, 12 to 156, 154 to 148,
-                172 to 152, 151 to 147, 169 to 151,
+                12 to 158, 50 to 168, 18 to 160, 12 to 156, 160 to 158,
+                183 to 152, 157 to 157, 180 to 151,
             ),
             arrow = Arrow(110f, 158f, 136f, bothWays = false),
         ),
         "table_row" to Figure(
             start = pose(
-                169 to 145, 150 to 148, 99 to 162, 64 to 170, 30 to 178,
-                34 to 168, 63 to 168, 29 to 176, 33 to 166, 150 to 122,
-                150 to 96, 146 to 122, 146 to 96,
+                31 to 145, 50 to 148, 101 to 162, 136 to 170, 170 to 178,
+                172 to 167, 137 to 168, 171 to 176, 173 to 165, 50 to 122,
+                50 to 96, 54 to 122, 54 to 96,
             ),
             end = pose(
-                158 to 114, 141 to 123, 94 to 146, 61 to 162, 30 to 178,
-                34 to 168, 60 to 160, 29 to 176, 33 to 166, 130 to 110,
-                150 to 96, 126 to 110, 146 to 96,
+                42 to 114, 59 to 123, 106 to 146, 139 to 162, 170 to 178,
+                172 to 167, 140 to 160, 171 to 176, 173 to 165, 70 to 110,
+                50 to 96, 74 to 110, 54 to 96,
             ),
-            props = listOf(Prop.Block(106f, 90f, 74f, 6f, 3f), Prop.Block(110f, 96f, 6f, 88f, 3f), Prop.Block(170f, 96f, 6f, 88f, 3f)),
-            arrow = Arrow(186f, 150f, 118f, bothWays = false),
+            props = listOf(Prop.Block(20f, 90f, 74f, 6f, 3f), Prop.Block(84f, 96f, 6f, 88f, 3f), Prop.Block(24f, 96f, 6f, 88f, 3f)),
+            arrow = Arrow(14f, 150f, 118f, bothWays = false),
         ),
         "prone_y_t_raise" to Figure(
             start = pose(
@@ -403,7 +403,7 @@ internal val generatedFigures: Map<String, Figure> = mapOf(
             ),
             end = pose(
                 167 to 101, 148 to 104, 98 to 110, 102 to 146, 99 to 181,
-                115 to 182, 64 to 112, 30 to 114, 24 to 108, 148 to 130,
+                115 to 182, 64 to 112, 30 to 114, 25 to 121, 148 to 130,
                 148 to 154, 144 to 130, 144 to 154,
             ),
         ),
@@ -441,7 +441,7 @@ internal val generatedFigures: Map<String, Figure> = mapOf(
             ),
             end = pose(
                 151 to 130, 132 to 134, 80 to 140, 80 to 176, 46 to 178,
-                42 to 183, 46 to 138, 12 to 136, 11 to 131, 156 to 128,
+                42 to 183, 46 to 138, 12 to 136, 10 to 141, 156 to 128,
                 180 to 122, 128 to 160, 128 to 182,
             ),
         ),
@@ -453,7 +453,7 @@ internal val generatedFigures: Map<String, Figure> = mapOf(
             ),
             end = pose(
                 40 to 170, 58 to 174, 110 to 176, 114 to 140, 118 to 105,
-                128 to 100, 112 to 140, 116 to 105, 126 to 100, 80 to 178,
+                109 to 98, 112 to 140, 116 to 105, 107 to 98, 80 to 178,
                 102 to 180, 79 to 177, 101 to 179,
             ),
             arrow = Arrow(150f, 160f, 112f, bothWays = true),
@@ -599,8 +599,8 @@ internal val generatedFigures: Map<String, Figure> = mapOf(
             ),
             end = pose(
                 145 to 71, 130 to 82, 88 to 112, 100 to 146, 99 to 181,
-                115 to 182, 97 to 146, 96 to 181, 112 to 182, 138 to 92,
-                148 to 96, 124 to 92, 114 to 96,
+                115 to 182, 97 to 146, 96 to 181, 112 to 182, 134 to 95,
+                137 to 106, 126 to 95, 124 to 106,
             ),
             props = listOf(Prop.Dumbbell(Joint.Wrist, dx = 0f, dy = 0f, angle = 90f)),
         ),
@@ -647,12 +647,12 @@ internal val generatedFigures: Map<String, Figure> = mapOf(
         "pull_up" to Figure(
             start = pose(
                 108 to 54, 100 to 72, 100 to 125, 100 to 161, 70 to 172,
-                62 to 168, 98 to 160, 68 to 170, 60 to 166, 100 to 48,
+                66 to 180, 98 to 160, 68 to 170, 64 to 178, 100 to 48,
                 100 to 24, 98 to 48, 98 to 24,
             ),
             end = pose(
                 112 to 28, 98 to 44, 98 to 97, 100 to 133, 70 to 144,
-                62 to 140, 98 to 132, 68 to 142, 60 to 138, 114 to 50,
+                66 to 152, 98 to 132, 68 to 142, 64 to 150, 114 to 50,
                 100 to 24, 112 to 50, 98 to 24,
             ),
             props = listOf(Prop.Block(56f, 18f, 100f, 6f, 3f)),
@@ -661,12 +661,12 @@ internal val generatedFigures: Map<String, Figure> = mapOf(
         "chin_up" to Figure(
             start = pose(
                 108 to 54, 100 to 72, 100 to 125, 100 to 161, 70 to 172,
-                62 to 168, 98 to 160, 68 to 170, 60 to 166, 100 to 48,
+                66 to 180, 98 to 160, 68 to 170, 64 to 178, 100 to 48,
                 100 to 24, 98 to 48, 98 to 24,
             ),
             end = pose(
                 112 to 28, 98 to 44, 98 to 97, 100 to 133, 70 to 144,
-                62 to 140, 98 to 132, 68 to 142, 60 to 138, 114 to 50,
+                66 to 152, 98 to 132, 68 to 142, 64 to 150, 114 to 50,
                 100 to 24, 112 to 50, 98 to 24,
             ),
             props = listOf(Prop.Block(56f, 18f, 100f, 6f, 3f)),
@@ -675,12 +675,12 @@ internal val generatedFigures: Map<String, Figure> = mapOf(
         "dead_hang" to Figure(
             start = pose(
                 108 to 54, 100 to 72, 100 to 125, 100 to 161, 70 to 172,
-                62 to 168, 98 to 160, 68 to 170, 60 to 166, 100 to 48,
+                66 to 180, 98 to 160, 68 to 170, 64 to 178, 100 to 48,
                 100 to 24, 98 to 48, 98 to 24,
             ),
             end = pose(
                 108 to 55, 100 to 73, 100 to 126, 100 to 162, 70 to 173,
-                62 to 169, 98 to 161, 68 to 171, 60 to 167, 100 to 49,
+                66 to 181, 98 to 161, 68 to 171, 64 to 179, 100 to 49,
                 100 to 24, 98 to 49, 98 to 24,
             ),
             props = listOf(Prop.Block(56f, 18f, 100f, 6f, 3f)),
@@ -689,7 +689,7 @@ internal val generatedFigures: Map<String, Figure> = mapOf(
         "hanging_knee_raise" to Figure(
             start = pose(
                 108 to 54, 100 to 72, 100 to 125, 100 to 161, 70 to 172,
-                62 to 168, 98 to 160, 68 to 170, 60 to 166, 100 to 48,
+                66 to 180, 98 to 160, 68 to 170, 64 to 178, 100 to 48,
                 100 to 24, 98 to 48, 98 to 24,
             ),
             end = pose(
@@ -805,7 +805,7 @@ internal val generatedFigures: Map<String, Figure> = mapOf(
             ),
             end = pose(
                 140 to 126, 122 to 130, 72 to 132, 46 to 133, 60 to 101,
-                70 to 97, 46 to 131, 60 to 99, 70 to 95, 140 to 146,
+                56 to 91, 46 to 131, 60 to 99, 56 to 89, 140 to 146,
                 130 to 150, 138 to 145, 128 to 149,
             ),
             props = listOf(Prop.Bench),
@@ -855,12 +855,12 @@ internal val generatedFigures: Map<String, Figure> = mapOf(
         "assisted_pull_up" to Figure(
             start = pose(
                 108 to 54, 100 to 72, 100 to 125, 100 to 161, 70 to 172,
-                62 to 168, 98 to 160, 68 to 170, 60 to 166, 100 to 48,
+                66 to 180, 98 to 160, 68 to 170, 64 to 178, 100 to 48,
                 100 to 24, 98 to 48, 98 to 24,
             ),
             end = pose(
                 112 to 28, 98 to 44, 98 to 97, 100 to 133, 70 to 144,
-                62 to 140, 98 to 132, 68 to 142, 60 to 138, 114 to 50,
+                66 to 152, 98 to 132, 68 to 142, 64 to 150, 114 to 50,
                 100 to 24, 112 to 50, 98 to 24,
             ),
             props = listOf(Prop.Block(40f, 12f, 6f, 172f, 3f), Prop.Block(40f, 12f, 120f, 6f, 3f)),
