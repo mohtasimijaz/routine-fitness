@@ -20,3 +20,6 @@ local.properties
 /.idea/deviceManager.xml
 /.idea/studiobot.xml
 /.idea/shelf
+
+# Android Studio editor settings (personal, not app code)
+/.idea/
