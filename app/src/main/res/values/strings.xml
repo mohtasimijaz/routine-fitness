@@ -430,4 +430,7 @@
     <string name="plan_target_build_maintenance">Matches what your body uses, so you build muscle and lose some fat at the same time.</string>
     <string name="weight_bmi">Body Mass Index: %1$s</string>
     <string name="weight_bmi_note">A quick check of weight for height. It doesn\'t measure muscle.</string>
+    <string name="player_previous">Previous</string>
+    <string name="player_next_exercise">Next exercise</string>
+    <string name="player_already_done">You\'ve finished this exercise ✓</string>
 </resources>

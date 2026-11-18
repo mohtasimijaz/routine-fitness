@@ -426,4 +426,7 @@
     <string name="plan_target_build_maintenance">آپ کے جسم کی ضرورت کے برابر، تاکہ مسلز بنیں اور ساتھ کچھ چربی بھی کم ہو۔</string>
     <string name="weight_bmi">باڈی ماس انڈیکس: %1$s</string>
     <string name="weight_bmi_note">قد کے لحاظ سے وزن کا ایک سادہ اندازہ۔ یہ مسلز کو نہیں ناپتا۔</string>
+    <string name="player_previous">پچھلی ورزش</string>
+    <string name="player_next_exercise">اگلی ورزش</string>
+    <string name="player_already_done">یہ ورزش مکمل ہو چکی ہے ✓</string>
 </resources>

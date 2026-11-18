@@ -89,6 +89,7 @@ class ActiveWorkout internal constructor(
     // ------------------------------------------------------------ Actions from the screen
 
     fun completeSet() = update { s, now ->
+        if (rules.isItemDone(s)) return@update s
         val item = items[s.itemIndex]
         log(item, s.setNumber, amountDone(item, s, now), now)
         rules.completeSet(s, now).also { secondSideCued = false }
@@ -100,6 +101,7 @@ class ActiveWorkout internal constructor(
     fun addRest() = update { s, _ -> rules.addRest(s, EXTRA_REST_MS) }
     fun skipRest() = update { s, _ -> rules.skipRest(s) }
     fun skipItem() = update { s, now -> rules.skipItem(s, now) }
+    fun previousItem() = update { s, _ -> rules.previousItem(s).also { secondSideCued = false } }
 
     /** Ends the session now and keeps what was done. */
     fun finishNow() = update { s, _ -> s.copy(phase = PlayerPhase.Finished) }

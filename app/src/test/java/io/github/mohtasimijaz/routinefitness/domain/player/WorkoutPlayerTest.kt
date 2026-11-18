@@ -121,4 +121,49 @@ class WorkoutPlayerTest {
         assertEquals(rules.totalSets, rules.doneSets(done))
         assertEquals(PlayerPhase.Finished, rules.resume(mapOf(0 to 1, 1 to 3, 2 to 2, 3 to 1, 4 to 1)).phase)
     }
+
+    @Test
+    fun `previous goes back one exercise and keeps finished sets`() {
+        // Warm-up done, then 1 of 3 squat sets, then the squats are skipped: now on the plank.
+        var s = rules.resume(mapOf(0 to 1))
+        s = rules.skipRest(rules.completeSet(s, nowMs = 0))
+        s = rules.skipItem(s, nowMs = 0)
+        assertEquals(2, s.itemIndex)
+        // Back to the squats: the 2nd set is next, nothing was undone.
+        s = rules.previousItem(s)
+        assertEquals(1, s.itemIndex)
+        assertEquals(2, s.setNumber)
+        assertEquals(1, s.doneSets(1))
+        assertEquals(PlayerPhase.Ready, s.phase)
+        assertFalse(rules.isItemDone(s))
+        // Back again to the finished warm-up: shown as done; Done and Start do nothing there.
+        s = rules.previousItem(s)
+        assertEquals(0, s.itemIndex)
+        assertTrue(rules.isItemDone(s))
+        assertEquals(s, rules.completeSet(s, nowMs = 0))
+        assertEquals(s, rules.startTimer(s, nowMs = 0))
+        assertEquals(1, s.doneSets(0))
+        // Nothing before the first exercise.
+        assertEquals(s, rules.previousItem(s))
+        // "Next exercise" goes to the first one not finished: the squats with 2 sets left.
+        assertEquals(1, rules.nextItem(s)?.index)
+        s = rules.skipItem(s, nowMs = 0)
+        assertEquals(1, s.itemIndex)
+        assertEquals(2, s.setNumber)
+    }
+
+    @Test
+    fun `previous drops a running countdown or rest without saving it`() {
+        var s = rules.resume(mapOf(0 to 1, 1 to 3)) // on the plank
+        s = rules.startTimer(s, nowMs = 0)
+        assertTrue(s.phase is PlayerPhase.Timing)
+        s = rules.previousItem(s)
+        assertEquals(1, s.itemIndex)
+        assertEquals(PlayerPhase.Ready, s.phase)
+        assertEquals(0, s.doneSets(2))
+        // Coming forward again starts the plank fresh.
+        s = rules.skipItem(s, nowMs = 0)
+        assertEquals(2, s.itemIndex)
+        assertEquals(1, s.setNumber)
+    }
 }

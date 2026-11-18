@@ -623,11 +623,26 @@ private fun ActionArea(active: ActiveWorkout, item: PlayerItem, state: PlayerSta
                 }
             }
             else -> {
-                if (item.isTimed) {
-                    BigClock(item.timerSeconds * 1000L)
-                    RfPrimaryButton(text = stringResource(R.string.player_start), onClick = active::startTimer, trailingIcon = RfIcons.Play)
-                } else {
-                    RfPrimaryButton(
+                val itemDone = active.rules.isItemDone(state)
+                when {
+                    // Came back to an exercise that is already finished: just look, then carry on.
+                    itemDone -> {
+                        Text(
+                            text = stringResource(R.string.player_already_done),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = colors.primaryInk,
+                        )
+                        RfPrimaryButton(
+                            text = stringResource(R.string.player_next_exercise),
+                            onClick = active::skipItem,
+                            trailingIcon = RfIcons.ArrowForward,
+                        )
+                    }
+                    item.isTimed -> {
+                        BigClock(item.timerSeconds * 1000L)
+                        RfPrimaryButton(text = stringResource(R.string.player_start), onClick = active::startTimer, trailingIcon = RfIcons.Play)
+                    }
+                    else -> RfPrimaryButton(
                         text = if (item.restSeconds > 0) {
                             stringResource(R.string.player_set_done_rest, item.restSeconds)
                         } else {
@@ -637,8 +652,21 @@ private fun ActionArea(active: ActiveWorkout, item: PlayerItem, state: PlayerSta
                         trailingIcon = RfIcons.Check,
                     )
                 }
-                TextButton(onClick = active::skipItem) {
-                    Text(stringResource(R.string.player_skip_exercise), style = MaterialTheme.typography.labelLarge, color = colors.inkSecondary)
+                // Previous on the start side, Skip on the end side (mirrored in Urdu).
+                Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    if (state.itemIndex > 0) {
+                        TextButton(onClick = active::previousItem) {
+                            Icon(imageVector = RfIcons.Back, contentDescription = null, tint = colors.inkSecondary, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(R.string.player_previous), style = MaterialTheme.typography.labelLarge, color = colors.inkSecondary)
+                        }
+                    }
+                    Spacer(Modifier.weight(1f))
+                    if (!itemDone) {
+                        TextButton(onClick = active::skipItem) {
+                            Text(stringResource(R.string.player_skip_exercise), style = MaterialTheme.typography.labelLarge, color = colors.inkSecondary)
+                        }
+                    }
                 }
             }
         }

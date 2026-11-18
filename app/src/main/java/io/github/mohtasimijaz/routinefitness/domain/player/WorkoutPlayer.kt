@@ -93,7 +93,7 @@ class PlayerRules(val items: List<PlayerItem>) {
 
     /** The user finished the current set (or a countdown reached zero). */
     fun completeSet(state: PlayerState, nowMs: Long): PlayerState {
-        if (state.phase == PlayerPhase.Finished) return state
+        if (state.phase == PlayerPhase.Finished || isItemDone(state)) return state
         val item = items[state.itemIndex]
         val done = state.done + (item.index to state.doneSets(item.index) + 1)
         val doneHere = done.getValue(item.index)
@@ -112,9 +112,27 @@ class PlayerRules(val items: List<PlayerItem>) {
     fun skipItem(state: PlayerState, nowMs: Long): PlayerState =
         if (state.phase == PlayerPhase.Finished) state else moveToNextItem(state, nowMs, restFirst = false)
 
+    /**
+     * Go back one exercise, to see it again or finish sets that were skipped. A running countdown or rest
+     * is dropped (nothing more is saved for it); finished sets stay finished and are never counted twice.
+     */
+    fun previousItem(state: PlayerState): PlayerState {
+        if (state.phase == PlayerPhase.Finished || state.itemIndex == 0) return state
+        val previous = items[state.itemIndex - 1]
+        return state.copy(
+            itemIndex = previous.index,
+            setNumber = (state.doneSets(previous.index) + 1).coerceAtMost(previous.sets),
+            phase = PlayerPhase.Ready,
+        )
+    }
+
+    /** True when every set of the exercise on screen is already done (e.g. after going back to it). */
+    fun isItemDone(state: PlayerState): Boolean =
+        items.getOrNull(state.itemIndex)?.let { state.doneSets(it.index) >= it.sets } == true
+
     fun startTimer(state: PlayerState, nowMs: Long): PlayerState {
         val item = items[state.itemIndex]
-        if (!item.isTimed || state.phase != PlayerPhase.Ready) return state
+        if (!item.isTimed || state.phase != PlayerPhase.Ready || isItemDone(state)) return state
         return state.copy(phase = PlayerPhase.Timing(nowMs + item.timerSeconds * 1000L))
     }
 
@@ -153,7 +171,9 @@ class PlayerRules(val items: List<PlayerItem>) {
             timing.remainingMs(nowMs) <= item.timerSeconds * 500L
     }
 
-    fun nextItem(state: PlayerState): PlayerItem? = items.getOrNull(state.itemIndex + 1)
+    /** The exercise that comes after this one: the next one not finished yet (where Done or Skip goes). */
+    fun nextItem(state: PlayerState): PlayerItem? =
+        items.drop(state.itemIndex + 1).firstOrNull { state.doneSets(it.index) < it.sets }
 
     /** Total sets in the session and how many are done, for progress. */
     val totalSets: Int get() = items.sumOf { it.sets }
