@@ -1,13 +1,17 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample backup rules file; uncomment and customize as necessary.
-   See https://developer.android.com/guide/topics/data/autobackup
-   for details.
-   Note: This file is ignored for devices older than API 31
-   See https://developer.android.com/about/versions/12/backup-restore
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    What Android 11 and older copies when the phone is backed up (Android 12+ uses
+    data_extraction_rules.xml instead; keep the two lists the same).
+    https://developer.android.com/identity/data/autobackup
+
+    requireFlags="clientSideEncryption": only back up when the backup is end-to-end encrypted
+    (the phone has a screen lock). Android 9-11 honour it; Android 8 ignores it.
+    Left out: routine_fitness_device.xml (this phone only), the database's -shm file, caches.
 -->
 <full-backup-content>
-    <!--
-   <include domain="sharedpref" path="."/>
-   <exclude domain="sharedpref" path="device.xml"/>
--->
+    <include domain="sharedpref" path="routine_fitness_profile.xml" requireFlags="clientSideEncryption" />
+    <include domain="sharedpref" path="routine_fitness_settings.xml" requireFlags="clientSideEncryption" />
+    <include domain="database" path="routine_fitness.db" requireFlags="clientSideEncryption" />
+    <include domain="database" path="routine_fitness.db-wal" requireFlags="clientSideEncryption" />
+    <include domain="file" path="plan_meals.txt" requireFlags="clientSideEncryption" />
 </full-backup-content>
