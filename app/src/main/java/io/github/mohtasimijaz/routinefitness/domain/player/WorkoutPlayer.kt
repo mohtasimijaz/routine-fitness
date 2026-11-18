@@ -74,8 +74,16 @@ data class PlayerState(
     val phase: PlayerPhase,
     /** Sets finished per item index. */
     val done: Map<Int, Int>,
+    /**
+     * Exercises being done again ("Do it again"), with the sets they had before. If the redo is left
+     * unfinished, the exercise keeps its earlier sets, so progress never goes backwards.
+     */
+    val redoBackup: Map<Int, Int> = emptyMap(),
 ) {
     fun doneSets(itemIndex: Int): Int = done[itemIndex] ?: 0
+
+    /** Sets that count for progress: a redo in progress never counts less than before. */
+    fun countedSets(itemIndex: Int): Int = maxOf(doneSets(itemIndex), redoBackup[itemIndex] ?: 0)
 }
 
 /**
@@ -104,13 +112,31 @@ class PlayerRules(val items: List<PlayerItem>) {
                 phase = if (rest > 0) PlayerPhase.Resting(nowMs + rest, rest) else PlayerPhase.Ready,
                 done = done,
             )
-            else -> moveToNextItem(state.copy(done = done), nowMs, restFirst = rest > 0)
+            else -> moveToNextItem(settleRedo(state.copy(done = done)), nowMs, restFirst = rest > 0)
         }
     }
 
     /** Skip the rest of the current exercise without saving anything more for it. */
     fun skipItem(state: PlayerState, nowMs: Long): PlayerState =
-        if (state.phase == PlayerPhase.Finished) state else moveToNextItem(state, nowMs, restFirst = false)
+        if (state.phase == PlayerPhase.Finished) state else moveToNextItem(settleRedo(state), nowMs, restFirst = false)
+
+    /**
+     * "Do it again": start a finished exercise over from set 1. The new sets are saved as well;
+     * if the redo is left early, the exercise still counts as finished.
+     */
+    fun redoItem(state: PlayerState): PlayerState {
+        if (state.phase == PlayerPhase.Finished || !isItemDone(state)) return state
+        val index = state.itemIndex
+        return state.copy(
+            setNumber = 1,
+            phase = PlayerPhase.Ready,
+            done = state.done + (index to 0),
+            redoBackup = state.redoBackup + (index to state.countedSets(index)),
+        )
+    }
+
+    /** Ends the session now, keeping everything done (an unfinished redo keeps the earlier sets). */
+    fun finish(state: PlayerState): PlayerState = settleRedo(state).copy(phase = PlayerPhase.Finished)
 
     /**
      * Go back one exercise, to see it again or finish sets that were skipped. A running countdown or rest
@@ -119,9 +145,10 @@ class PlayerRules(val items: List<PlayerItem>) {
     fun previousItem(state: PlayerState): PlayerState {
         if (state.phase == PlayerPhase.Finished || state.itemIndex == 0) return state
         val previous = items[state.itemIndex - 1]
-        return state.copy(
+        val settled = settleRedo(state)
+        return settled.copy(
             itemIndex = previous.index,
-            setNumber = (state.doneSets(previous.index) + 1).coerceAtMost(previous.sets),
+            setNumber = (settled.doneSets(previous.index) + 1).coerceAtMost(previous.sets),
             phase = PlayerPhase.Ready,
         )
     }
@@ -177,7 +204,15 @@ class PlayerRules(val items: List<PlayerItem>) {
 
     /** Total sets in the session and how many are done, for progress. */
     val totalSets: Int get() = items.sumOf { it.sets }
-    fun doneSets(state: PlayerState): Int = items.sumOf { state.doneSets(it.index).coerceAtMost(it.sets) }
+    fun doneSets(state: PlayerState): Int = items.sumOf { state.countedSets(it.index).coerceAtMost(it.sets) }
+
+    /** Leaving an exercise that was being done again: it keeps at least the sets it had before. */
+    private fun settleRedo(state: PlayerState): PlayerState {
+        if (state.redoBackup.isEmpty()) return state
+        val done = state.done.toMutableMap()
+        state.redoBackup.forEach { (index, before) -> done[index] = maxOf(done[index] ?: 0, before) }
+        return state.copy(done = done, redoBackup = emptyMap())
+    }
 
     private fun moveToNextItem(state: PlayerState, nowMs: Long, restFirst: Boolean): PlayerState {
         val next = items.drop(state.itemIndex + 1).firstOrNull { state.doneSets(it.index) < it.sets }

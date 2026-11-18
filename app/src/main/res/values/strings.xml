@@ -326,8 +326,8 @@
     <string name="player_reps">Reps</string>
     <string name="player_weight">Weight</string>
     <string name="player_add_weight">Add weight</string>
-    <string name="player_end_title">End workout?</string>
-    <string name="player_end_body">Your finished sets are saved. You can also close the app and continue later from Today.</string>
+    <string name="player_end_title">Take a break or finish?</string>
+    <string name="player_end_body">Pause to leave and come back later from Today. Your progress and timer are kept, and the time away isn\'t counted. Finish now ends the workout and saves your finished sets.</string>
     <string name="player_end_confirm">Finish now</string>
     <string name="player_keep_going">Keep going</string>
     <string name="player_weight_tip">How heavy: pick a weight (or band) that lets you do every rep with good form, where the last 1–2 reps feel hard. If all sets feel easy, go a little heavier next time.</string>
@@ -433,4 +433,6 @@
     <string name="player_previous">Previous</string>
     <string name="player_next_exercise">Next exercise</string>
     <string name="player_already_done">You\'ve finished this exercise ✓</string>
+    <string name="player_pause_workout">Pause workout</string>
+    <string name="player_do_again">Do it again</string>
 </resources>

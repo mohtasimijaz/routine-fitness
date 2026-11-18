@@ -55,6 +55,10 @@ class ActiveWorkout internal constructor(
     var finishedAtMs: Long? by mutableStateOf(null)
         private set
 
+    /** Set while the workout is paused: the user left the player and will come back later. */
+    var pausedAtMs: Long? by mutableStateOf(null)
+        private set
+
     /** Reps for the set about to be done, per item (starts at the target). */
     val repsDraft = mutableStateMapOf<Int, Int>()
 
@@ -79,6 +83,15 @@ class ActiveWorkout internal constructor(
             if (session != null) {
                 sessionId = session.id
                 startedAtMs = session.startedAtMillis
+                // Paused, then the app was closed: the time away still doesn't count.
+                session.pausedAtMillis?.let { pausedAt ->
+                    val away = (System.currentTimeMillis() - pausedAt).coerceAtLeast(0)
+                    startedAtMs += away
+                    saving.withLock {
+                        dao.shiftStart(session.id, away)
+                        dao.setPaused(session.id, null)
+                    }
+                }
                 dao.setsForSession(session.id).forEach { done[it.itemIndex] = maxOf(done[it.itemIndex] ?: 0, it.setNumber) }
             }
             items.filter { it.usesWeight }.forEach { weightKg[it.index] = dao.lastWeightKg(it.exercise.id) }
@@ -102,9 +115,50 @@ class ActiveWorkout internal constructor(
     fun skipRest() = update { s, _ -> rules.skipRest(s) }
     fun skipItem() = update { s, now -> rules.skipItem(s, now) }
     fun previousItem() = update { s, _ -> rules.previousItem(s).also { secondSideCued = false } }
+    fun redoItem() = update { s, _ -> rules.redoItem(s).also { secondSideCued = false } }
+
+    /**
+     * Pause: the user leaves the player and comes back later. A running countdown is frozen with its time
+     * left; a rest between sets is over (they rested while away). The workout is saved as unfinished, so
+     * Today shows "Continue workout", and the time away is not counted as training time.
+     */
+    fun pause(now: Long = System.currentTimeMillis()) {
+        val s = state ?: return
+        if (s.phase == PlayerPhase.Finished || pausedAtMs != null) return
+        state = when (s.phase) {
+            is PlayerPhase.Timing -> rules.pauseTimer(s, now)
+            is PlayerPhase.Resting -> rules.skipRest(s)
+            else -> s
+        }
+        pausedAtMs = now
+        scope.launch {
+            saving.withLock {
+                val id = sessionId ?: dao.insertSession(
+                    WorkoutSession(epochDay = date.toEpochDay(), dayType = workout.dayType.name, startedAtMillis = startedAtMs),
+                ).also { sessionId = it }
+                dao.setPaused(id, now)
+            }
+        }
+    }
+
+    /** Back in the player after a pause: carry on where it stopped; the time away doesn't count. */
+    fun resumeIfPaused(now: Long = System.currentTimeMillis()) {
+        val pausedAt = pausedAtMs ?: return
+        val away = (now - pausedAt).coerceAtLeast(0)
+        pausedAtMs = null
+        startedAtMs += away
+        scope.launch {
+            saving.withLock {
+                sessionId?.let {
+                    dao.shiftStart(it, away)
+                    dao.setPaused(it, null)
+                }
+            }
+        }
+    }
 
     /** Ends the session now and keeps what was done. */
-    fun finishNow() = update { s, _ -> s.copy(phase = PlayerPhase.Finished) }
+    fun finishNow() = update { s, _ -> rules.finish(s) }
 
     fun setReps(itemIndex: Int, reps: Int) {
         repsDraft[itemIndex] = reps.coerceIn(1, 99)

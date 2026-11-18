@@ -166,4 +166,26 @@ class WorkoutPlayerTest {
         assertEquals(2, s.itemIndex)
         assertEquals(1, s.setNumber)
     }
+
+    @Test
+    fun `do it again only works on a finished exercise, and finishing keeps the earlier sets`() {
+        var s = rules.resume(mapOf(0 to 1)) // on the squats, nothing done there
+        assertEquals(s, rules.redoItem(s)) // not finished yet: nothing to redo
+        s = rules.resume(mapOf(0 to 1, 1 to 3, 2 to 1)) // on the plank, 1 of 2 done
+        s = rules.previousItem(s) // back to the finished squats
+        s = rules.redoItem(s)
+        assertEquals(0, s.doneSets(1))
+        s = rules.completeSet(s, nowMs = 0) // 1 redo set
+        // "Finish now" in the middle of the redo: the squats still count as 3 sets.
+        val end = rules.finish(s)
+        assertEquals(PlayerPhase.Finished, end.phase)
+        assertEquals(3, end.doneSets(1))
+        assertTrue(end.redoBackup.isEmpty())
+        // Doing all 3 sets again ends the redo normally and moves on to the unfinished plank.
+        var r = rules.redoItem(rules.previousItem(rules.resume(mapOf(0 to 1, 1 to 3, 2 to 1))))
+        repeat(3) { r = rules.skipRest(rules.completeSet(r, nowMs = 0)) }
+        assertEquals(2, r.itemIndex)
+        assertEquals(2, r.setNumber)
+        assertEquals(3, r.doneSets(1))
+    }
 }

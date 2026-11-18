@@ -27,6 +27,8 @@ data class WorkoutSession(
     val dayType: String,
     val startedAtMillis: Long,
     val finishedAtMillis: Long? = null,
+    /** Set while the workout is paused; the time away is not counted (see ActiveWorkout.pause). */
+    val pausedAtMillis: Long? = null,
 )
 
 /** One finished set (or one finished warm-up, finisher or stretch item). */
@@ -69,6 +71,13 @@ interface WorkoutLogDao {
     @Query("DELETE FROM workout_sessions WHERE id = :sessionId")
     suspend fun deleteSession(sessionId: Long)
 
+    @Query("UPDATE workout_sessions SET pausedAtMillis = :pausedAt WHERE id = :sessionId")
+    suspend fun setPaused(sessionId: Long, pausedAt: Long?)
+
+    /** Moves the start later by the time spent paused, so it doesn't count as training time. */
+    @Query("UPDATE workout_sessions SET startedAtMillis = startedAtMillis + :ms WHERE id = :sessionId")
+    suspend fun shiftStart(sessionId: Long, ms: Long)
+
     @Query("SELECT * FROM workout_sessions WHERE id = :sessionId")
     suspend fun session(sessionId: Long): WorkoutSession?
 
@@ -102,10 +111,11 @@ interface WorkoutLogDao {
 
 @Database(
     entities = [WorkoutSession::class, SetLog::class, MealSwap::class, WeightEntry::class],
-    version = 3,
+    version = 4,
     exportSchema = true,
-    // Version 2 adds meal swaps, version 3 the weight log; Room copies everything else across automatically.
-    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)],
+    // Version 2 adds meal swaps, version 3 the weight log, version 4 the pause time of a workout;
+    // Room copies everything else across automatically.
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4)],
 )
 abstract class AppDatabase : RoomDatabase() {
 

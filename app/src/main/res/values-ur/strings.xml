@@ -322,8 +322,8 @@
     <string name="player_reps">ریپس</string>
     <string name="player_weight">وزن</string>
     <string name="player_add_weight">وزن لکھیں</string>
-    <string name="player_end_title">ورزش ختم کریں؟</string>
-    <string name="player_end_body">آپ کے مکمل سیٹ محفوظ ہیں۔ آپ ایپ بند کر کے بعد میں \"آج\" سے بھی جاری رکھ سکتے ہیں۔</string>
+    <string name="player_end_title">وقفہ لیں یا ختم کریں؟</string>
+    <string name="player_end_body">وقفہ لیں اور بعد میں ’آج‘ سے واپس آئیں۔ آپ کی پیش رفت اور ٹائمر محفوظ رہیں گے، اور باہر گزارا وقت نہیں گنا جائے گا۔ ’ابھی ختم کریں‘ ورزش ختم کر کے مکمل سیٹ محفوظ کر دیتا ہے۔</string>
     <string name="player_end_confirm">ابھی ختم کریں</string>
     <string name="player_keep_going">جاری رکھیں</string>
     <string name="player_weight_tip">کتنا وزن: ایسا وزن (یا بینڈ) چنیں جس سے آپ ہر ریپ درست طریقے سے کر سکیں، اور آخری 1–2 ریپ مشکل لگیں۔ اگر سارے سیٹ آسان لگیں تو اگلی بار تھوڑا زیادہ وزن لیں۔</string>
@@ -429,4 +429,6 @@
     <string name="player_previous">پچھلی ورزش</string>
     <string name="player_next_exercise">اگلی ورزش</string>
     <string name="player_already_done">یہ ورزش مکمل ہو چکی ہے ✓</string>
+    <string name="player_pause_workout">ورزش روکیں</string>
+    <string name="player_do_again">دوبارہ کریں</string>
 </resources>

@@ -101,6 +101,8 @@ fun PlayerScreen(
     }
     val planCreatedAt = plan?.profile?.planCreatedAtMillis ?: 0L
     val active = remember(date, workout, planCreatedAt) { ActiveWorkouts.get(date, workout, dao, planCreatedAt) }
+    // Coming back to a paused workout: continue where it stopped.
+    LaunchedEffect(active) { active.resumeIfPaused() }
 
     // Sound and buzz cues.
     val context = LocalContext.current
@@ -138,6 +140,11 @@ fun PlayerScreen(
         ActiveWorkouts.clear(active)
         onExit()
     }
+    // Pause: keep the workout (not cleared) and go back to the app; Today shows "Continue workout".
+    val pauseAndLeave = {
+        active.pause()
+        onExit()
+    }
     BackHandler { if (finished) leave() else confirmEnd = true }
 
     val colors = RoutineFitnessTheme.colors
@@ -163,19 +170,35 @@ fun PlayerScreen(
     }
 
     if (confirmEnd && !finished) {
+        // Three choices: pause (leave and come back), finish now, or keep going.
         AlertDialog(
             onDismissRequest = { confirmEnd = false },
             title = { Text(stringResource(R.string.player_end_title)) },
             text = { Text(stringResource(R.string.player_end_body)) },
             confirmButton = {
-                TextButton(onClick = {
-                    confirmEnd = false
-                    active.finishNow()
-                }) { Text(stringResource(R.string.player_end_confirm), color = colors.primaryInk) }
-            },
-            dismissButton = {
-                TextButton(onClick = { confirmEnd = false }) {
-                    Text(stringResource(R.string.player_keep_going), color = colors.inkSecondary)
+                Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    RfPrimaryButton(
+                        text = stringResource(R.string.player_pause_workout),
+                        onClick = {
+                            confirmEnd = false
+                            pauseAndLeave()
+                        },
+                        trailingIcon = RfIcons.Pause,
+                    )
+                    OutlinedButton(
+                        onClick = {
+                            confirmEnd = false
+                            active.finishNow()
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 52.dp),
+                        shape = RoundedCornerShape(16.dp),
+                        border = BorderStroke(1.dp, colors.lineStrong),
+                    ) { Text(stringResource(R.string.player_end_confirm), style = MaterialTheme.typography.titleSmall, color = colors.ink) }
+                    TextButton(onClick = { confirmEnd = false }, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.player_keep_going), color = colors.inkSecondary)
+                    }
                 }
             },
             containerColor = colors.surface,
@@ -632,11 +655,21 @@ private fun ActionArea(active: ActiveWorkout, item: PlayerItem, state: PlayerSta
                             style = MaterialTheme.typography.labelLarge,
                             color = colors.primaryInk,
                         )
-                        RfPrimaryButton(
-                            text = stringResource(R.string.player_next_exercise),
-                            onClick = active::skipItem,
-                            trailingIcon = RfIcons.ArrowForward,
-                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            OutlinedButton(
+                                onClick = active::redoItem,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 56.dp),
+                                shape = RoundedCornerShape(16.dp),
+                                border = BorderStroke(1.dp, colors.lineStrong),
+                            ) { Text(stringResource(R.string.player_do_again), style = MaterialTheme.typography.titleSmall, color = colors.ink) }
+                            RfPrimaryButton(
+                                text = stringResource(R.string.player_next_exercise),
+                                onClick = active::skipItem,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
                     }
                     item.isTimed -> {
                         BigClock(item.timerSeconds * 1000L)
