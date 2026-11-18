@@ -30,9 +30,11 @@ android {
 
     buildTypes {
         release {
+            // R8 shrinks and speeds up the whole app (our code and the libraries) and removes
+            // unused resources. The app uses no reflection, so no extra keep rules are needed.
+            // Tested by installing the release build and going through every screen.
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
     }

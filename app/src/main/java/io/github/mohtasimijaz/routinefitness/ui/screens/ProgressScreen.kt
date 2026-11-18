@@ -123,7 +123,7 @@ fun ProgressScreen(
         recent.forEachIndexed { index, session ->
             if (index > 0) HorizontalDivider(color = colors.line)
             val minutes = (((session.finishedAtMillis ?: 0) - session.startedAtMillis) / 60_000).toInt().coerceAtLeast(1)
-            val dayType = runCatching { DayType.valueOf(session.dayType) }.getOrNull()
+            val dayType = DayType.fromKey(session.dayType)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

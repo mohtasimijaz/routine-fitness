@@ -45,7 +45,15 @@ object PlanGenerator {
         "v$MEAL_RULES_VERSION|${stableSeed(profile)}|${profile.planWeeks}|${NutritionCalculator.targets(profile).kcal}|${mealListHash}"
 
     /** Changes whenever any meal (calories, protein, diet, style…) changes in an app update. */
-    private val mealListHash: Int by lazy { MealLibrary.all.joinToString("|").hashCode() }
+    internal val mealListHash: Int by lazy { mealListFingerprint().hashCode() }
+
+    /**
+     * Only values that stay the same between builds: ids, numbers and enum positions.
+     * (Not `Meal.toString()`: the release build shortens enum names and renumbers resources.)
+     */
+    internal fun mealListFingerprint(): String = MealLibrary.all.joinToString("|") { m ->
+        listOf(m.id, m.slot.ordinal, m.cuisine.ordinal, m.kind.ordinal, m.kcal, m.proteinG, m.carbsG, m.fatG).joinToString(",")
+    }
 
     private const val MEAL_RULES_VERSION = 1
 

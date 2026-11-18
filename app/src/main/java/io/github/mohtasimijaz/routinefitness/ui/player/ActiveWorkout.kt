@@ -134,7 +134,7 @@ class ActiveWorkout internal constructor(
         scope.launch {
             saving.withLock {
                 val id = sessionId ?: dao.insertSession(
-                    WorkoutSession(epochDay = date.toEpochDay(), dayType = workout.dayType.name, startedAtMillis = startedAtMs),
+                    WorkoutSession(epochDay = date.toEpochDay(), dayType = workout.dayType.key, startedAtMillis = startedAtMs),
                 ).also { sessionId = it }
                 dao.setPaused(id, now)
             }
@@ -225,7 +225,7 @@ class ActiveWorkout internal constructor(
     private suspend fun saveSet(item: PlayerItem, setNumber: Int, amount: Int, weight: Double?, now: Long) {
         run {
             val id = sessionId ?: dao.insertSession(
-                WorkoutSession(epochDay = date.toEpochDay(), dayType = workout.dayType.name, startedAtMillis = startedAtMs),
+                WorkoutSession(epochDay = date.toEpochDay(), dayType = workout.dayType.key, startedAtMillis = startedAtMs),
             ).also { sessionId = it }
             dao.insertSet(
                 SetLog(

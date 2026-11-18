@@ -23,3 +23,15 @@ local.properties
 
 # Android Studio editor settings (personal, not app code)
 /.idea/
+
+# Signing keys and passwords: NEVER commit these (the upload key lives in D:\Keys).
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+signing.properties
+
+# Signed release files made with "Generate Signed App Bundle or APK" (they are build output).
+/app/release/
+*.aab

@@ -13,7 +13,25 @@ import kotlin.math.roundToInt
 enum class WeekPhase { Foundation, Build, Peak, Recovery }
 
 /** The kinds of training day in the approved weekly splits. */
-enum class DayType { FullBodyA, FullBodyB, FullBodyC, Upper, Lower, Push, Pull, Legs }
+/**
+ * The kind of training day. [key] is saved with every workout, so never change it.
+ * (The release build shortens internal names like "Push", so saving `name` would break
+ * the history after an update. The keys equal the old names, so older saved workouts still match.)
+ */
+enum class DayType(val key: String) {
+    FullBodyA("FullBodyA"),
+    FullBodyB("FullBodyB"),
+    FullBodyC("FullBodyC"),
+    Upper("Upper"),
+    Lower("Lower"),
+    Push("Push"),
+    Pull("Pull"),
+    Legs("Legs");
+
+    companion object {
+        fun fromKey(key: String?): DayType? = entries.firstOrNull { it.key == key }
+    }
+}
 
 /**
  * One exercise with its amount for a particular day.
