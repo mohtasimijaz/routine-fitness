@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -48,6 +47,7 @@ import io.github.mohtasimijaz.routinefitness.ui.onboarding.OnboardingDraft
 import io.github.mohtasimijaz.routinefitness.ui.plan.SectionTitle
 import io.github.mohtasimijaz.routinefitness.ui.theme.EnglishTypography
 import io.github.mohtasimijaz.routinefitness.ui.theme.RoutineFitnessTheme
+import io.github.mohtasimijaz.routinefitness.ui.components.RfAlertDialog
 
 /** Weight over time: the setup weight first, then every logged weight. */
 @Composable
@@ -167,7 +167,7 @@ private fun LogWeightDialog(startKg: Double, unit: WeightUnit, onDismiss: () -> 
     // Same limits as setup, in either unit.
     val kg = value?.let { ProfileLimits.weightKgOrNull(if (unit == WeightUnit.Kg) it else it / Units.LB_PER_KG) }
     val valid = kg != null
-    AlertDialog(
+    RfAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.weight_log_title)) },
         text = {

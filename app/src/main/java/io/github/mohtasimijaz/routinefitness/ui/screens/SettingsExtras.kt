@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -47,6 +46,7 @@ import io.github.mohtasimijaz.routinefitness.ui.theme.EnglishTypography
 import io.github.mohtasimijaz.routinefitness.ui.theme.RoutineFitnessTheme
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
+import io.github.mohtasimijaz.routinefitness.ui.components.RfAlertDialog
 
 /** Daily reminder on/off and its time. Turning it on asks for the notification permission if needed. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -112,7 +112,7 @@ fun ReminderSettings(profile: UserProfile, onUpdate: (UserProfile) -> Unit, onTu
 
     if (picking && time != null) {
         val state = rememberTimePickerState(initialHour = time.hour, initialMinute = time.minute, is24Hour = is24h)
-        AlertDialog(
+        RfAlertDialog(
             onDismissRequest = { picking = false },
             confirmButton = {
                 TextButton(onClick = {

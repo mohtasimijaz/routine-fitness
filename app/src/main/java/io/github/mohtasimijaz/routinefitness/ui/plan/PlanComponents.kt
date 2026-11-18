@@ -30,7 +30,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.AlertDialog
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.mutableStateOf
@@ -54,6 +53,7 @@ import io.github.mohtasimijaz.routinefitness.ui.components.RfCard
 import io.github.mohtasimijaz.routinefitness.ui.icons.RfIcons
 import io.github.mohtasimijaz.routinefitness.ui.theme.EnglishTypography
 import io.github.mohtasimijaz.routinefitness.ui.theme.RoutineFitnessTheme
+import io.github.mohtasimijaz.routinefitness.ui.components.RfAlertDialog
 
 fun WeekPhase.labelRes(): Int = when (this) {
     WeekPhase.Foundation -> R.string.phase_foundation
@@ -108,7 +108,7 @@ fun DeletePlanButton(onDeletePlan: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 fun DeletePlanDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
     val colors = RoutineFitnessTheme.colors
-    AlertDialog(
+    RfAlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.delete_plan_title)) },
         text = { Text(stringResource(R.string.delete_plan_body)) },

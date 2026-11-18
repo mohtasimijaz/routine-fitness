@@ -20,7 +20,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -81,6 +80,7 @@ import io.github.mohtasimijaz.routinefitness.ui.theme.RoutineFitnessTheme
 import kotlinx.coroutines.delay
 import java.time.LocalDate
 import kotlin.math.ceil
+import io.github.mohtasimijaz.routinefitness.ui.components.RfAlertDialog
 
 /** The guided workout: one exercise at a time, with set tracking, rest and countdowns. */
 @Composable
@@ -171,7 +171,7 @@ fun PlayerScreen(
 
     if (confirmEnd && !finished) {
         // Three choices: pause (leave and come back), finish now, or keep going.
-        AlertDialog(
+        RfAlertDialog(
             onDismissRequest = { confirmEnd = false },
             title = { Text(stringResource(R.string.player_end_title)) },
             text = { Text(stringResource(R.string.player_end_body)) },

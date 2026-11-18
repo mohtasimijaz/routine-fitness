@@ -7,6 +7,7 @@ import android.content.res.Resources
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -24,6 +25,9 @@ enum class AppLanguage(val tag: String, val isRtl: Boolean) {
         fun fromTag(tag: String?): AppLanguage = entries.firstOrNull { it.tag == tag } ?: English
     }
 }
+
+/** The language chosen in the app. Set by [ProvideAppLanguage]; it also reaches pop-up windows. */
+val LocalAppLanguage = staticCompositionLocalOf<AppLanguage?> { null }
 
 /**
  * Shows [content] in the chosen app language, independent of the phone's
@@ -50,8 +54,20 @@ fun ProvideAppLanguage(language: AppLanguage, content: @Composable () -> Unit) {
         LocalContext provides localizedContext,
         LocalConfiguration provides localizedConfiguration,
         LocalLayoutDirection provides if (language.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr,
+        LocalAppLanguage provides language,
         content = content,
     )
+}
+
+/**
+ * Put back the app language inside a pop-up window (dialog). A dialog gets a
+ * fresh context in the phone's language, so without this its text would be
+ * English even when the app is in Urdu.
+ */
+@Composable
+fun KeepAppLanguage(content: @Composable () -> Unit) {
+    val language = LocalAppLanguage.current
+    if (language == null) content() else ProvideAppLanguage(language, content)
 }
 
 /**
