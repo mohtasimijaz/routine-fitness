@@ -1,5 +1,6 @@
 package io.github.mohtasimijaz.routinefitness.ui.onboarding
 
+import io.github.mohtasimijaz.routinefitness.i18n.keepLeftToRight
 import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -1072,13 +1073,15 @@ private fun ReviewPage(
         draft.ageYears?.let { add(pluralStringResource(R.plurals.age_years, it, it)) }
         draft.heightCm?.let { cm ->
             add(
-                when (draft.heightUnit) {
-                    HeightUnit.Cm -> "${cm.roundToInt()} cm"
-                    HeightUnit.FeetInches -> OnboardingDraft.cmToFeetInches(cm).let { (ft, inch) -> "$ft ft $inch in" }
-                },
+                keepLeftToRight(
+                    when (draft.heightUnit) {
+                        HeightUnit.Cm -> "${cm.roundToInt()} cm"
+                        HeightUnit.FeetInches -> OnboardingDraft.cmToFeetInches(cm).let { (ft, inch) -> "$ft ft $inch in" }
+                    },
+                ),
             )
         }
-        draft.weightKg?.let { add("${draft.weightText} ${if (draft.weightUnit == WeightUnit.Kg) "kg" else "lb"}") }
+        draft.weightKg?.let { add(keepLeftToRight("${draft.weightText} ${if (draft.weightUnit == WeightUnit.Kg) "kg" else "lb"}")) }
     }.joinToString(dot).ifEmpty { notSet }
 
     val place = draft.place?.let { place ->

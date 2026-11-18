@@ -1,6 +1,26 @@
 package io.github.mohtasimijaz.routinefitness.ui.screens
 
 import java.util.Locale
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.LayoutDirection
+import io.github.mohtasimijaz.routinefitness.domain.progress.BodyMassIndexRange
+import io.github.mohtasimijaz.routinefitness.i18n.keepLeftToRight
+import io.github.mohtasimijaz.routinefitness.domain.progress.WeightProgress
+import io.github.mohtasimijaz.routinefitness.ui.onboarding.currentLocale
+import io.github.mohtasimijaz.routinefitness.ui.plan.Pill
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import io.github.mohtasimijaz.routinefitness.domain.plan.NutritionCalculator
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -49,52 +69,50 @@ import io.github.mohtasimijaz.routinefitness.ui.theme.EnglishTypography
 import io.github.mohtasimijaz.routinefitness.ui.theme.RoutineFitnessTheme
 import io.github.mohtasimijaz.routinefitness.ui.components.RfAlertDialog
 
-/** Weight over time: the setup weight first, then every logged weight. */
+/**
+ * Weight: the plan's starting weight next to the latest weigh-in, the change and what it means
+ * for the goal, a chart, and the Body Mass Index with the healthy range.
+ */
 @Composable
 fun WeightSection(profile: UserProfile, entries: List<WeightEntry>, onLog: (Double) -> Unit) {
     val colors = RoutineFitnessTheme.colors
     val unit = profile.weightUnit
-    val points = buildList {
-        if (entries.none { it.epochDay == profile.startDate.toEpochDay() }) {
-            add(profile.startDate.toEpochDay() to profile.weightKg)
-        }
-        entries.forEach { add(it.epochDay to it.weightKg) }
-    }.sortedBy { it.first }
-    val latest = points.last().second
-    val change = latest - points.first().second
+    val locale = currentLocale()
+    val progress = WeightProgress.of(profile, entries)
     var logging by rememberSaveable { mutableStateOf(false) }
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         SectionTitle(title = stringResource(R.string.weight_title))
         RfCard {
             Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(text = weightText(latest, unit), style = EnglishTypography.headlineMedium, color = colors.ink)
-                    Text(
-                        text = if (points.size < 2) {
-                            stringResource(R.string.weight_start_label)
-                        } else {
-                            stringResource(R.string.weight_change, signed(change, unit))
-                        },
-                        style = MaterialTheme.typography.labelMedium,
-                        color = colors.inkSecondary,
-                        modifier = Modifier.padding(bottom = 6.dp),
+                // Start and latest, side by side.
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.height(IntrinsicSize.Min)) {
+                    WeightTile(
+                        label = stringResource(R.string.weight_start_tile),
+                        date = shortDate(progress.startEpochDay, locale),
+                        value = weightText(progress.startKg, unit),
+                        highlighted = false,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                    )
+                    WeightTile(
+                        label = stringResource(R.string.weight_latest_tile),
+                        date = progress.latestEpochDay?.let { shortDate(it, locale) } ?: stringResource(R.string.weight_latest_empty),
+                        value = progress.latestKg?.let { weightText(it, unit) } ?: "–",
+                        highlighted = progress.latestKg != null,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
                     )
                 }
-                // Body Mass Index from the latest weight; plain number and a neutral note, no labels.
-                val bmi = NutritionCalculator.bodyMassIndex(latest, profile.heightCm)
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        text = stringResource(R.string.weight_bmi, String.format(Locale.US, "%.1f", bmi)),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = colors.ink,
+                WeightChange(progress, profile, unit)
+                if (progress.points.size >= 2) {
+                    val description = stringResource(
+                        R.string.weight_chart_description,
+                        weightText(progress.startKg, unit),
+                        weightText(progress.currentKg, unit),
                     )
-                    Text(text = stringResource(R.string.weight_bmi_note), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)
+                    WeightChart(progress.points, Modifier.semantics { contentDescription = description })
                 }
-                if (points.size >= 2) {
-                    val description = stringResource(R.string.weight_chart_description, weightText(points.first().second, unit), weightText(latest, unit))
-                    WeightChart(points, Modifier.semantics { contentDescription = description })
-                }
+                HorizontalDivider(color = colors.line)
+                BodyMassIndexBlock(NutritionCalculator.bodyMassIndex(progress.currentKg, profile.heightCm))
                 OutlinedButton(
                     onClick = { logging = true },
                     modifier = Modifier.fillMaxWidth(),
@@ -109,7 +127,7 @@ fun WeightSection(profile: UserProfile, entries: List<WeightEntry>, onLog: (Doub
 
     if (logging) {
         LogWeightDialog(
-            startKg = latest,
+            startKg = progress.currentKg,
             unit = unit,
             onDismiss = { logging = false },
             onSave = { kg ->
@@ -119,6 +137,137 @@ fun WeightSection(profile: UserProfile, entries: List<WeightEntry>, onLog: (Doub
         )
     }
 }
+
+/** One weight with its label and date ("Start", "Wed, 18 Nov", "50.0 kg"). */
+@Composable
+private fun WeightTile(label: String, date: String, value: String, highlighted: Boolean, modifier: Modifier = Modifier) {
+    val colors = RoutineFitnessTheme.colors
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(16.dp))
+            .background(if (highlighted) colors.primarySoft else colors.surfaceAlt)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Text(label, style = MaterialTheme.typography.labelLarge, color = if (highlighted) colors.primaryInk else colors.inkSecondary)
+        Text(date, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)
+        Text(value, style = EnglishTypography.headlineSmall, color = colors.ink, modifier = Modifier.padding(top = 4.dp))
+    }
+}
+
+/** The change since the start and what it means for the person's goal, in friendly words. */
+@Composable
+private fun WeightChange(progress: WeightProgress, profile: UserProfile, unit: WeightUnit) {
+    val colors = RoutineFitnessTheme.colors
+    val change = progress.changeKg
+    val days = progress.days
+    if (change == null || days == null) {
+        Text(stringResource(R.string.weight_msg_none), style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)
+        return
+    }
+    val aim = WeightProgress.aim(profile)
+    val direction = WeightProgress.direction(aim, change)
+    val amount = weightText(kotlin.math.abs(change), unit)
+    val message = when (direction) {
+        WeightProgress.Direction.Same -> stringResource(R.string.weight_msg_same)
+        WeightProgress.Direction.TowardsGoal -> when (aim) {
+            WeightProgress.Aim.Lose -> stringResource(R.string.weight_msg_lose_towards, amount)
+            WeightProgress.Aim.Gain -> stringResource(R.string.weight_msg_gain_towards, amount)
+            WeightProgress.Aim.Steady -> stringResource(R.string.weight_msg_steady_towards)
+        }
+        WeightProgress.Direction.AwayFromGoal -> when (aim) {
+            WeightProgress.Aim.Lose -> stringResource(R.string.weight_msg_lose_away, amount)
+            WeightProgress.Aim.Gain -> stringResource(R.string.weight_msg_gain_away, amount)
+            WeightProgress.Aim.Steady -> stringResource(R.string.weight_msg_steady_away)
+        }
+    }
+    val (chipBackground, chipContent) = when (direction) {
+        WeightProgress.Direction.TowardsGoal -> colors.primarySoft to colors.primaryInk
+        WeightProgress.Direction.AwayFromGoal -> colors.energySoft to colors.energyInk
+        WeightProgress.Direction.Same -> colors.surfaceAlt to colors.inkSecondary
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Pill(text = signed(change, unit), background = chipBackground, content = chipContent, style = EnglishTypography.labelLarge)
+            Text(
+                text = pluralStringResource(R.plurals.weight_change_days, days.toInt(), days.toInt()),
+                style = MaterialTheme.typography.labelMedium,
+                color = colors.inkSecondary,
+            )
+        }
+        Text(message, style = MaterialTheme.typography.bodyMedium, color = colors.ink)
+        if (days < WeightProgress.EARLY_DAYS) {
+            Text(
+                stringResource(R.string.weight_early_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.inkSecondary,
+            )
+        }
+    }
+}
+
+/** Body Mass Index with a scale showing the healthy range and where the person is. Neutral words only. */
+@Composable
+private fun BodyMassIndexBlock(bmi: Double) {
+    val colors = RoutineFitnessTheme.colors
+    val one = { v: Double -> String.format(Locale.US, "%.1f", v) }
+    val position = when (BodyMassIndexRange.position(bmi)) {
+        BodyMassIndexRange.Position.Below -> stringResource(R.string.weight_bmi_below)
+        BodyMassIndexRange.Position.Healthy -> stringResource(R.string.weight_bmi_in)
+        BodyMassIndexRange.Position.Above -> stringResource(R.string.weight_bmi_above)
+    }
+    val range = stringResource(R.string.weight_bmi_range, one(BodyMassIndexRange.HEALTHY_MIN), one(BodyMassIndexRange.HEALTHY_MAX))
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(stringResource(R.string.weight_bmi, one(bmi)), style = MaterialTheme.typography.labelLarge, color = colors.ink)
+        BodyMassIndexScale(bmi, Modifier.semantics { contentDescription = "$range $position" })
+        Text("$range $position", style = MaterialTheme.typography.bodyMedium, color = colors.ink)
+        Text(
+            stringResource(R.string.weight_bmi_note) + " " +
+                stringResource(R.string.weight_bmi_south_asian, String.format(Locale.US, "%.0f", BodyMassIndexRange.SOUTH_ASIAN_RISK_FROM)),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.inkSecondary,
+        )
+    }
+}
+
+/** A bar from 15 to 35 (below / healthy / above) with a dot for the person. Numbers read left to right. */
+@Composable
+private fun BodyMassIndexScale(bmi: Double, modifier: Modifier = Modifier) {
+    val colors = RoutineFitnessTheme.colors
+    val measurer = rememberTextMeasurer()
+    val labelStyle = EnglishTypography.labelSmall.copy(color = colors.inkSecondary)
+    val low = 15.0
+    val high = 35.0
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Canvas(modifier = modifier.fillMaxWidth().height(40.dp)) {
+            val barTop = 8.dp.toPx()
+            val barHeight = 10.dp.toPx()
+            val dot = 8.dp.toPx()
+            val left = dot
+            val width = size.width - 2 * dot
+            fun x(v: Double) = left + ((v.coerceIn(low, high) - low) / (high - low)).toFloat() * width
+            val radius = CornerRadius(barHeight / 2)
+            val healthyStart = x(BodyMassIndexRange.HEALTHY_MIN)
+            val healthyEnd = x(BodyMassIndexRange.HEALTHY_MAX)
+            // Above the range (whole bar first), below the range, then the healthy part on top.
+            drawRoundRect(colors.energySoft, Offset(left, barTop), Size(width, barHeight), radius)
+            drawRoundRect(colors.walkSoft, Offset(left, barTop), Size(healthyStart - left + barHeight, barHeight), radius)
+            drawRect(colors.primary, Offset(healthyStart, barTop), Size(healthyEnd - healthyStart, barHeight))
+            // The person's dot.
+            val centre = Offset(x(bmi), barTop + barHeight / 2)
+            drawCircle(colors.surface, radius = dot, center = centre)
+            drawCircle(colors.ink, radius = dot - 2.5.dp.toPx(), center = centre)
+            // Range numbers under the edges of the healthy part.
+            listOf(BodyMassIndexRange.HEALTHY_MIN, BodyMassIndexRange.HEALTHY_MAX).forEach { v ->
+                val layout = measurer.measure(String.format(Locale.US, "%.1f", v), labelStyle)
+                drawText(layout, topLeft = Offset(x(v) - layout.size.width / 2f, barTop + barHeight + 4.dp.toPx()))
+            }
+        }
+    }
+}
+
+private fun shortDate(epochDay: Long, locale: Locale): String =
+    LocalDate.ofEpochDay(epochDay).format(DateTimeFormatter.ofPattern(if (locale.language == "ur") "EEEE، d MMMM" else "EEE, d MMM", locale))
 
 @Composable
 private fun WeightChart(points: List<Pair<Long, Double>>, modifier: Modifier = Modifier) {
@@ -198,17 +347,24 @@ private fun LogWeightDialog(startKg: Double, unit: WeightUnit, onDismiss: () -> 
     )
 }
 
-private fun weightText(kg: Double, unit: WeightUnit): String = when (unit) {
+private fun plainWeight(kg: Double, unit: WeightUnit): String = when (unit) {
     WeightUnit.Kg -> OnboardingDraft.formatOneDecimal(kg) + " kg"
     WeightUnit.Lb -> OnboardingDraft.formatOneDecimal(kg * Units.LB_PER_KG) + " lb"
 }
 
+private fun ltr(text: String): String = keepLeftToRight(text)
+
+/** "93.6 kg" (or lb). */
+private fun weightText(kg: Double, unit: WeightUnit): String = ltr(plainWeight(kg, unit))
+
 /** "−1.2 kg" / "+0.5 kg" (a real minus sign). */
 private fun signed(kgChange: Double, unit: WeightUnit): String {
-    val text = weightText(kotlin.math.abs(kgChange), unit)
-    return when {
-        kgChange < -0.05 -> "−$text"
-        kgChange > 0.05 -> "+$text"
-        else -> text
-    }
+    val text = plainWeight(kotlin.math.abs(kgChange), unit)
+    return ltr(
+        when {
+            kgChange < -0.05 -> "−$text"
+            kgChange > 0.05 -> "+$text"
+            else -> text
+        },
+    )
 }

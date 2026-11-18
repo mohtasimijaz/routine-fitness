@@ -1,5 +1,6 @@
 package io.github.mohtasimijaz.routinefitness.ui.screens
 
+import io.github.mohtasimijaz.routinefitness.i18n.keepLeftToRight
 import io.github.mohtasimijaz.routinefitness.ui.icons.RfIcons
 import io.github.mohtasimijaz.routinefitness.ui.components.AreaCard
 import androidx.compose.foundation.BorderStroke
@@ -112,10 +113,10 @@ fun DietScreen(
                             modifier = Modifier.padding(bottom = 4.dp),
                         )
                     }
-                    val weight = when (profile.weightUnit) {
+                    val weight = keepLeftToRight(when (profile.weightUnit) {
                         WeightUnit.Kg -> OnboardingDraft.formatOneDecimal(profile.weightKg) + " kg"
                         WeightUnit.Lb -> OnboardingDraft.formatOneDecimal(profile.weightKg * Units.LB_PER_KG) + " lb"
-                    }
+                    })
                     Text(
                         text = stringResource(profile.goal.labelRes()) + " · " + weight,
                         style = MaterialTheme.typography.bodySmall,

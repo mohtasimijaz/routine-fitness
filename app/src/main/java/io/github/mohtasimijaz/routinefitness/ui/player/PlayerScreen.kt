@@ -1,5 +1,6 @@
 package io.github.mohtasimijaz.routinefitness.ui.player
 
+import io.github.mohtasimijaz.routinefitness.i18n.keepLeftToRight
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -799,7 +800,9 @@ private fun clock(ms: Long, roundUp: Boolean = false): String {
 }
 
 /** Weight in the user's unit: "12 kg", "26.5 lb". */
-private fun weightText(kg: Double, unit: WeightUnit): String = when (unit) {
+private fun weightText(kg: Double, unit: WeightUnit): String = keepLeftToRight(plainWeightText(kg, unit))
+
+private fun plainWeightText(kg: Double, unit: WeightUnit): String = when (unit) {
     WeightUnit.Kg -> OnboardingDraft.formatOneDecimal(kg) + " kg"
     WeightUnit.Lb -> OnboardingDraft.formatOneDecimal(kg * Units.LB_PER_KG) + " lb"
 }

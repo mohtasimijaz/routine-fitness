@@ -26,6 +26,22 @@ enum class AppLanguage(val tag: String, val isRtl: Boolean) {
     }
 }
 
+/**
+ * Keeps a number with its unit ("93.6 kg", "+0.6 kg", "5 ft 7 in") in reading order inside
+ * Urdu (right-to-left) text, which would otherwise show "kg 93.6". The marks are invisible.
+ */
+fun keepLeftToRight(text: String): String = buildString {
+    append(LEFT_TO_RIGHT_ISOLATE)
+    append(text)
+    append(POP_DIRECTIONAL_ISOLATE)
+}
+
+/** Unicode U+2066 LEFT-TO-RIGHT ISOLATE: starts a left-to-right piece. */
+private val LEFT_TO_RIGHT_ISOLATE = Char(0x2066)
+
+/** Unicode U+2069 POP DIRECTIONAL ISOLATE: ends it. */
+private val POP_DIRECTIONAL_ISOLATE = Char(0x2069)
+
 /** The language chosen in the app. Set by [ProvideAppLanguage]; it also reaches pop-up windows. */
 val LocalAppLanguage = staticCompositionLocalOf<AppLanguage?> { null }
 
