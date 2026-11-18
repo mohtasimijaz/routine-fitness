@@ -168,7 +168,7 @@ private fun StatTile(value: String, label: String, modifier: Modifier = Modifier
     Column(
         modifier = modifier
             .clip(MaterialTheme.shapes.large)
-            .background(if (highlight) colors.heroBackground else colors.surface)
+            .then(if (highlight) Modifier.background(colors.heroBrush) else Modifier.background(colors.surface))
             .padding(horizontal = 14.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {

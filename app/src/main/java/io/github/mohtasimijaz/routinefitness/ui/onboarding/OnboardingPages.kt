@@ -309,7 +309,7 @@ private fun WelcomeHero(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(28.dp))
-            .background(colors.heroBackground),
+            .background(colors.heroBrush),
         contentAlignment = Alignment.Center,
     ) {
         // Soft rings behind the mark.
@@ -863,7 +863,7 @@ private fun PlanLengthPage(draft: OnboardingDraft, onDraftChange: (OnboardingDra
                         Text(
                             text = weeks.toString(),
                             style = EnglishTypography.displaySmall.copy(fontSize = 64.sp, lineHeight = 68.sp, letterSpacing = (-1.9).sp),
-                            color = colors.primary,
+                            color = colors.primaryInk,
                             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                         )
                         Text(

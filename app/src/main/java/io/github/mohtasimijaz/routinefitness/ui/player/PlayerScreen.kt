@@ -777,7 +777,7 @@ private fun FinishStat(value: String, label: String, modifier: Modifier = Modifi
             .padding(vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(text = value, style = EnglishTypography.headlineSmall, color = colors.primary)
+        Text(text = value, style = EnglishTypography.headlineSmall, color = colors.primaryInk)
         Text(text = label, style = MaterialTheme.typography.labelMedium, color = colors.inkSecondary)
     }
 }

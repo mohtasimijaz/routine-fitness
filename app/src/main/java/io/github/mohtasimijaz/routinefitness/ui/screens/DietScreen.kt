@@ -1,5 +1,7 @@
 package io.github.mohtasimijaz.routinefitness.ui.screens
 
+import io.github.mohtasimijaz.routinefitness.ui.icons.RfIcons
+import io.github.mohtasimijaz.routinefitness.ui.components.AreaCard
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -99,8 +101,8 @@ fun DietScreen(
 
         // Daily target
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            RfCard {
-                Column(modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            AreaCard(icon = RfIcons.Diet, tile = colors.food, tint = colors.foodSoft) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(text = groupedNumber(plan.targets.kcal), style = EnglishTypography.headlineMedium, color = colors.ink)
                         Text(

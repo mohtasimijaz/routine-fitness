@@ -138,7 +138,7 @@ private fun Stat(value: String, label: String, modifier: Modifier = Modifier) {
     val colors = RoutineFitnessTheme.colors
     RfCard(modifier = modifier) {
         Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(text = value, style = EnglishTypography.headlineSmall, color = colors.primary, maxLines = 1)
+            Text(text = value, style = EnglishTypography.headlineSmall, color = colors.primaryInk, maxLines = 1)
             Text(text = label, style = MaterialTheme.typography.labelMedium, color = colors.inkSecondary)
         }
     }

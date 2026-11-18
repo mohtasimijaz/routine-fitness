@@ -128,7 +128,7 @@ fun MealScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(24.dp))
-                .background(colors.heroBackground)
+                .background(colors.heroBrush)
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {

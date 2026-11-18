@@ -1,5 +1,8 @@
 package io.github.mohtasimijaz.routinefitness.ui.components
 
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -101,6 +104,37 @@ fun RfCard(
         border = BorderStroke(1.dp, colors.line),
     ) {
         Column(content = content)
+    }
+}
+
+/**
+ * A card tinted in its area's colour (walking, food), with an icon in a coloured tile.
+ * Theme G: each area of the app has its own colour.
+ */
+@Composable
+fun AreaCard(
+    icon: ImageVector,
+    tile: Color,
+    tint: Color,
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Surface(modifier = modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = tint) {
+        Row(
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(tile),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(imageVector = icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
+            }
+            Column(modifier = Modifier.weight(1f), content = content)
+        }
     }
 }
 

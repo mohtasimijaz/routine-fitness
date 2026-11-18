@@ -1,5 +1,13 @@
 package io.github.mohtasimijaz.routinefitness.ui.plan
 
+import kotlin.math.roundToInt
+import io.github.mohtasimijaz.routinefitness.data.library.MealSlot
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -195,14 +203,14 @@ fun Pill(
     )
 }
 
-/** Protein, carbs and fat in grams with bars showing each one's share of the calories. */
+/** Protein, carbs and fat in grams, each with a ring showing its share of the calories. */
 @Composable
 fun MacroCard(proteinG: Int, carbsG: Int, fatG: Int, modifier: Modifier = Modifier) {
     val colors = RoutineFitnessTheme.colors
     RfCard(modifier = modifier) {
         Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 18.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 18.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             val total = (proteinG * 4 + carbsG * 4 + fatG * 9).coerceAtLeast(1).toFloat()
             MacroStat(R.string.macro_protein, proteinG, proteinG * 4 / total, colors.protein, Modifier.weight(1f))
@@ -215,24 +223,30 @@ fun MacroCard(proteinG: Int, carbsG: Int, fatG: Int, modifier: Modifier = Modifi
 @Composable
 private fun MacroStat(labelRes: Int, grams: Int, share: Float, color: Color, modifier: Modifier = Modifier) {
     val colors = RoutineFitnessTheme.colors
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(text = stringResource(R.string.unit_grams, grams), style = EnglishTypography.titleMedium, color = colors.ink)
-        Text(text = stringResource(labelRes), style = MaterialTheme.typography.labelMedium, color = colors.inkSecondary)
-        Box(
+    val label = stringResource(labelRes)
+    val percent = (share * 100).roundToInt()
+    Column(
+        modifier = modifier.semantics(mergeDescendants = true) {},
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        // Ring: this nutrient's share of the day's calories.
+        Canvas(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(6.dp)
-                .clip(CircleShape)
-                .background(colors.line),
+                .size(56.dp)
+                .semantics { contentDescription = "$label $percent%" },
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth(share.coerceIn(0.05f, 1f))
-                    .height(6.dp)
-                    .clip(CircleShape)
-                    .background(color),
+            val stroke = 6.dp.toPx()
+            val inset = stroke / 2
+            val arcSize = Size(size.width - stroke, size.height - stroke)
+            drawArc(colors.line, 0f, 360f, useCenter = false, topLeft = Offset(inset, inset), size = arcSize, style = Stroke(stroke))
+            drawArc(
+                color, -90f, 360f * share.coerceIn(0.03f, 1f), useCenter = false, topLeft = Offset(inset, inset), size = arcSize,
+                style = Stroke(stroke, cap = StrokeCap.Round),
             )
         }
+        Text(text = stringResource(R.string.unit_grams, grams), style = EnglishTypography.titleMedium, color = colors.ink)
+        Text(text = label, style = MaterialTheme.typography.labelMedium, color = colors.inkSecondary)
     }
 }
 
@@ -257,9 +271,16 @@ fun MealRow(
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Meal time as a coloured tag (each time of day has its own colour).
+            val (tagBackground, tagText) = when (portion.meal.slot) {
+                MealSlot.Breakfast -> colors.breakfastSoft to colors.breakfastInk
+                MealSlot.Lunch -> colors.lunchSoft to colors.lunchInk
+                MealSlot.Dinner -> colors.dinnerSoft to colors.dinnerInk
+                MealSlot.Snack -> colors.snackSoft to colors.snackInk
+            }
+            Pill(text = stringResource(portion.meal.slot.labelRes()), background = tagBackground, content = tagText)
             Text(
-                text = stringResource(portion.meal.slot.labelRes()) +
-                    if (swapped) " · " + stringResource(R.string.meal_swapped) else "",
+                text = if (swapped) stringResource(R.string.meal_swapped) else "",
                 style = MaterialTheme.typography.labelMedium,
                 color = colors.inkSecondary,
                 modifier = Modifier.weight(1f),

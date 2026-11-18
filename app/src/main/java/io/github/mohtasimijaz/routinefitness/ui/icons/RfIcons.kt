@@ -160,6 +160,16 @@ object RfIcons {
         strokeIcon("SoundOff", "M4 9.5h3.5L12 5.5v13l-4.5-4H4z", "M16 9.5l5 5M21 9.5l-5 5")
     }
 
+    /** A person walking (faces the reading direction). */
+    val Walk: ImageVector by lazy {
+        strokeIcon(
+            "Walk",
+            "M15 4.5a1.8 1.8 0 1 1-3.6 0 1.8 1.8 0 0 1 3.6 0z",
+            "M9 21l2.6-6 3 3v3M6.8 12.3l3.6-3.4 4 1.2 2 3 3 1M11.6 15l-1.2-4.6",
+            autoMirror = true,
+        )
+    }
+
     val Play: ImageVector by lazy {
         strokeIcon("Play", "M8 5.5v13l10-6.5z", strokeWidth = 2.2f)
     }

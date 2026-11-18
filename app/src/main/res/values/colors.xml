@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Window colours shown for a split second while the app starts. -->
-    <color name="rf_window_background">#FFF5F6F3</color>
-    <color name="rf_primary">#FF0B7A5E</color>
+    <color name="rf_window_background">#FFF3F4F6</color>
+    <color name="rf_primary">#FF06B6D4</color>
 </resources>

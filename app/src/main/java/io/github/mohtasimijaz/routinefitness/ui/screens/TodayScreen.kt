@@ -1,5 +1,6 @@
 package io.github.mohtasimijaz.routinefitness.ui.screens
 
+import io.github.mohtasimijaz.routinefitness.ui.components.AreaCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -135,12 +136,8 @@ fun TodayScreen(
 
                 SectionTitle(title = stringResource(R.string.today_food_title))
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    RfCard {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
-                            verticalAlignment = Alignment.Bottom,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
+                    AreaCard(icon = RfIcons.Diet, tile = colors.food, tint = colors.foodSoft) {
+                        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
                                 text = groupedNumber(plan.targets.kcal),
                                 style = EnglishTypography.headlineMedium,
@@ -177,11 +174,8 @@ fun TodayScreen(
 @Composable
 private fun WalkCard(minutes: Int) {
     val colors = RoutineFitnessTheme.colors
-    RfCard {
-        Column(
-            modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
+    AreaCard(icon = RfIcons.Walk, tile = colors.walk, tint = colors.walkSoft) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
                     text = stringResource(R.string.today_walk_title),
@@ -191,8 +185,8 @@ private fun WalkCard(minutes: Int) {
                 )
                 Pill(
                     text = stringResource(R.string.today_walk_minutes, minutes),
-                    background = colors.primarySoft,
-                    content = colors.primaryInk,
+                    background = colors.surface.copy(alpha = if (colors.isDark) 0.12f else 0.75f),
+                    content = colors.walkInk,
                 )
             }
             Text(
@@ -281,7 +275,7 @@ private fun HeroCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
-            .background(colors.heroBackground)
+            .background(colors.heroBrush)
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
