@@ -49,6 +49,7 @@ class PauseAndRedoTest {
         override suspend fun insertSet(set: SetLog): Long = nextId++.also { sets += set.copy(id = it) }
         override suspend fun setsForSession(sessionId: Long) = sets.filter { it.sessionId == sessionId }.sortedWith(compareBy({ it.itemIndex }, { it.setNumber }))
         override suspend fun setCount(sessionId: Long) = sets.count { it.sessionId == sessionId }
+        override fun observeSetsForSession(sessionId: Long): Flow<List<SetLog>> = MutableStateFlow(sets.filter { it.sessionId == sessionId })
         override suspend fun lastWeightKg(exerciseId: String): Double? = null
 
         private fun update(id: Long, change: (WorkoutSession) -> WorkoutSession) {

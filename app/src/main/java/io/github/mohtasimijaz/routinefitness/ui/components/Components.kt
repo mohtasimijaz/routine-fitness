@@ -131,7 +131,10 @@ fun AreaCard(
                     .background(tile),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(imageVector = icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
+                // Dark mode tiles are light, so the icon is dark there (contrast at least 3:1 either way).
+                val colors = RoutineFitnessTheme.colors
+                val iconTint = if (colors.isDark) colors.background else Color.White
+                Icon(imageVector = icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(22.dp))
             }
             Column(modifier = Modifier.weight(1f), content = content)
         }

@@ -10,6 +10,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -253,6 +255,7 @@ private fun MacroStat(labelRes: Int, grams: Int, share: Float, color: Color, mod
 /**
  * One meal: time of day, name, portion and calories.
  * With [showMacros], a second line shows protein, carbs and fat.
+ * With [eaten] (Today only), a tick circle at the start marks the meal as eaten.
  */
 @Composable
 fun MealRow(
@@ -261,15 +264,45 @@ fun MealRow(
     showMacros: Boolean = false,
     swapped: Boolean = false,
     onClick: (() -> Unit)? = null,
+    eaten: Boolean? = null,
+    onEatenChange: (Boolean) -> Unit = {},
 ) {
     val colors = RoutineFitnessTheme.colors
-    Column(
+    Row(
         modifier = modifier
             .fillMaxWidth()
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
-            .padding(horizontal = 18.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+            .padding(start = if (eaten != null) 6.dp else 18.dp, end = 18.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
+        if (eaten != null) {
+            val label = stringResource(R.string.meal_tick_label, stringResource(portion.meal.nameRes))
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(CircleShape)
+                    // TalkBack reads the label with the tick: "Eaten: <meal>, checked".
+                    .semantics { contentDescription = label }
+                    .toggleable(value = eaten, role = Role.Checkbox, onValueChange = onEatenChange),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (eaten) {
+                    Box(Modifier.size(26.dp).background(colors.primary, CircleShape), contentAlignment = Alignment.Center) {
+                        Icon(imageVector = RfIcons.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(16.dp))
+                    }
+                } else {
+                    Box(Modifier.size(26.dp).border(2.dp, colors.lineStrong, CircleShape))
+                }
+            }
+        }
+        MealRowText(portion, showMacros, swapped, Modifier.weight(1f).padding(vertical = 12.dp))
+    }
+}
+
+@Composable
+private fun MealRowText(portion: MealPortion, showMacros: Boolean, swapped: Boolean, modifier: Modifier) {
+    val colors = RoutineFitnessTheme.colors
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             // Meal time as a coloured tag (each time of day has its own colour).
             val (tagBackground, tagText) = when (portion.meal.slot) {

@@ -27,7 +27,7 @@ import io.github.mohtasimijaz.routinefitness.data.log.forPlan
 import io.github.mohtasimijaz.routinefitness.data.profile.UserProfile
 import io.github.mohtasimijaz.routinefitness.domain.plan.DayType
 import io.github.mohtasimijaz.routinefitness.domain.plan.FitnessPlan
-import io.github.mohtasimijaz.routinefitness.domain.progress.FinishedWorkout
+import io.github.mohtasimijaz.routinefitness.domain.progress.finishedWorkouts
 import io.github.mohtasimijaz.routinefitness.domain.progress.Progress
 import io.github.mohtasimijaz.routinefitness.ui.components.EmptyStateCard
 import io.github.mohtasimijaz.routinefitness.ui.components.RfCard
@@ -69,14 +69,6 @@ fun ProgressScreen(
         PlanLoading(Modifier.height(280.dp))
         return@TabScreenLayout
     }
-    fun List<WorkoutSession>.finishedWorkouts() = mapNotNull { session ->
-        session.finishedAtMillis?.let {
-            FinishedWorkout(
-                date = LocalDate.ofEpochDay(session.epochDay),
-                minutes = ((it - session.startedAtMillis) / 60_000).toInt().coerceAtLeast(1),
-            )
-        }
-    }.distinctBy { it.date }
     val finished = sessions.finishedWorkouts()
     // Only workouts done since this plan was made count towards its streak and progress.
     val planFinished = sessions.forPlan(profile.planCreatedAtMillis).finishedWorkouts()

@@ -248,7 +248,6 @@
     <!-- Today -->
     <string name="today_week_of">ہفتہ %1$d از %2$d</string>
     <string name="today_recovery_week">بحالی کا ہفتہ</string>
-    <string name="today_workout_label">آج کی ورزش</string>
     <string name="workout_exercise_count">%d ورزشیں</string>
     <string name="action_see_workout">ورزش دیکھیں</string>
     <string name="today_rest_title">آرام کا دن</string>
@@ -300,7 +299,6 @@
     <!-- Workout player -->
     <string name="action_start_workout">ورزش شروع کریں</string>
     <string name="action_continue_workout">ورزش جاری رکھیں</string>
-    <string name="action_see_exercises">ورزشیں دیکھیں</string>
     <string name="workout_done">مکمل ✓</string>
     <string name="workout_done_meta">مکمل · %d منٹ</string>
     <string name="plan_week_done">%1$d/%2$d مکمل</string>
@@ -450,4 +448,49 @@
     <string name="player_already_done">یہ ورزش مکمل ہو چکی ہے ✓</string>
     <string name="player_pause_workout">ورزش روکیں</string>
     <string name="player_do_again">دوبارہ کریں</string>
+
+    <!-- آج: بڑا کارڈ، دائرے، ہفتہ، سفر، نشان -->
+    <string name="today_day_of">دن %1$d از %2$d</string>
+    <string name="today_hero_title_named">%1$s، %2$s</string>
+    <string name="coach_done_today">ورزش مکمل۔ آج بہت اچھا کام کیا، رات کو اچھا آرام کریں۔</string>
+    <string name="coach_in_progress">آپ شروع کر چکے ہیں۔ جہاں چھوڑا تھا وہیں سے جاری رکھیں۔</string>
+    <string name="coach_first_workout">آج آپ کی پہلی ورزش ہے۔ ہر بڑی تبدیلی یہیں سے شروع ہوتی ہے۔</string>
+    <string name="coach_final_week">آپ کے پلان کا آخری ہفتہ۔ شاندار اختتام کریں۔</string>
+    <plurals name="coach_streak">
+        <item quantity="one">لگاتار %d ورزش۔ ایک اور کریں تو آپ کا سلسلہ قائم رہے گا۔</item>
+        <item quantity="other">لگاتار %d ورزشیں۔ ایک اور کریں تو آپ کا سلسلہ قائم رہے گا۔</item>
+    </plurals>
+    <string name="coach_keep_going">پچھلی ورزش مکمل ہو گئی۔ آج بھی یہ سلسلہ جاری رکھیں۔</string>
+    <string name="coach_fresh_start">آج نئی شروعات۔ ایک ورزش آپ کو دوبارہ راستے پر لے آئے گی۔</string>
+    <plurals name="streak_cd">
+        <item quantity="one">سلسلہ: لگاتار %d ورزش</item>
+        <item quantity="other">سلسلہ: لگاتار %d ورزشیں</item>
+    </plurals>
+    <string name="ring_workout">ورزش</string>
+    <string name="ring_walk">چہل قدمی</string>
+    <string name="ring_meals">کھانے</string>
+    <string name="ring_rest">آرام</string>
+    <string name="ring_cd_workout">ورزش: %2$d میں سے %1$d سیٹس مکمل</string>
+    <string name="ring_cd_rest">ورزش: آرام کا دن</string>
+    <string name="ring_cd_walk_done">چہل قدمی: مکمل</string>
+    <string name="ring_cd_walk_todo">چہل قدمی: ابھی باقی ہے</string>
+    <string name="ring_cd_meals">کھانے: %2$d میں سے %1$d کھا لیے</string>
+    <string name="today_day_complete_title">دن مکمل</string>
+    <string name="today_day_complete_body">ورزش، چہل قدمی اور کھانے سب مکمل۔ نتائج ایسے ہی بنتے ہیں۔</string>
+    <string name="week_cd_done">%1$s: ورزش مکمل</string>
+    <string name="week_cd_missed">%1$s: ورزش رہ گئی</string>
+    <string name="week_cd_today">%1$s: آج</string>
+    <string name="week_cd_upcoming">%1$s: ورزش طے ہے</string>
+    <string name="week_cd_rest">%1$s: آرام کا دن</string>
+    <string name="journey_title">آپ کا سفر</string>
+    <plurals name="journey_days_to_go">
+        <item quantity="one">%d دن باقی</item>
+        <item quantity="other">%d دن باقی</item>
+    </plurals>
+    <string name="journey_phase">مرحلہ: %1$s</string>
+    <string name="walk_mark_done">مکمل کا نشان لگائیں</string>
+    <string name="walk_done">چہل قدمی مکمل</string>
+    <string name="meal_tick_label">کھا لیا: %1$s</string>
+    <string name="action_exercises">ورزشیں</string>
+    <string name="ring_cd_workout_finished">ورزش: مکمل</string>
 </resources>

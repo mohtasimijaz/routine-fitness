@@ -252,7 +252,6 @@
     <!-- Today -->
     <string name="today_week_of">Week %1$d of %2$d</string>
     <string name="today_recovery_week">Recovery week</string>
-    <string name="today_workout_label">Today\'s workout</string>
     <string name="workout_exercise_count">%d exercises</string>
     <string name="action_see_workout">See workout</string>
     <string name="today_rest_title">Rest day</string>
@@ -304,7 +303,6 @@
     <!-- Workout player -->
     <string name="action_start_workout">Start workout</string>
     <string name="action_continue_workout">Continue workout</string>
-    <string name="action_see_exercises">See the exercises</string>
     <string name="workout_done">Done ✓</string>
     <string name="workout_done_meta">Finished · %d min</string>
     <string name="plan_week_done">%1$d/%2$d done</string>
@@ -454,4 +452,49 @@
     <string name="player_already_done">You\'ve finished this exercise ✓</string>
     <string name="player_pause_workout">Pause workout</string>
     <string name="player_do_again">Do it again</string>
+
+    <!-- Today: big card, rings, week strip, journey, ticks -->
+    <string name="today_day_of">Day %1$d of %2$d</string>
+    <string name="today_hero_title_named">%1$s, %2$s</string>
+    <string name="coach_done_today">Workout done. Great work today, rest well tonight.</string>
+    <string name="coach_in_progress">You\'ve already started. Pick up where you left off.</string>
+    <string name="coach_first_workout">Your first workout is today. Every big change starts here.</string>
+    <string name="coach_final_week">Final week of your plan. Finish strong.</string>
+    <plurals name="coach_streak">
+        <item quantity="one">%d workout in a row. One more keeps your streak alive.</item>
+        <item quantity="other">%d workouts in a row. One more keeps your streak alive.</item>
+    </plurals>
+    <string name="coach_keep_going">Your last workout is done. Keep the run going today.</string>
+    <string name="coach_fresh_start">A fresh start today. One workout gets you back on track.</string>
+    <plurals name="streak_cd">
+        <item quantity="one">Streak: %d workout in a row</item>
+        <item quantity="other">Streak: %d workouts in a row</item>
+    </plurals>
+    <string name="ring_workout">Workout</string>
+    <string name="ring_walk">Walk</string>
+    <string name="ring_meals">Meals</string>
+    <string name="ring_rest">Rest</string>
+    <string name="ring_cd_workout">Workout: %1$d of %2$d sets done</string>
+    <string name="ring_cd_rest">Workout: rest day</string>
+    <string name="ring_cd_walk_done">Walk: done</string>
+    <string name="ring_cd_walk_todo">Walk: not done yet</string>
+    <string name="ring_cd_meals">Meals: %1$d of %2$d eaten</string>
+    <string name="today_day_complete_title">Day complete</string>
+    <string name="today_day_complete_body">Workout, walk and meals all done. This is how results are built.</string>
+    <string name="week_cd_done">%1$s: workout done</string>
+    <string name="week_cd_missed">%1$s: workout missed</string>
+    <string name="week_cd_today">%1$s: today</string>
+    <string name="week_cd_upcoming">%1$s: workout planned</string>
+    <string name="week_cd_rest">%1$s: rest day</string>
+    <string name="journey_title">Your journey</string>
+    <plurals name="journey_days_to_go">
+        <item quantity="one">%d day to go</item>
+        <item quantity="other">%d days to go</item>
+    </plurals>
+    <string name="journey_phase">%1$s phase</string>
+    <string name="walk_mark_done">Mark as done</string>
+    <string name="walk_done">Walk done</string>
+    <string name="meal_tick_label">Eaten: %1$s</string>
+    <string name="action_exercises">Exercises</string>
+    <string name="ring_cd_workout_finished">Workout: finished</string>
 </resources>

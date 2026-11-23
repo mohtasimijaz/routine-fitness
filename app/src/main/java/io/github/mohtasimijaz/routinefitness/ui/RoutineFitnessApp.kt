@@ -77,6 +77,11 @@ import io.github.mohtasimijaz.routinefitness.ui.screens.PlanScreen
 import io.github.mohtasimijaz.routinefitness.ui.screens.ProgressScreen
 import io.github.mohtasimijaz.routinefitness.ui.screens.SettingsScreen
 import io.github.mohtasimijaz.routinefitness.ui.screens.TodayScreen
+import io.github.mohtasimijaz.routinefitness.ui.screens.TodayActivity
+import io.github.mohtasimijaz.routinefitness.data.log.DailyCheck
+import io.github.mohtasimijaz.routinefitness.data.log.DayChecks
+import io.github.mohtasimijaz.routinefitness.domain.progress.finishedWorkouts
+import kotlinx.coroutines.flow.flowOf
 import io.github.mohtasimijaz.routinefitness.ui.theme.RoutineFitnessTheme
 
 /** Screen addresses inside the app. */
@@ -177,7 +182,10 @@ fun RoutineFitnessApp(
     // Swaps belong to one plan: saving new answers builds a new plan, so they are cleared.
     val saveProfile: (UserProfile) -> Unit = { updated ->
         onSaveProfile(CalorieCheck.carryOver(profile, updated))
-        scope.launch { swapDao.clear() }
+        scope.launch {
+            swapDao.clear()
+            AppDatabase.get(context).dailyCheckDao().clear()
+        }
     }
 
     // "Delete plan": plan data goes, the person's details and weight log stay (see PlanEraser).
@@ -187,11 +195,26 @@ fun RoutineFitnessApp(
             PlanEraser(
                 deleteWorkouts = dao::deleteAll,
                 deleteMealSwaps = swapDao::clear,
+                deleteDailyChecks = AppDatabase.get(context).dailyCheckDao()::clear,
                 cancelReminder = { Reminders.schedule(context, null) },
                 forgetActiveWorkout = ActiveWorkouts::reset,
                 endPlan = onEndPlan,
             ).deletePlan()
         }
+    }
+
+    // Today: sets of today's workout (for its ring), and the walk and meals ticked off.
+    val todayDate = LocalDate.now()
+    val todaySession = sessionFor(todayDate)
+    val todaySets by remember(todaySession?.id) {
+        todaySession?.let { dao.observeSetsForSession(it.id) } ?: flowOf(emptyList())
+    }.collectAsState(initial = emptyList())
+    val checkDao = remember { AppDatabase.get(context).dailyCheckDao() }
+    val checkRows by remember(checkDao, todayDate) { checkDao.observeDay(todayDate.toEpochDay()) }.collectAsState(initial = emptyList())
+    val planFinished = remember(sessions, profile.planCreatedAtMillis) { sessions.forPlan(profile.planCreatedAtMillis).finishedWorkouts() }
+    val todayActivity = TodayActivity(planFinished = planFinished, todaySets = todaySets, checks = DayChecks.of(checkRows))
+    val setCheck: (DailyCheck, Boolean) -> Unit = { check, done ->
+        scope.launch { if (done) checkDao.save(check) else checkDao.remove(check.epochDay, check.kind, check.position) }
     }
 
     // Weight log for Progress.
@@ -268,6 +291,9 @@ fun RoutineFitnessApp(
                     },
                     onNewPlan = createPlan,
                     hasPlan = hasPlan,
+                    activity = todayActivity,
+                    onWalkDone = { date, done -> setCheck(DailyCheck(date.toEpochDay(), DailyCheck.KIND_WALK), done) },
+                    onMealEaten = { date, position, eaten -> setCheck(DailyCheck(date.toEpochDay(), DailyCheck.KIND_MEAL, position), eaten) },
                 )
             }
             composable(Routes.PLAN) {

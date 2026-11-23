@@ -170,6 +170,19 @@ object RfIcons {
         )
     }
 
+    val Clock: ImageVector by lazy {
+        strokeIcon("Clock", "M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17z", "M12 7.5V12l3 2")
+    }
+
+    /** Streak: a flame with a small inner flame. */
+    val Flame: ImageVector by lazy {
+        strokeIcon(
+            "Flame",
+            "M12 3c.6 3.2-2.6 4.8-2.6 8.2 0 0-1.6-.7-1.9-2.6C6.3 10 5.5 12 5.5 14.2a6.5 6.5 0 0 0 13 0C18.5 9.6 15 7.4 12 3z",
+            "M12 20.7a2.8 2.8 0 0 1-2.8-2.8c0-1.8 1.5-2.8 2.8-4.3 1.3 1.5 2.8 2.5 2.8 4.3a2.8 2.8 0 0 1-2.8 2.8z",
+        )
+    }
+
     val Play: ImageVector by lazy {
         strokeIcon("Play", "M8 5.5v13l10-6.5z", strokeWidth = 2.2f)
     }

@@ -98,6 +98,10 @@ interface WorkoutLogDao {
     @Query("SELECT * FROM set_logs WHERE sessionId = :sessionId ORDER BY itemIndex, setNumber")
     suspend fun setsForSession(sessionId: Long): List<SetLog>
 
+    /** Live list of the sets done so far, for the workout ring on Today. */
+    @Query("SELECT * FROM set_logs WHERE sessionId = :sessionId")
+    fun observeSetsForSession(sessionId: Long): Flow<List<SetLog>>
+
     @Query("SELECT COUNT(*) FROM set_logs WHERE sessionId = :sessionId")
     suspend fun setCount(sessionId: Long): Int
 
@@ -110,12 +114,17 @@ interface WorkoutLogDao {
 }
 
 @Database(
-    entities = [WorkoutSession::class, SetLog::class, MealSwap::class, WeightEntry::class],
-    version = 4,
+    entities = [WorkoutSession::class, SetLog::class, MealSwap::class, WeightEntry::class, DailyCheck::class],
+    version = 5,
     exportSchema = true,
-    // Version 2 adds meal swaps, version 3 the weight log, version 4 the pause time of a workout;
-    // Room copies everything else across automatically.
-    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4)],
+    // Version 2 adds meal swaps, version 3 the weight log, version 4 the pause time of a workout,
+    // version 5 the walk and meal ticks. Each only adds; Room copies everything else across.
+    autoMigrations = [
+        AutoMigration(from = 1, to = 2),
+        AutoMigration(from = 2, to = 3),
+        AutoMigration(from = 3, to = 4),
+        AutoMigration(from = 4, to = 5),
+    ],
 )
 abstract class AppDatabase : RoomDatabase() {
 
@@ -124,6 +133,8 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun mealSwapDao(): MealSwapDao
 
     abstract fun weightDao(): WeightDao
+
+    abstract fun dailyCheckDao(): DailyCheckDao
 
     companion object {
         @Volatile

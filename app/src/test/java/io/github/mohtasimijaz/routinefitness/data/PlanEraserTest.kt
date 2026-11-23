@@ -13,12 +13,13 @@ class PlanEraserTest {
         PlanEraser(
             deleteWorkouts = { done += "workouts" },
             deleteMealSwaps = { done += "swaps" },
+            deleteDailyChecks = { done += "checks" },
             cancelReminder = { done += "reminder" },
             forgetActiveWorkout = { done += "active" },
             endPlan = { done += "endPlan" },
         ).deletePlan()
-        assertEquals(setOf("workouts", "swaps", "reminder", "active", "endPlan"), done.toSet())
-        assertEquals(5, done.size)
+        assertEquals(setOf("workouts", "swaps", "checks", "reminder", "active", "endPlan"), done.toSet())
+        assertEquals(6, done.size)
         // The "no plan" screens appear only when everything else is gone.
         assertEquals("endPlan", done.last())
         // No workout keeps running in the background.
