@@ -175,6 +175,15 @@ object RfIcons {
         strokeIcon("Award", "M12 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12z", "M8.6 13.9 7.2 21l4.8-2.6 4.8 2.6-1.4-7.1")
     }
 
+    /** A badge not earned yet. */
+    val Lock: ImageVector by lazy {
+        strokeIcon(
+            "Lock",
+            "M6.5 11h11a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-7A1.5 1.5 0 0 1 6.5 11z",
+            "M8 11V8a4 4 0 0 1 8 0v3",
+        )
+    }
+
     val Share: ImageVector by lazy {
         strokeIcon(
             "Share",

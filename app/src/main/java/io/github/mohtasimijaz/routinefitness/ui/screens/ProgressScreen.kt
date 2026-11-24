@@ -29,10 +29,9 @@ import io.github.mohtasimijaz.routinefitness.domain.plan.DayType
 import io.github.mohtasimijaz.routinefitness.domain.plan.FitnessPlan
 import io.github.mohtasimijaz.routinefitness.domain.progress.finishedWorkouts
 import io.github.mohtasimijaz.routinefitness.domain.progress.Progress
-import io.github.mohtasimijaz.routinefitness.ui.components.EmptyStateCard
+import io.github.mohtasimijaz.routinefitness.domain.progress.Milestones
 import io.github.mohtasimijaz.routinefitness.ui.components.RfCard
 import io.github.mohtasimijaz.routinefitness.ui.components.ScreenHeader
-import io.github.mohtasimijaz.routinefitness.ui.icons.RfIcons
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.currentLocale
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.planDate
 import io.github.mohtasimijaz.routinefitness.ui.plan.NoPlanCard
@@ -44,7 +43,7 @@ import io.github.mohtasimijaz.routinefitness.ui.theme.EnglishTypography
 import io.github.mohtasimijaz.routinefitness.ui.theme.RoutineFitnessTheme
 import java.time.LocalDate
 
-/** Streak, totals, plan completion and recent workouts, from the workouts saved on the phone. */
+/** Streak, totals, badges, plan completion and recent workouts, from the workouts saved on the phone. */
 @Composable
 fun ProgressScreen(
     plan: FitnessPlan?,
@@ -72,23 +71,36 @@ fun ProgressScreen(
     val finished = sessions.finishedWorkouts()
     // Only workouts done since this plan was made count towards its streak and progress.
     val planFinished = sessions.forPlan(profile.planCreatedAtMillis).finishedWorkouts()
-    if (finished.isEmpty()) {
-        EmptyStateCard(
-            icon = RfIcons.Progress,
-            title = stringResource(R.string.progress_empty_title),
-            body = stringResource(R.string.progress_empty_body),
-        )
-        WeightSection(plan.profile, weights, onLogWeight)
-        CalorieCheckCard(plan, weights, onApplyCalorieChange)
-        return@TabScreenLayout
-    }
-    val stats = Progress.stats(plan, finished, LocalDate.now(), planFinished)
+    val today = LocalDate.now()
+    val stats = Progress.stats(plan, finished, today, planFinished)
 
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         StatTile(stats.streak.toString(), stringResource(R.string.progress_streak), Modifier.weight(1f), highlight = true)
         StatTile(stats.workoutsDone.toString(), pluralStringResource(R.plurals.progress_workouts_done, stats.workoutsDone), Modifier.weight(1f))
         StatTile(groupedNumber(stats.minutesTrained), pluralStringResource(R.plurals.progress_minutes, stats.minutesTrained), Modifier.weight(1f))
     }
+    // Before the first workout: a short nudge instead of an empty page; the badges show what's ahead.
+    if (finished.isEmpty()) {
+        Text(
+            text = stringResource(R.string.progress_empty_body),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.inkSecondary,
+            modifier = Modifier.padding(horizontal = 4.dp),
+        )
+    }
+
+    BadgesCard(
+        Milestones.overview(
+            plan = plan,
+            allDays = finished.map { it.date }.toSet(),
+            planDays = planFinished.map { it.date }.toSet(),
+            today = today,
+            // The day each workout was really finished (earliest, if a day was done twice).
+            finishedOn = sessions.mapNotNull { session ->
+                session.finishedAtMillis?.let { LocalDate.ofEpochDay(session.epochDay) to finishedDate(it) }
+            }.groupBy({ it.first }, { it.second }).mapValues { (_, dates) -> dates.min() },
+        ),
+    )
 
     RfCard {
         Column(modifier = Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -109,6 +121,7 @@ fun ProgressScreen(
     WeightSection(plan.profile, weights, onLogWeight)
     CalorieCheckCard(plan, weights, onApplyCalorieChange)
 
+    if (finished.isEmpty()) return@TabScreenLayout
     SectionTitle(title = stringResource(R.string.progress_recent))
     RfCard {
         val recent = sessions.filter { it.finishedAtMillis != null }.take(RECENT_COUNT)
@@ -153,6 +166,9 @@ fun ProgressScreen(
 }
 
 private const val RECENT_COUNT = 10
+
+private fun finishedDate(millis: Long): LocalDate =
+    java.time.Instant.ofEpochMilli(millis).atZone(java.time.ZoneId.systemDefault()).toLocalDate()
 
 @Composable
 private fun StatTile(value: String, label: String, modifier: Modifier = Modifier, highlight: Boolean = false) {

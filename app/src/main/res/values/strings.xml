@@ -20,7 +20,6 @@
 
     <!-- Progress -->
     <string name="progress_title">Progress</string>
-    <string name="progress_empty_title">Nothing to show yet</string>
     <string name="progress_empty_body">Finish your first workout and your streak, totals and plan progress will show here.</string>
 
     <!-- Settings -->
@@ -548,4 +547,18 @@
     <string name="weight_msg_healthy_away">Down %1$s since you started. Your plan aims to gain slowly towards a healthy weight, so try to eat all your meals and snacks.</string>
     <string name="calorie_check_below_healthy">Your latest Body Mass Index is %1$s, below the healthy range for adults (from 18.5), so the app won\'t lower your calories. Please change your goal to “Stay fit” in Settings, Change your answers. If you keep losing weight without trying, see a doctor.</string>
     <string name="goal_stay_fit_desc_underweight">Gain slowly to a healthy weight and feel energetic.</string>
+
+    <!-- Progress: badge shelf -->
+    <string name="progress_badges">Badges</string>
+    <string name="progress_badges_count">%1$d of %2$d</string>
+    <string name="badge_cd_earned">%1$s, earned on %2$s</string>
+    <string name="badge_cd_locked">%1$s, not earned yet, %2$d of %3$d</string>
+    <string name="badge_earned_on">Earned on %1$s</string>
+    <string name="badge_so_far">So far: %1$d of %2$d</string>
+    <string name="badge_week_so_far">This week so far: %1$d of %2$d</string>
+    <string name="badge_first_how">Finish your first workout.</string>
+    <string name="badge_count_how">Finish %d workouts in total.</string>
+    <string name="badge_week_how">Do every planned workout in one week of your plan.</string>
+    <string name="badge_half_how">Finish half of your plan\'s workouts (%d).</string>
+    <string name="badge_full_how">Finish every workout of your plan (%d).</string>
 </resources>

@@ -99,4 +99,37 @@ class MilestonesTest {
         assertTrue(c.newBadges.isEmpty())
         assertEquals(3, c.totalWorkouts)
     }
+
+    @Test
+    fun `the shelf shows every badge once, with the day it was earned`() {
+        val done = workoutDays.take(5).toSet()
+        val shelf = Milestones.overview(plan, done, done, today = workoutDays[4])
+        assertEquals(Badge.entries.toSet(), shelf.map { it.badge }.toSet())
+        assertEquals(Badge.entries.size, shelf.size)
+        val byBadge = shelf.associateBy { it.badge }
+        assertEquals(workoutDays[0], byBadge.getValue(Badge.FirstWorkout).earnedOn)
+        assertEquals(workoutDays[2], byBadge.getValue(Badge.PerfectWeek).earnedOn) // 3rd workout finished week 1
+        assertEquals(workoutDays[4], byBadge.getValue(Badge.Workouts5).earnedOn)
+        assertFalse(byBadge.getValue(Badge.Workouts10).earned)
+        assertEquals(5, byBadge.getValue(Badge.Workouts10).progress)
+        assertEquals(10, byBadge.getValue(Badge.Workouts10).target)
+        assertEquals(6, byBadge.getValue(Badge.HalfPlan).target) // half of 12
+        assertEquals(12, byBadge.getValue(Badge.FullPlan).target)
+    }
+
+    @Test
+    fun `before any workout nothing is earned and progress is zero`() {
+        val shelf = Milestones.overview(plan, emptySet(), emptySet(), today = start)
+        assertTrue(shelf.none { it.earned })
+        assertTrue(shelf.all { it.progress == 0 && it.target > 0 })
+    }
+
+    @Test
+    fun `a future day's workout done early shows the day it was really done`() {
+        val done = workoutDays.take(5).toSet()
+        val realDay = workoutDays[3]
+        // The 5th workout (next plan day) was done early, on the same day as the 4th.
+        val shelf = Milestones.overview(plan, done, done, today = realDay, finishedOn = mapOf(workoutDays[4] to realDay))
+        assertEquals(realDay, shelf.first { it.badge == Badge.Workouts5 }.earnedOn)
+    }
 }

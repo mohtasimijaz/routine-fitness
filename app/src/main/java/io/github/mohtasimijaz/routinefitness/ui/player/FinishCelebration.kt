@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.provider.Settings
-import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -72,6 +71,8 @@ import io.github.mohtasimijaz.routinefitness.ui.icons.RfIcons
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.currentLocale
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.fullName
 import io.github.mohtasimijaz.routinefitness.ui.plan.labelRes
+import io.github.mohtasimijaz.routinefitness.ui.plan.lineRes
+import io.github.mohtasimijaz.routinefitness.ui.plan.titleRes
 import io.github.mohtasimijaz.routinefitness.ui.theme.RoutineFitnessTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -425,30 +426,4 @@ private suspend fun shareImage(context: Context, picture: Bitmap, text: String, 
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
     context.startActivity(Intent.createChooser(send, chooserTitle))
-}
-
-@StringRes
-private fun Badge.titleRes(): Int = when (this) {
-    Badge.FirstWorkout -> R.string.badge_first_title
-    Badge.Workouts5 -> R.string.badge_5_title
-    Badge.Workouts10 -> R.string.badge_10_title
-    Badge.Workouts25 -> R.string.badge_25_title
-    Badge.Workouts50 -> R.string.badge_50_title
-    Badge.Workouts100 -> R.string.badge_100_title
-    Badge.PerfectWeek -> R.string.badge_week_title
-    Badge.HalfPlan -> R.string.badge_half_title
-    Badge.FullPlan -> R.string.badge_full_title
-}
-
-@StringRes
-private fun Badge.lineRes(): Int = when (this) {
-    Badge.FirstWorkout -> R.string.badge_first_line
-    Badge.Workouts5 -> R.string.badge_5_line
-    Badge.Workouts10 -> R.string.badge_10_line
-    Badge.Workouts25 -> R.string.badge_25_line
-    Badge.Workouts50 -> R.string.badge_50_line
-    Badge.Workouts100 -> R.string.badge_100_line
-    Badge.PerfectWeek -> R.string.badge_week_line
-    Badge.HalfPlan -> R.string.badge_half_line
-    Badge.FullPlan -> R.string.badge_full_line
 }

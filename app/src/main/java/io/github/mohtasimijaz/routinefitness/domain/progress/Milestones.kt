@@ -52,7 +52,47 @@ data class Celebration(
     val nextBadge: Badge?,
 )
 
+/** One badge on the Progress shelf: earned (and when), or how far along it is. */
+data class BadgeStatus(val badge: Badge, val earnedOn: LocalDate?, val progress: Int, val target: Int) {
+    val earned: Boolean get() = earnedOn != null
+}
+
 object Milestones {
+
+    /**
+     * Every badge in shelf order (easiest first), with the day it was earned or the progress so far.
+     * Earned days are found by replaying the finished workouts in the order they were finished.
+     * @param finishedOn for each plan day, the day its workout was actually finished (a future day's
+     *   workout can be done early from the Plan tab); missing days use the plan day itself.
+     */
+    fun overview(
+        plan: FitnessPlan,
+        allDays: Set<LocalDate>,
+        planDays: Set<LocalDate>,
+        today: LocalDate,
+        finishedOn: Map<LocalDate, LocalDate> = emptyMap(),
+    ): List<BadgeStatus> {
+        val earnedOn = mutableMapOf<Badge, LocalDate>()
+        val allSoFar = mutableSetOf<LocalDate>()
+        val planSoFar = mutableSetOf<LocalDate>()
+        (allDays + planDays).sortedWith(compareBy({ finishedOn[it] ?: it }, { it })).forEach { day ->
+            if (day in allDays) allSoFar += day
+            if (day in planDays) planSoFar += day
+            earned(plan, allSoFar, planSoFar).forEach { earnedOn.putIfAbsent(it, finishedOn[day] ?: day) }
+        }
+        val workoutDays = plan.days.filter { it.workout != null }
+        val planDone = workoutDays.count { it.date in planDays }
+        val week = plan.week(plan.currentWeek(today)).filter { it.workout != null }
+        return RANK.map { badge ->
+            val (progress, target) = when (badge) {
+                Badge.PerfectWeek -> week.count { it.date in planDays } to week.size
+                Badge.HalfPlan -> planDone to (workoutDays.size + 1) / 2
+                Badge.FullPlan -> planDone to workoutDays.size
+                else -> allDays.size to (badge.workouts ?: 1)
+            }
+            BadgeStatus(badge, earnedOn[badge], progress.coerceAtMost(target), target)
+        }
+    }
 
     /**
      * @param allDays days with a finished workout, any plan (for the count badges).
@@ -118,8 +158,8 @@ object Milestones {
         )
     }
 
-    /** Which badge to show first when one workout earns several (rarest first). */
-    private val RANK = listOf(
+    /** Easiest to hardest: the shelf order, and (reversed) which badge to show first when one workout earns several. */
+    val RANK = listOf(
         Badge.FirstWorkout, Badge.Workouts5, Badge.PerfectWeek, Badge.Workouts10, Badge.HalfPlan,
         Badge.Workouts25, Badge.Workouts50, Badge.FullPlan, Badge.Workouts100,
     )

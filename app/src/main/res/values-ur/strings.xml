@@ -20,7 +20,6 @@
 
     <!-- Progress -->
     <string name="progress_title">پیش رفت</string>
-    <string name="progress_empty_title">ابھی دکھانے کو کچھ نہیں</string>
     <string name="progress_empty_body">اپنی پہلی ورزش مکمل کریں، پھر آپ کا تسلسل، کل وقت اور پلان کی پیش رفت یہاں نظر آئے گی۔</string>
 
     <!-- Settings -->
@@ -544,4 +543,18 @@
     <string name="weight_msg_healthy_away">شروع سے اب تک %1$s کم۔ آپ کا پلان آہستہ آہستہ صحت مند وزن تک پہنچنے کے لیے ہے، اس لیے اپنے سب کھانے اور اسنیکس پورے کھانے کی کوشش کریں۔</string>
     <string name="calorie_check_below_healthy">آپ کا تازہ ترین باڈی ماس انڈیکس %1$s ہے، جو بالغوں کی صحت مند حد (18.5 سے) سے کم ہے، اس لیے ایپ آپ کی کیلوریز مزید کم نہیں کرے گی۔ براہِ کرم سیٹنگز میں “اپنے جوابات بدلیں” سے اپنا ہدف “فٹ رہنا” کر دیں۔ اگر وزن بغیر کوشش کے کم ہوتا رہے تو ڈاکٹر سے ملیں۔</string>
     <string name="goal_stay_fit_desc_underweight">آہستہ آہستہ صحت مند وزن تک پہنچیں اور توانا محسوس کریں۔</string>
+
+    <!-- پیش رفت: بیج -->
+    <string name="progress_badges">بیج</string>
+    <string name="progress_badges_count">%2$d میں سے %1$d</string>
+    <string name="badge_cd_earned">%1$s، %2$s کو ملا</string>
+    <string name="badge_cd_locked">%1$s، ابھی نہیں ملا، %3$d میں سے %2$d</string>
+    <string name="badge_earned_on">%1$s کو ملا</string>
+    <string name="badge_so_far">اب تک: %2$d میں سے %1$d</string>
+    <string name="badge_week_so_far">اس ہفتے اب تک: %2$d میں سے %1$d</string>
+    <string name="badge_first_how">اپنی پہلی ورزش مکمل کریں۔</string>
+    <string name="badge_count_how">کل %d ورزشیں مکمل کریں۔</string>
+    <string name="badge_week_how">اپنے پلان کے کسی ایک ہفتے کی ہر طے شدہ ورزش مکمل کریں۔</string>
+    <string name="badge_half_how">اپنے پلان کی آدھی ورزشیں (%d) مکمل کریں۔</string>
+    <string name="badge_full_how">اپنے پلان کی ہر ورزش (%d) مکمل کریں۔</string>
 </resources>
