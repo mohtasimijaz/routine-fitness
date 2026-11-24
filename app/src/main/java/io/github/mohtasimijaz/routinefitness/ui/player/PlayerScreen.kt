@@ -57,6 +57,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.mohtasimijaz.routinefitness.R
+import io.github.mohtasimijaz.routinefitness.data.log.WorkoutSession
 import io.github.mohtasimijaz.routinefitness.data.library.Measure
 import io.github.mohtasimijaz.routinefitness.data.log.WorkoutLogDao
 import io.github.mohtasimijaz.routinefitness.data.profile.Units
@@ -94,6 +95,8 @@ fun PlayerScreen(
     onToggleSound: () -> Unit,
     onOpenExercise: (String) -> Unit,
     onExit: () -> Unit,
+    /** Every saved workout, for the badges and streak on the finish screen. */
+    sessions: List<WorkoutSession> = emptyList(),
 ) {
     val workout = plan?.day(date)?.workout
     if (workout == null) {
@@ -156,7 +159,7 @@ fun PlayerScreen(
     ) {
         when {
             state == null -> PlanLoading()
-            finished -> FinishView(active, onDone = leave)
+            finished && plan != null -> FinishCelebration(active, plan, sessions, onDone = leave)
             else -> PlayerView(
                 active = active,
                 state = state,
@@ -719,69 +722,6 @@ private fun BigClock(ms: Long) {
 }
 
 // ------------------------------------------------------------ Finish
-
-@Composable
-private fun FinishView(active: ActiveWorkout, onDone: () -> Unit) {
-    val colors = RoutineFitnessTheme.colors
-    val state = active.state ?: return
-    val minutes = (((active.finishedAtMs ?: System.currentTimeMillis()) - active.startedAtMs) / 60_000).coerceAtLeast(1)
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = ScreenHorizontalPadding)
-            .padding(top = 48.dp, bottom = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Spacer(Modifier.weight(1f))
-        Box(
-            modifier = Modifier
-                .size(88.dp)
-                .background(colors.primary, CircleShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(imageVector = RfIcons.Check, contentDescription = null, tint = colors.onPrimary, modifier = Modifier.size(46.dp))
-        }
-        Text(
-            text = stringResource(R.string.finish_title),
-            style = MaterialTheme.typography.headlineMedium,
-            color = colors.ink,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.semantics { heading() },
-        )
-        Text(
-            text = stringResource(R.string.finish_body),
-            style = MaterialTheme.typography.bodyMedium,
-            color = colors.inkSecondary,
-            textAlign = TextAlign.Center,
-        )
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(top = 8.dp)) {
-            FinishStat(value = stringResource(R.string.amount_minutes, minutes.toInt()), label = stringResource(R.string.finish_time), Modifier.weight(1f))
-            FinishStat(
-                value = "${active.rules.doneSets(state)}/${active.rules.totalSets}",
-                label = stringResource(R.string.finish_sets),
-                modifier = Modifier.weight(1f),
-            )
-        }
-        Spacer(Modifier.weight(1f))
-        RfPrimaryButton(text = stringResource(R.string.action_back_today), onClick = onDone, trailingIcon = RfIcons.ArrowForward)
-    }
-}
-
-@Composable
-private fun FinishStat(value: String, label: String, modifier: Modifier = Modifier) {
-    val colors = RoutineFitnessTheme.colors
-    Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(20.dp))
-            .background(colors.surface)
-            .padding(vertical = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(text = value, style = EnglishTypography.headlineSmall, color = colors.primaryInk)
-        Text(text = label, style = MaterialTheme.typography.labelMedium, color = colors.inkSecondary)
-    }
-}
 
 // ------------------------------------------------------------ Helpers
 

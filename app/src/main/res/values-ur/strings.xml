@@ -326,9 +326,6 @@
     <string name="player_keep_going">جاری رکھیں</string>
     <string name="player_weight_tip">کتنا وزن: ایسا وزن (یا بینڈ) چنیں جس سے آپ ہر ریپ درست طریقے سے کر سکیں، اور آخری 1–2 ریپ مشکل لگیں۔ اگر سارے سیٹ آسان لگیں تو اگلی بار تھوڑا زیادہ وزن لیں۔</string>
     <string name="finish_title">ورزش مکمل!</string>
-    <string name="finish_body">شاباش۔ ہر مکمل سیٹ محفوظ ہو گیا ہے۔</string>
-    <string name="finish_time">وقت</string>
-    <string name="finish_sets">سیٹس</string>
     <string name="action_back_today">\"آج\" پر واپس</string>
     <string name="cd_end_workout">ورزش ختم کریں</string>
     <string name="cd_sound_on">آواز آن</string>
@@ -493,4 +490,47 @@
     <string name="meal_tick_label">کھا لیا: %1$s</string>
     <string name="action_exercises">ورزشیں</string>
     <string name="ring_cd_workout_finished">ورزش: مکمل</string>
+
+    <!-- اختتام: جشن، بیج، شیئر -->
+    <string name="finish_summary">%1$s · %2$d منٹ · %4$d میں سے %3$d سیٹس</string>
+    <string name="finish_last_workout">یہ آپ کے پلان کی آخری ورزش تھی۔</string>
+    <string name="finish_nothing_title">ورزش ختم</string>
+    <string name="finish_nothing_body">کوئی سیٹ مکمل نہیں ہوا، اس لیے کچھ محفوظ نہیں ہوا۔ آپ \"آج\" سے دوبارہ شروع کر سکتے ہیں۔</string>
+    <string name="streak_started">سلسلہ شروع ہو گیا</string>
+    <plurals name="streak_in_a_row">
+        <item quantity="one">لگاتار %d ورزش</item>
+        <item quantity="other">لگاتار %d ورزشیں</item>
+    </plurals>
+    <plurals name="streak_best">
+        <item quantity="one">لگاتار %d ورزش · اب تک کا بہترین</item>
+        <item quantity="other">لگاتار %d ورزشیں · اب تک کا بہترین</item>
+    </plurals>
+    <string name="badge_new">نیا بیج</string>
+    <string name="badge_also">یہ بھی ملا: %1$s</string>
+    <string name="badge_next">اگلا بیج: %1$s</string>
+    <string name="badge_progress">%2$d میں سے %1$d</string>
+    <string name="badge_first_title">پہلی ورزش</string>
+    <string name="badge_first_line">پہلی ورزش سب سے مشکل ہوتی ہے۔ شاباش۔</string>
+    <string name="badge_5_title">5 ورزشیں</string>
+    <string name="badge_5_line">عادت بننا شروع ہو گئی ہے۔</string>
+    <string name="badge_10_title">10 ورزشیں</string>
+    <string name="badge_10_line">دہرے ہندسے۔ اسی طرح آتے رہیں۔</string>
+    <string name="badge_25_title">25 ورزشیں</string>
+    <string name="badge_25_line">پچیس سیشن۔ سچی لگن۔</string>
+    <string name="badge_50_title">50 ورزشیں</string>
+    <string name="badge_50_line">پچاس سیشن۔ مستقل مزاجی رنگ لاتی ہے۔</string>
+    <string name="badge_100_title">100 ورزشیں</string>
+    <string name="badge_100_line">سو ورزشیں۔ کمال کر دیا۔</string>
+    <string name="badge_week_title">مکمل ہفتہ</string>
+    <string name="badge_week_line">ایک ہفتے کی ہر طے شدہ ورزش مکمل۔</string>
+    <string name="badge_half_title">آدھا سفر طے</string>
+    <string name="badge_half_line">آپ کے پلان کی آدھی ورزشیں مکمل ہو گئیں۔</string>
+    <string name="badge_full_title">پلان مکمل</string>
+    <string name="badge_full_line">آپ کے پلان کی ہر ورزش مکمل۔ زبردست کام۔</string>
+    <string name="action_share">شیئر کریں</string>
+    <string name="share_chooser_title">اپنی ورزش شیئر کریں</string>
+    <plurals name="share_text">
+        <item quantity="one">میں نے ابھی Routine Fitness کے ساتھ %1$s مکمل کی۔ اب تک %2$d ورزش ہو چکی ہے!</item>
+        <item quantity="other">میں نے ابھی Routine Fitness کے ساتھ %1$s مکمل کی۔ اب تک %2$d ورزشیں ہو چکی ہیں!</item>
+    </plurals>
 </resources>

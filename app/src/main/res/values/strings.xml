@@ -330,9 +330,6 @@
     <string name="player_keep_going">Keep going</string>
     <string name="player_weight_tip">How heavy: pick a weight (or band) that lets you do every rep with good form, where the last 1–2 reps feel hard. If all sets feel easy, go a little heavier next time.</string>
     <string name="finish_title">Workout complete!</string>
-    <string name="finish_body">Great work. Every finished set is saved.</string>
-    <string name="finish_time">Time</string>
-    <string name="finish_sets">Sets</string>
     <string name="action_back_today">Back to Today</string>
     <string name="cd_end_workout">End workout</string>
     <string name="cd_sound_on">Sound on</string>
@@ -497,4 +494,47 @@
     <string name="meal_tick_label">Eaten: %1$s</string>
     <string name="action_exercises">Exercises</string>
     <string name="ring_cd_workout_finished">Workout: finished</string>
+
+    <!-- Finish screen: celebration, badges, share -->
+    <string name="finish_summary">%1$s · %2$d min · %3$d of %4$d sets</string>
+    <string name="finish_last_workout">That was the last workout of your plan.</string>
+    <string name="finish_nothing_title">Workout ended</string>
+    <string name="finish_nothing_body">No sets were finished, so nothing was saved. You can start again from Today.</string>
+    <string name="streak_started">Streak started</string>
+    <plurals name="streak_in_a_row">
+        <item quantity="one">%d workout in a row</item>
+        <item quantity="other">%d workouts in a row</item>
+    </plurals>
+    <plurals name="streak_best">
+        <item quantity="one">%d workout in a row · your best yet</item>
+        <item quantity="other">%d workouts in a row · your best yet</item>
+    </plurals>
+    <string name="badge_new">New badge</string>
+    <string name="badge_also">Also earned: %1$s</string>
+    <string name="badge_next">Next badge: %1$s</string>
+    <string name="badge_progress">%1$d of %2$d</string>
+    <string name="badge_first_title">First workout</string>
+    <string name="badge_first_line">The first one is the hardest. Well done.</string>
+    <string name="badge_5_title">5 workouts</string>
+    <string name="badge_5_line">A habit is starting to form.</string>
+    <string name="badge_10_title">10 workouts</string>
+    <string name="badge_10_line">Double digits. Keep showing up.</string>
+    <string name="badge_25_title">25 workouts</string>
+    <string name="badge_25_line">Twenty-five sessions. Real commitment.</string>
+    <string name="badge_50_title">50 workouts</string>
+    <string name="badge_50_line">Fifty sessions. Consistency pays off.</string>
+    <string name="badge_100_title">100 workouts</string>
+    <string name="badge_100_line">A hundred workouts. Outstanding.</string>
+    <string name="badge_week_title">Perfect week</string>
+    <string name="badge_week_line">Every planned workout of a week, done.</string>
+    <string name="badge_half_title">Halfway there</string>
+    <string name="badge_half_line">Half of your plan\'s workouts are done.</string>
+    <string name="badge_full_title">Plan complete</string>
+    <string name="badge_full_line">Every workout of your plan, done. Amazing work.</string>
+    <string name="action_share">Share</string>
+    <string name="share_chooser_title">Share your workout</string>
+    <plurals name="share_text">
+        <item quantity="one">I just finished %1$s with Routine Fitness. %2$d workout done so far!</item>
+        <item quantity="other">I just finished %1$s with Routine Fitness. %2$d workouts done so far!</item>
+    </plurals>
 </resources>

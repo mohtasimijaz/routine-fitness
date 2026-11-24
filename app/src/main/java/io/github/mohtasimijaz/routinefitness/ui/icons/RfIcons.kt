@@ -170,6 +170,19 @@ object RfIcons {
         )
     }
 
+    /** Badge: a medal with two ribbons. */
+    val Award: ImageVector by lazy {
+        strokeIcon("Award", "M12 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12z", "M8.6 13.9 7.2 21l4.8-2.6 4.8 2.6-1.4-7.1")
+    }
+
+    val Share: ImageVector by lazy {
+        strokeIcon(
+            "Share",
+            "M18 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM6 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM18 15.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z",
+            "M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1",
+        )
+    }
+
     val Clock: ImageVector by lazy {
         strokeIcon("Clock", "M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17z", "M12 7.5V12l3 2")
     }

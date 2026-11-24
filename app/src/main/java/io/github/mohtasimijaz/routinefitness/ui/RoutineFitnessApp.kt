@@ -375,6 +375,7 @@ fun RoutineFitnessApp(
                     soundOn = settings.workoutSound,
                     onToggleSound = { onWorkoutSoundChange(!settings.workoutSound) },
                     onOpenExercise = { id -> navController.navigate(Routes.exercise(id)) },
+                    sessions = sessions,
                     onExit = {
                         // Back to Today, whichever screen the workout was started from.
                         navController.navigate(Routes.TODAY) {
