@@ -112,6 +112,18 @@ data class OnboardingDraft(
     val showsMaintenanceTip: Boolean
         get() = goal == Goal.BuildMuscle && (bodyMassIndex ?: 0.0) >= NutritionCalculator.MAINTENANCE_TIP_BMI
 
+    /** Body Mass Index under 18.5 (WHO): "Lose weight" isn't offered, and the plan adds calories (NHS). */
+    val isUnderweight: Boolean
+        get() = (bodyMassIndex ?: Double.MAX_VALUE) < NutritionCalculator.UNDERWEIGHT_BELOW_BMI
+
+    /** The goals this person can choose: no "Lose weight" when underweight. */
+    val allowedGoals: List<Goal>
+        get() = Goal.entries.filter { it != Goal.LoseWeight || !isUnderweight }
+
+    /** "Stay fit" with a Body Mass Index of 25 or more: a friendly note that "Lose weight" is also there. */
+    val showsOverweightStayFitTip: Boolean
+        get() = goal == Goal.StayFit && (bodyMassIndex ?: 0.0) >= NutritionCalculator.OVERWEIGHT_FROM_BMI
+
     // ---- Field errors: only shown once something has been typed ----
 
     val ageError: Boolean get() = ageText.isNotBlank() && ageYears == null
@@ -129,7 +141,7 @@ data class OnboardingDraft(
     fun isComplete(page: OnboardingPage): Boolean = when (page) {
         OnboardingPage.Welcome, OnboardingPage.Language, OnboardingPage.Name -> true
         OnboardingPage.Body -> sex != null && ageYears != null && heightCm != null && weightKg != null
-        OnboardingPage.Goal -> goal != null
+        OnboardingPage.Goal -> goal != null && goal in allowedGoals
         OnboardingPage.Level -> level != null
         OnboardingPage.Place -> place != null
         OnboardingPage.Days -> trainingDays.size in ProfileLimits.TRAINING_DAYS

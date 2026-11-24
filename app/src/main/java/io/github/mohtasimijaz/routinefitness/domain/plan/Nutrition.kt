@@ -60,6 +60,26 @@ object NutritionCalculator {
     /** From a Body Mass Index of 30, "Build muscle" offers to keep calories at what the body uses. */
     const val MAINTENANCE_TIP_BMI = 30.0
 
+    /** WHO: under 18.5 is underweight. */
+    const val UNDERWEIGHT_BELOW_BMI = 18.5
+
+    /** WHO: 25 and over is above the healthy range (overweight); 30 and over is obesity. */
+    const val OVERWEIGHT_FROM_BMI = 25.0
+    const val OBESITY_FROM_BMI = 30.0
+
+    /**
+     * NHS "Healthy ways to gain weight": underweight adults could add around 300 to 500 extra
+     * calories a day and gain gradually. The app uses the middle, 400.
+     */
+    const val UNDERWEIGHT_EXTRA_KCAL = 400
+
+    /** 2013 AHA/ACC/TOS guideline: a 500–750 kcal/day deficit. The 20% cut never goes past 750. */
+    const val MAX_DEFICIT_KCAL = 750
+
+    fun isUnderweight(weightKg: Double, heightCm: Double): Boolean = bodyMassIndex(weightKg, heightCm) < UNDERWEIGHT_BELOW_BMI
+
+    fun isUnderweight(profile: UserProfile): Boolean = isUnderweight(profile.weightKg, profile.heightCm)
+
     /** The goal factor for this person: "Build muscle" at maintenance uses no extra calories. */
     fun goalFactor(profile: UserProfile): Double =
         if (profile.goal == Goal.BuildMuscle && profile.buildMuscleAtMaintenance) 1.00 else goalFactor(profile.goal)
@@ -95,7 +115,7 @@ object NutritionCalculator {
         val bmr = bmr(profile.sex, profile.weightKg, profile.heightCm, profile.ageYears)
         val maintenance = bmr * activityFactor(profile.trainingDays.size)
         // calorieAdjustmentKcal: small changes the user accepted after weight check-ins (CalorieCheck).
-        val kcal = max(floorKcal(profile.sex), roundToNearest50(maintenance * goalFactor(profile)) + profile.calorieAdjustmentKcal)
+        val kcal = max(floorKcal(profile.sex), roundToNearest50(goalKcal(profile, maintenance)) + profile.calorieAdjustmentKcal)
 
         val proteinByWeight = proteinPerKg(profile.goal) * proteinWeightKg(profile.weightKg, profile.heightCm)
         // Only matters for small, low-calorie targets: protein stays within 35% of calories.
@@ -111,6 +131,19 @@ object NutritionCalculator {
             carbsG = carbsG,
             fatG = fatG,
         )
+    }
+
+    /**
+     * Calories for the goal, before rounding:
+     *  - underweight (any goal; "Lose weight" isn't offered to them): at least 400 kcal over
+     *    maintenance, so weight goes up gradually (NHS). Build muscle keeps its 10% if that is more.
+     *  - lose weight: 20% under maintenance, but never more than 750 kcal under (AHA/ACC/TOS 2013).
+     *  - otherwise: maintenance × the goal factor.
+     */
+    fun goalKcal(profile: UserProfile, maintenance: Double): Double = when {
+        isUnderweight(profile) -> max(maintenance + UNDERWEIGHT_EXTRA_KCAL, if (profile.goal == Goal.BuildMuscle) maintenance * goalFactor(Goal.BuildMuscle) else 0.0)
+        profile.goal == Goal.LoseWeight -> max(maintenance * goalFactor(Goal.LoseWeight), maintenance - MAX_DEFICIT_KCAL)
+        else -> maintenance * goalFactor(profile)
     }
 
     /** The lowest daily target the app ever sets (2013 AHA/ACC/TOS guideline: 1,500 men, 1,200 women). */

@@ -126,6 +126,14 @@ private val DayType.focus: BodyFocus
     }
 
 /**
+ * Jumping moves: both feet leave the floor, so each landing loads the knees, hips and ankles.
+ * Left out for people with a Body Mass Index of 30 or more. NIDDK ("Staying Active at Any Size"):
+ * walking and water workouts are less likely to cause injuries; build up slowly. The plan keeps
+ * strength work, walking, the bike and other low-impact moves.
+ */
+internal val HIGH_IMPACT_IDS = setOf("jumping_jacks", "high_knees", "burpee", "skipping_rope", "jump_squat")
+
+/**
  * Picks the exercises and amounts for every training day.
  * Exercises stay the same for a 4-week block; about half change after each block.
  */
@@ -143,8 +151,11 @@ internal class WorkoutPlanner(private val profile: UserProfile, private val seed
         TrainingPlace.Both -> if (trainingIndex % 2 == 0) Venue.Gym else Venue.Home
     }
 
+    /** At a Body Mass Index of 30 or more, jumping moves are left out to spare the joints. */
+    private val lowImpactOnly = NutritionCalculator.bodyMassIndex(profile.weightKg, profile.heightCm) >= NutritionCalculator.OBESITY_FROM_BMI
+
     private fun available(venue: Venue): List<Exercise> = ExerciseLibrary.all.filter {
-        it.suits(profile.level) && it.isAvailable(venue, profile.equipment)
+        it.suits(profile.level) && it.isAvailable(venue, profile.equipment) && !(lowImpactOnly && it.id in HIGH_IMPACT_IDS)
     }
 
     fun workout(trainingIndex: Int, week: Int): Workout {

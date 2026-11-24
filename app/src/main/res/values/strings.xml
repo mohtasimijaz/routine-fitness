@@ -537,4 +537,15 @@
         <item quantity="one">I just finished %1$s with Routine Fitness. %2$d workout done so far!</item>
         <item quantity="other">I just finished %1$s with Routine Fitness. %2$d workouts done so far!</item>
     </plurals>
+
+    <!-- Underweight and overweight safety (goal page, weight messages, calorie check) -->
+    <string name="goal_underweight_title">Your weight is below the healthy range</string>
+    <string name="goal_underweight_body">Your Body Mass Index is %1$s, and the healthy range for adults starts at 18.5, so “Lose weight” isn\'t offered. Whichever goal you choose, your plan adds about %2$d extra kcal a day so you gain weight slowly (NHS advice). If you lost weight without trying, please see a doctor.</string>
+    <string name="goal_overweight_title">Tip: “Lose weight” is also an option</string>
+    <string name="goal_overweight_body">Your Body Mass Index is %1$s, above the healthy range of 18.5 to 24.9. “Stay fit” keeps your weight about the same. If you\'d like to reach a healthier weight, “Lose weight” may suit you better.</string>
+    <string name="goal_overweight_use">Choose Lose weight</string>
+    <string name="weight_msg_healthy_towards">Up %1$s since you started. You\'re heading towards a healthy weight.</string>
+    <string name="weight_msg_healthy_away">Down %1$s since you started. Your plan aims to gain slowly towards a healthy weight, so try to eat all your meals and snacks.</string>
+    <string name="calorie_check_below_healthy">Your latest Body Mass Index is %1$s, below the healthy range for adults (from 18.5), so the app won\'t lower your calories. Please change your goal to “Stay fit” in Settings, Change your answers. If you keep losing weight without trying, see a doctor.</string>
+    <string name="goal_stay_fit_desc_underweight">Gain slowly to a healthy weight and feel energetic.</string>
 </resources>

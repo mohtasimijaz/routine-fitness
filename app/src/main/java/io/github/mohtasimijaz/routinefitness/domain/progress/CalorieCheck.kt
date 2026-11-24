@@ -13,9 +13,14 @@ import kotlin.math.roundToInt
  * about 10% off for one person (Frankenfield et al. 2005).
  *
  * Aims, as a share of body weight per week:
- *  - lose weight: lose 0.5–1% (Helms, Aragon & Fitschen 2014, to keep muscle),
+ *  - lose weight: lose 0.5–1% (Helms, Aragon & Fitschen 2014, to keep muscle), but never more
+ *    than 0.5–1 kg a week (NICE PH53: no more than 0.5–1 kg a week), which matters for big people,
  *  - build muscle: gain 0.25–0.5% (Iraki et al. 2019, to limit fat gain),
- *  - stay fit: stay within ±0.25%.
+ *  - stay fit: stay within ±0.25%,
+ *  - while underweight (Body Mass Index under 18.5), stay fit and build muscle: gain 0.25–0.5 kg
+ *    a week (what the NHS's 300–500 extra kcal a day gives, at ~7,700 kcal per kg).
+ * Someone on "Lose weight" whose weight drops below the healthy range is told so, and the
+ * check never lowers their calories again.
  *
  * Needs at least 3 weigh-ins over 14+ days. The first week of a plan is skipped (water and
  * food-volume changes), and after any change the next check starts again from that day.
@@ -38,17 +43,36 @@ object CalorieCheck {
     /** It should go lower, but the target is already at the safe limit: walk more instead of eating less. */
     data class AtSafeLimit(val weeklyPercent: Double, val aim: ClosedFloatingPointRange<Double>) : Result
 
+    /** Losing weight, and the latest weigh-in is below the healthy range: stop cutting, switch to Stay fit. */
+    data class BelowHealthyRange(val bodyMassIndex: Double) : Result
+
     fun aim(goal: Goal): ClosedFloatingPointRange<Double> = when (goal) {
         Goal.LoseWeight -> -1.0..-0.5
         Goal.BuildMuscle -> 0.25..0.5
         Goal.StayFit -> -0.25..0.25
     }
 
-    /** "Build muscle" at maintenance aims for a steady weight (muscle up, some fat down), like "Stay fit". */
-    fun aim(profile: UserProfile): ClosedFloatingPointRange<Double> =
-        if (profile.goal == Goal.BuildMuscle && profile.buildMuscleAtMaintenance) aim(Goal.StayFit) else aim(profile.goal)
+    /**
+     * The aim for this person at [currentKg] (their latest weight):
+     * "Build muscle" at maintenance aims for a steady weight (muscle up, some fat down), like "Stay fit".
+     */
+    fun aim(profile: UserProfile, currentKg: Double = profile.weightKg): ClosedFloatingPointRange<Double> {
+        fun kgAsPercent(kg: Double) = kg / currentKg * 100
+        return when {
+            profile.goal != Goal.LoseWeight && NutritionCalculator.isUnderweight(currentKg, profile.heightCm) ->
+                kgAsPercent(UNDERWEIGHT_GAIN_KG.start)..kgAsPercent(UNDERWEIGHT_GAIN_KG.endInclusive)
+            profile.goal == Goal.LoseWeight ->
+                -minOf(-aim(Goal.LoseWeight).start, kgAsPercent(MAX_LOSS_KG.endInclusive))..-minOf(-aim(Goal.LoseWeight).endInclusive, kgAsPercent(MAX_LOSS_KG.start))
+            profile.goal == Goal.BuildMuscle && profile.buildMuscleAtMaintenance -> aim(Goal.StayFit)
+            else -> aim(profile.goal)
+        }
+    }
 
     fun evaluate(profile: UserProfile, entries: List<WeightEntry>, today: LocalDate): Result {
+        val latest = entries.filter { it.epochDay <= today.toEpochDay() }.maxByOrNull { it.epochDay }
+        if (profile.goal == Goal.LoseWeight && latest != null && NutritionCalculator.isUnderweight(latest.weightKg, profile.heightCm)) {
+            return BelowHealthyRange(NutritionCalculator.bodyMassIndex(latest.weightKg, profile.heightCm))
+        }
         val from = maxOf(
             profile.calorieCheckFrom ?: profile.startDate.plusDays(SKIP_FIRST_DAYS),
             today.minusDays(WINDOW_DAYS),
@@ -67,7 +91,7 @@ object CalorieCheck {
         val slopeKgPerDay = points.sumOf { (it.first - meanX) * (it.second - meanY) } /
             points.sumOf { (it.first - meanX) * (it.first - meanX) }
         val weeklyPercent = slopeKgPerDay * 7 / meanY * 100
-        val aim = aim(profile)
+        val aim = aim(profile, meanY)
         if (weeklyPercent in aim) return OnTrack(weeklyPercent, aim)
 
         val middle = (aim.start + aim.endInclusive) / 2
@@ -115,4 +139,10 @@ object CalorieCheck {
     private const val MIN_STEP = 100
     private const val MAX_STEP = 200
     const val MAX_TOTAL_ADJUSTMENT = 500
+
+    /** Gain per week while underweight (NHS: 300–500 extra kcal a day ≈ 0.27–0.45 kg a week). */
+    private val UNDERWEIGHT_GAIN_KG = 0.25..0.5
+
+    /** NICE PH53: lose no more than 0.5–1 kg a week. */
+    private val MAX_LOSS_KG = 0.5..1.0
 }

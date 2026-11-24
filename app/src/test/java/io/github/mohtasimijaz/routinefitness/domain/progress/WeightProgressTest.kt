@@ -85,8 +85,8 @@ class WeightProgressTest {
     fun the_aim_follows_the_goal() {
         assertEquals(Aim.Lose, WeightProgress.aim(profile(Goal.LoseWeight)))
         assertEquals(Aim.Gain, WeightProgress.aim(profile(Goal.BuildMuscle)))
-        assertEquals(Aim.Steady, WeightProgress.aim(profile(Goal.StayFit)))
-        assertEquals(Aim.Steady, WeightProgress.aim(profile(Goal.BuildMuscle, atMaintenance = true)))
+        assertEquals(Aim.Steady, WeightProgress.aim(profile(Goal.StayFit, weightKg = 60.0)))
+        assertEquals(Aim.Steady, WeightProgress.aim(profile(Goal.BuildMuscle, weightKg = 60.0, atMaintenance = true)))
     }
 
     @Test

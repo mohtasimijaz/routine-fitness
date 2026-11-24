@@ -166,18 +166,20 @@ private fun WeightChange(progress: WeightProgress, profile: UserProfile, unit: W
         return
     }
     val aim = WeightProgress.aim(profile)
+    // Underweight at the start: the plan helps them gain towards a healthy weight (not only muscle).
+    val underweight = NutritionCalculator.isUnderweight(profile)
     val direction = WeightProgress.direction(aim, change)
     val amount = weightText(kotlin.math.abs(change), unit)
     val message = when (direction) {
         WeightProgress.Direction.Same -> stringResource(R.string.weight_msg_same)
         WeightProgress.Direction.TowardsGoal -> when (aim) {
             WeightProgress.Aim.Lose -> stringResource(R.string.weight_msg_lose_towards, amount)
-            WeightProgress.Aim.Gain -> stringResource(R.string.weight_msg_gain_towards, amount)
+            WeightProgress.Aim.Gain -> stringResource(if (underweight) R.string.weight_msg_healthy_towards else R.string.weight_msg_gain_towards, amount)
             WeightProgress.Aim.Steady -> stringResource(R.string.weight_msg_steady_towards)
         }
         WeightProgress.Direction.AwayFromGoal -> when (aim) {
             WeightProgress.Aim.Lose -> stringResource(R.string.weight_msg_lose_away, amount)
-            WeightProgress.Aim.Gain -> stringResource(R.string.weight_msg_gain_away, amount)
+            WeightProgress.Aim.Gain -> stringResource(if (underweight) R.string.weight_msg_healthy_away else R.string.weight_msg_gain_away, amount)
             WeightProgress.Aim.Steady -> stringResource(R.string.weight_msg_steady_away)
         }
     }

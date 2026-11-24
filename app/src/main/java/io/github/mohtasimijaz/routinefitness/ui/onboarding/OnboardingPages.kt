@@ -1,5 +1,7 @@
 package io.github.mohtasimijaz.routinefitness.ui.onboarding
 
+import io.github.mohtasimijaz.routinefitness.domain.plan.NutritionCalculator
+import java.util.Locale
 import io.github.mohtasimijaz.routinefitness.i18n.keepLeftToRight
 import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedVisibility
@@ -582,11 +584,26 @@ private fun <T> LabelWithUnits(
 @Composable
 private fun GoalPage(draft: OnboardingDraft, onDraftChange: (OnboardingDraft) -> Unit) {
     QuestionPage(title = stringResource(R.string.goal_title), subtitle = stringResource(R.string.goal_body)) {
+        // Underweight (Body Mass Index under 18.5): explain first why "Lose weight" isn't there.
+        if (draft.isUnderweight) {
+            TipBox(
+                icon = RfIcons.Heart,
+                title = stringResource(R.string.goal_underweight_title),
+                body = stringResource(
+                    R.string.goal_underweight_body,
+                    String.format(Locale.US, "%.1f", draft.bodyMassIndex ?: 0.0),
+                    NutritionCalculator.UNDERWEIGHT_EXTRA_KCAL,
+                ),
+            )
+        }
         ChoiceList {
-            Goal.entries.forEach { goal ->
+            draft.allowedGoals.forEach { goal ->
                 ChoiceCard(
                     title = stringResource(goal.labelRes()),
-                    description = stringResource(goal.descriptionRes()),
+                    // Underweight: "Stay fit" also gains slowly (the plan adds calories), so say so.
+                    description = stringResource(
+                        if (goal == Goal.StayFit && draft.isUnderweight) R.string.goal_stay_fit_desc_underweight else goal.descriptionRes(),
+                    ),
                     icon = when (goal) {
                         Goal.LoseWeight -> RfIcons.TrendDown
                         Goal.BuildMuscle -> RfIcons.Workout
@@ -596,6 +613,16 @@ private fun GoalPage(draft: OnboardingDraft, onDraftChange: (OnboardingDraft) ->
                     onClick = { onDraftChange(draft.copy(goal = goal)) },
                 )
             }
+        }
+        // Stay fit with a Body Mass Index of 25 or more: "Lose weight" may suit them better (their choice).
+        if (draft.showsOverweightStayFitTip) {
+            TipBox(
+                icon = RfIcons.TrendDown,
+                title = stringResource(R.string.goal_overweight_title),
+                body = stringResource(R.string.goal_overweight_body, String.format(Locale.US, "%.1f", draft.bodyMassIndex ?: 0.0)),
+                actionLabel = stringResource(R.string.goal_overweight_use),
+                onAction = { onDraftChange(draft.copy(goal = Goal.LoseWeight)) },
+            )
         }
         // Build muscle with a Body Mass Index of 30 or more: suggest no extra calories, in friendly words.
         if (draft.showsMaintenanceTip) {

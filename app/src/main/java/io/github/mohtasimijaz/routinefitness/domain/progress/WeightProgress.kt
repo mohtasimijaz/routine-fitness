@@ -3,6 +3,7 @@ package io.github.mohtasimijaz.routinefitness.domain.progress
 import io.github.mohtasimijaz.routinefitness.data.log.WeightEntry
 import io.github.mohtasimijaz.routinefitness.data.profile.Goal
 import io.github.mohtasimijaz.routinefitness.data.profile.UserProfile
+import io.github.mohtasimijaz.routinefitness.domain.plan.NutritionCalculator
 import kotlin.math.abs
 
 /**
@@ -71,8 +72,10 @@ data class WeightProgress(
         /** Before this many days, water and food swings are bigger than real change: show the note. */
         const val EARLY_DAYS = 14L
 
+        /** Underweight at the start of the plan: the plan adds calories, so going up is the right way. */
         fun aim(profile: UserProfile): Aim = when {
             profile.goal == Goal.LoseWeight -> Aim.Lose
+            NutritionCalculator.isUnderweight(profile) -> Aim.Gain
             profile.goal == Goal.BuildMuscle && !profile.buildMuscleAtMaintenance -> Aim.Gain
             else -> Aim.Steady
         }

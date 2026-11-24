@@ -58,6 +58,8 @@ fun CalorieCheckCard(plan: FitnessPlan, weights: List<WeightEntry>, onApply: (In
                     stringResource(R.string.calorie_check_adjust, percent(result.weeklyPercent), range(result.aim))
                 is CalorieCheck.AtSafeLimit ->
                     stringResource(R.string.calorie_check_safe_limit, percent(result.weeklyPercent), range(result.aim))
+                is CalorieCheck.BelowHealthyRange ->
+                    stringResource(R.string.calorie_check_below_healthy, String.format(Locale.US, "%.1f", result.bodyMassIndex))
             }
             Text(text = body, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)
             if (result is CalorieCheck.Adjust) {
