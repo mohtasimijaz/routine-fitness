@@ -1,5 +1,6 @@
 package io.github.mohtasimijaz.routinefitness.ui.plan
 
+import io.github.mohtasimijaz.routinefitness.ui.theme.heroSurface
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -150,7 +151,7 @@ private fun TargetCard(plan: FitnessPlan) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
-            .background(colors.heroBrush)
+            .heroSurface(colors)
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {

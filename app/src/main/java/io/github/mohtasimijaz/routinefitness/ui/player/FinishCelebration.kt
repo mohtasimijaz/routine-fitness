@@ -1,5 +1,6 @@
 package io.github.mohtasimijaz.routinefitness.ui.player
 
+import io.github.mohtasimijaz.routinefitness.ui.theme.heroSurface
 import kotlinx.coroutines.delay
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.core.spring
@@ -216,7 +217,7 @@ private fun BadgeCard(badge: Badge, more: List<Badge>) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
-            .background(colors.heroBrush)
+            .heroSurface(colors)
             .padding(18.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -263,7 +264,7 @@ private fun StreakHero(celebration: Celebration, nextLine: String) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
-            .background(colors.heroBrush)
+            .heroSurface(colors)
             .padding(vertical = 22.dp, horizontal = 18.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp),

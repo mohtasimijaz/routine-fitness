@@ -31,6 +31,8 @@ class ThemeContrastTest {
         "heroContent / hero end" to (c.heroContent to c.heroBackgroundEnd),
         "heroSubtle / hero" to (c.heroSubtle to c.heroBackground),
         "heroSubtle / hero end" to (c.heroSubtle to c.heroBackgroundEnd),
+        "heroContent / hero middle" to (c.heroContent to c.heroMid),
+        "heroSubtle / hero middle" to (c.heroSubtle to c.heroMid),
         "heroButtonContent / heroButton" to (c.heroButtonContent to c.heroButton),
         "walkInk / walkSoft" to (c.walkInk to c.walkSoft),
         "foodInk / foodSoft" to (c.foodInk to c.foodSoft),

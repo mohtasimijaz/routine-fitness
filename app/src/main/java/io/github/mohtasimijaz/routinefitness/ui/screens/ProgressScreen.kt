@@ -1,5 +1,6 @@
 package io.github.mohtasimijaz.routinefitness.ui.screens
 
+import io.github.mohtasimijaz.routinefitness.ui.theme.heroSurface
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -176,7 +177,7 @@ private fun StatTile(value: String, label: String, modifier: Modifier = Modifier
     Column(
         modifier = modifier
             .clip(MaterialTheme.shapes.large)
-            .then(if (highlight) Modifier.background(colors.heroBrush) else Modifier.background(colors.surface))
+            .then(if (highlight) Modifier.heroSurface(colors) else Modifier.background(colors.surface))
             .padding(horizontal = 14.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {

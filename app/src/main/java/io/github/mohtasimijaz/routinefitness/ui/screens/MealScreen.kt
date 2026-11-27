@@ -1,5 +1,6 @@
 package io.github.mohtasimijaz.routinefitness.ui.screens
 
+import io.github.mohtasimijaz.routinefitness.ui.theme.heroSurface
 import io.github.mohtasimijaz.routinefitness.ui.photos.RfPhoto
 import io.github.mohtasimijaz.routinefitness.ui.photos.Photos
 import androidx.compose.animation.core.tween
@@ -155,7 +156,7 @@ fun MealScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(24.dp))
-                .background(colors.heroBrush)
+                .heroSurface(colors)
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {

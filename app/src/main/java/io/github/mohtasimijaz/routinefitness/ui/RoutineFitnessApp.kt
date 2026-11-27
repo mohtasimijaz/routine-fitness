@@ -1,5 +1,8 @@
 package io.github.mohtasimijaz.routinefitness.ui
 
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.background
+import io.github.mohtasimijaz.routinefitness.ui.theme.pageGlow
 import io.github.mohtasimijaz.routinefitness.ui.player.ActiveWorkouts
 import io.github.mohtasimijaz.routinefitness.data.PlanEraser
 import io.github.mohtasimijaz.routinefitness.reminder.Reminders
@@ -243,7 +246,9 @@ fun RoutineFitnessApp(
     val showBottomBar = Tab.entries.any { tab -> currentDestination?.route == tab.route }
 
     Scaffold(
-        containerColor = RoutineFitnessTheme.colors.background,
+        // Page colour with a faint glow at the top (drawn here so every tab and detail page shares it).
+        modifier = Modifier.background(RoutineFitnessTheme.colors.background).pageGlow(RoutineFitnessTheme.colors),
+        containerColor = Color.Transparent,
         bottomBar = {
             if (showBottomBar) {
                 BottomBar(

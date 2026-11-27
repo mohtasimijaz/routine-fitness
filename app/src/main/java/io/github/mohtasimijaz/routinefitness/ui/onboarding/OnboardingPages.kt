@@ -1,5 +1,6 @@
 package io.github.mohtasimijaz.routinefitness.ui.onboarding
 
+import io.github.mohtasimijaz.routinefitness.ui.theme.heroSurface
 import io.github.mohtasimijaz.routinefitness.ui.photos.RfPhoto
 import io.github.mohtasimijaz.routinefitness.ui.photos.Photos
 import io.github.mohtasimijaz.routinefitness.ui.photos.PhotoCache
@@ -315,7 +316,7 @@ private fun WelcomeHero(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(28.dp))
-            .background(colors.heroBrush),
+            .heroSurface(colors),
         contentAlignment = Alignment.Center,
     ) {
         // Soft rings behind the mark.

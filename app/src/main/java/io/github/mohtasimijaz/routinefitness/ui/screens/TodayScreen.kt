@@ -1,5 +1,6 @@
 package io.github.mohtasimijaz.routinefitness.ui.screens
 
+import io.github.mohtasimijaz.routinefitness.ui.theme.heroGlow
 import androidx.compose.foundation.BorderStroke
 import io.github.mohtasimijaz.routinefitness.ui.photos.RfPhoto
 import io.github.mohtasimijaz.routinefitness.ui.photos.Photos
@@ -234,10 +235,10 @@ private fun TodayHero(
     val title = if (workout != null) stringResource(workout.dayType.labelRes()) else stringResource(R.string.today_rest_title)
     val next = if (workout == null) plan.nextWorkoutAfter(day.date) else null
 
-    // A real photo of today's training behind a brick-red tint: the text side stays solid for
-    // easy reading, the photo shows through on the other side.
+    // A real photo of today's training behind a soft tint of the card colours: the text side stays
+    // solid for easy reading, the photo shows through on the other side, then the card's glow on top.
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val tint = listOf(colors.heroBackground.copy(alpha = 0.96f), colors.heroBackground.copy(alpha = 0.86f), colors.heroBackgroundEnd.copy(alpha = 0.42f))
+    val tint = listOf(colors.heroBackground.copy(alpha = 0.95f), colors.heroMid.copy(alpha = 0.86f), colors.heroBackgroundEnd.copy(alpha = 0.3f))
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -251,6 +252,7 @@ private fun TodayHero(
             alignment = Alignment.CenterEnd,
         )
         Box(Modifier.matchParentSize().background(Brush.horizontalGradient(if (rtl) tint.reversed() else tint)))
+        Box(Modifier.matchParentSize().heroGlow(colors))
         Column(
             modifier = Modifier
                 .fillMaxWidth()
