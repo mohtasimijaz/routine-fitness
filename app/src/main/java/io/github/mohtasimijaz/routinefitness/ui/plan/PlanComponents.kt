@@ -2,6 +2,10 @@ package io.github.mohtasimijaz.routinefitness.ui.plan
 
 import kotlin.math.roundToInt
 import io.github.mohtasimijaz.routinefitness.data.library.MealSlot
+import io.github.mohtasimijaz.routinefitness.data.library.Meal
+import io.github.mohtasimijaz.routinefitness.ui.photos.PhotoCache
+import io.github.mohtasimijaz.routinefitness.ui.photos.Photos
+import io.github.mohtasimijaz.routinefitness.ui.photos.RfPhoto
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.StrokeCap
@@ -266,6 +270,7 @@ fun MealRow(
     onClick: (() -> Unit)? = null,
     eaten: Boolean? = null,
     onEatenChange: (Boolean) -> Unit = {},
+    showPhoto: Boolean = false,
 ) {
     val colors = RoutineFitnessTheme.colors
     Row(
@@ -295,7 +300,41 @@ fun MealRow(
                 }
             }
         }
+        if (showPhoto) {
+            MealThumbnail(portion.meal, Modifier.padding(end = 12.dp))
+        }
         MealRowText(portion, showMacros, swapped, Modifier.weight(1f).padding(vertical = 12.dp))
+    }
+}
+
+/**
+ * 56 dp rounded photo of the meal. Meals without a matching photo show a tile in their meal-time
+ * colour instead, so every row lines up and no wrong dish is shown.
+ */
+@Composable
+fun MealThumbnail(meal: Meal, modifier: Modifier = Modifier) {
+    val colors = RoutineFitnessTheme.colors
+    val shape = RoundedCornerShape(14.dp)
+    val photo = Photos.meal(meal.id)
+    if (photo != null) {
+        // A faint outline keeps the rounded shape visible when a photo has a white background.
+        RfPhoto(
+            photo,
+            contentDescription = null,
+            modifier = modifier.size(56.dp).clip(shape).border(1.dp, colors.line, shape),
+            widthPx = PhotoCache.THUMB_WIDTH,
+            alignment = Alignment.Center,
+        )
+    } else {
+        val (tile, ink) = when (meal.slot) {
+            MealSlot.Breakfast -> colors.breakfastSoft to colors.breakfastInk
+            MealSlot.Lunch -> colors.lunchSoft to colors.lunchInk
+            MealSlot.Dinner -> colors.dinnerSoft to colors.dinnerInk
+            MealSlot.Snack -> colors.snackSoft to colors.snackInk
+        }
+        Box(modifier.size(56.dp).clip(shape).background(tile), contentAlignment = Alignment.Center) {
+            Icon(imageVector = RfIcons.Diet, contentDescription = null, tint = ink, modifier = Modifier.size(24.dp))
+        }
     }
 }
 

@@ -1,5 +1,12 @@
 package io.github.mohtasimijaz.routinefitness.ui.screens
 
+import kotlinx.coroutines.delay
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -72,7 +79,7 @@ internal fun BadgesCard(shelf: List<BadgeStatus>) {
             shelf.withIndex().chunked(COLUMNS).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     row.forEach { (index, status) ->
-                        BadgeCell(status, onClick = { open = index }, modifier = Modifier.weight(1f))
+                        BadgeCell(status, index, onClick = { open = index }, modifier = Modifier.weight(1f))
                     }
                     repeat(COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
                 }
@@ -85,8 +92,14 @@ internal fun BadgesCard(shelf: List<BadgeStatus>) {
 private const val COLUMNS = 3
 
 @Composable
-private fun BadgeCell(status: BadgeStatus, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun BadgeCell(status: BadgeStatus, index: Int, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val colors = RoutineFitnessTheme.colors
+    // Badges pop in one after another when the shelf first appears.
+    val appear = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        delay(index * 45L)
+        appear.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow))
+    }
     val locale = currentLocale()
     val title = stringResource(status.badge.titleRes())
     val earnedOn = status.earnedOn
@@ -108,7 +121,13 @@ private fun BadgeCell(status: BadgeStatus, onClick: () -> Unit, modifier: Modifi
                 contentDescription = description
                 role = Role.Button
             }
-            .padding(vertical = 8.dp, horizontal = 2.dp),
+            .padding(vertical = 8.dp, horizontal = 2.dp)
+            .graphicsLayer {
+                val v = appear.value
+                scaleX = 0.8f + 0.2f * v
+                scaleY = 0.8f + 0.2f * v
+                alpha = v.coerceIn(0f, 1f)
+            },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {

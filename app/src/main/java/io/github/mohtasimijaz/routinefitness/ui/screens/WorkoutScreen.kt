@@ -1,5 +1,8 @@
 package io.github.mohtasimijaz.routinefitness.ui.screens
 
+import io.github.mohtasimijaz.routinefitness.ui.photos.RfPhoto
+import io.github.mohtasimijaz.routinefitness.ui.photos.Photos
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -95,6 +98,14 @@ fun WorkoutScreen(
                     color = colors.inkSecondary,
                 )
                 else -> {
+                    RfPhoto(
+                        res = Photos.workoutDay(workout.dayType),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(170.dp)
+                            .clip(RoundedCornerShape(22.dp)),
+                    )
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Pill(
                             text = stringResource(

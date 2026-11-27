@@ -561,4 +561,13 @@
     <string name="badge_week_how">Do every planned workout in one week of your plan.</string>
     <string name="badge_half_how">Finish half of your plan\'s workouts (%d).</string>
     <string name="badge_full_how">Finish every workout of your plan (%d).</string>
+
+    <!-- Photos -->
+    <string name="exercise_how_it_moves">How it moves</string>
+    <string name="meal_photo_note">Photo shows a typical serving of this dish.</string>
+    <string name="settings_about">About</string>
+    <string name="photo_credits_title">Photo credits</string>
+    <string name="photo_credits_body">The real photos in this app and who took them</string>
+    <string name="photo_credits_intro">All photos are real photographs from Pexels, used under the Pexels License. Thank you to these photographers. Tap a name to see the original photo.</string>
+    <string name="photo_credits_source">Pexels</string>
 </resources>

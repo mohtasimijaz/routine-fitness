@@ -60,6 +60,7 @@ fun SettingsScreen(
     onNewPlan: () -> Unit,
     onDeletePlan: () -> Unit,
     onBack: () -> Unit,
+    onOpenPhotoCredits: () -> Unit = {},
 ) {
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     val colors = RoutineFitnessTheme.colors
@@ -157,6 +158,14 @@ fun SettingsScreen(
                     onSelect = { onThemeModeChange(mode) },
                 )
             }
+        }
+
+        SettingsSection(icon = RfIcons.Award, title = stringResource(R.string.settings_about)) {
+            LinkRow(
+                title = stringResource(R.string.photo_credits_title),
+                body = stringResource(R.string.photo_credits_body),
+                onClick = onOpenPhotoCredits,
+            )
         }
     }
     if (confirmDelete) {

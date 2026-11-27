@@ -1,5 +1,11 @@
 package io.github.mohtasimijaz.routinefitness.ui.screens
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import io.github.mohtasimijaz.routinefitness.ui.photos.RfPhoto
+import io.github.mohtasimijaz.routinefitness.ui.photos.Photos
+import io.github.mohtasimijaz.routinefitness.ui.photos.PhotoCache
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -238,11 +244,22 @@ private fun DayRow(plan: FitnessPlan, day: PlanDay, isToday: Boolean, done: Bool
             .heightIn(min = 60.dp)
             .padding(start = 18.dp, end = 14.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Column(modifier = Modifier.width(44.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(text = day.date.dayOfWeek.shortName(locale), style = MaterialTheme.typography.labelSmall, color = colors.inkSecondary, maxLines = 1)
             Text(text = day.date.dayOfMonth.toString(), style = EnglishTypography.titleSmall, color = colors.ink)
+        }
+        // Small photo of the workout type; rest days keep the space so the names line up.
+        if (workout != null) {
+            RfPhoto(
+                res = Photos.workoutDay(workout.dayType),
+                contentDescription = null,
+                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)),
+                widthPx = PhotoCache.THUMB_WIDTH,
+            )
+        } else {
+            Spacer(Modifier.width(40.dp))
         }
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
@@ -258,11 +275,16 @@ private fun DayRow(plan: FitnessPlan, day: PlanDay, isToday: Boolean, done: Bool
                 Text(text = meta, style = MaterialTheme.typography.bodySmall, color = colors.inkSecondary)
             }
         }
-        if (done && workout != null) {
-            Pill(text = stringResource(R.string.workout_done), background = colors.primarySoft, content = colors.primaryInk)
-        }
-        if (isToday) {
-            Pill(text = stringResource(R.string.tab_today), background = colors.primary, content = colors.onPrimary)
+        // Stacked, so the name and time keep their width when a day is both done and today.
+        if ((done && workout != null) || isToday) {
+            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (done && workout != null) {
+                    Pill(text = stringResource(R.string.workout_done), background = colors.primarySoft, content = colors.primaryInk)
+                }
+                if (isToday) {
+                    Pill(text = stringResource(R.string.tab_today), background = colors.primary, content = colors.onPrimary)
+                }
+            }
         }
         if (workout != null) {
             Icon(imageVector = RfIcons.ChevronForward, contentDescription = null, tint = colors.inkSecondary, modifier = Modifier.size(18.dp))

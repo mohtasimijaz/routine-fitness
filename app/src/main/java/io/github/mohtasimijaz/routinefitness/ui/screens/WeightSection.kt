@@ -1,5 +1,12 @@
 package io.github.mohtasimijaz.routinefitness.ui.screens
 
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Animatable
 import java.util.Locale
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -274,6 +281,9 @@ private fun shortDate(epochDay: Long, locale: Locale): String =
 @Composable
 private fun WeightChart(points: List<Pair<Long, Double>>, modifier: Modifier = Modifier) {
     val colors = RoutineFitnessTheme.colors
+    // Draws in from left to right once when the screen opens (not again on every update).
+    val reveal = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { reveal.animateTo(1f, tween(durationMillis = 700, easing = FastOutSlowInEasing)) }
     Canvas(
         modifier = modifier
             .fillMaxWidth()
@@ -299,11 +309,22 @@ private fun WeightChart(points: List<Pair<Long, Double>>, modifier: Modifier = M
                 if (i == 0) moveTo(o.x, o.y) else lineTo(o.x, o.y)
             }
         }
-        drawPath(path, colors.primary, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
-        points.forEachIndexed { i, p ->
-            val last = i == points.lastIndex
-            drawCircle(colors.surface, radius = (if (last) 6 else 4).dp.toPx(), center = at(p))
-            drawCircle(colors.primary, radius = (if (last) 4.5f else 2.5f).dp.toPx(), center = at(p))
+        clipRect(right = size.width * reveal.value) {
+            // Soft fill under the line, then the line itself.
+            val area = Path().apply {
+                addPath(path)
+                lineTo(at(points.last()).x, size.height)
+                lineTo(at(points.first()).x, size.height)
+                close()
+            }
+            drawPath(area, Brush.verticalGradient(listOf(colors.primary.copy(alpha = 0.18f), colors.primary.copy(alpha = 0f))))
+            drawPath(path, colors.primary, style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+            // Earlier weigh-ins are small and faded; the latest one stands out.
+            points.forEachIndexed { i, p ->
+                val last = i == points.lastIndex
+                drawCircle(colors.surface, radius = (if (last) 7 else 4).dp.toPx(), center = at(p))
+                drawCircle(if (last) colors.primary else colors.primary.copy(alpha = 0.55f), radius = (if (last) 5f else 2.5f).dp.toPx(), center = at(p))
+            }
         }
     }
 }

@@ -557,4 +557,13 @@
     <string name="badge_week_how">اپنے پلان کے کسی ایک ہفتے کی ہر طے شدہ ورزش مکمل کریں۔</string>
     <string name="badge_half_how">اپنے پلان کی آدھی ورزشیں (%d) مکمل کریں۔</string>
     <string name="badge_full_how">اپنے پلان کی ہر ورزش (%d) مکمل کریں۔</string>
+
+    <!-- تصاویر -->
+    <string name="exercise_how_it_moves">حرکت کیسے ہوتی ہے</string>
+    <string name="meal_photo_note">تصویر اس ڈش کی ایک عام پیشکش دکھاتی ہے۔</string>
+    <string name="settings_about">ایپ کے بارے میں</string>
+    <string name="photo_credits_title">تصاویر کا شکریہ</string>
+    <string name="photo_credits_body">اس ایپ کی اصل تصاویر اور ان کے فوٹوگرافر</string>
+    <string name="photo_credits_intro">تمام تصاویر Pexels کی اصل تصاویر ہیں جو Pexels لائسنس کے تحت استعمال کی گئی ہیں۔ ان فوٹوگرافرز کا شکریہ۔ اصل تصویر دیکھنے کے لیے نام پر ٹیپ کریں۔</string>
+    <string name="photo_credits_source">Pexels</string>
 </resources>

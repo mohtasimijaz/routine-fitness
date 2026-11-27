@@ -1,5 +1,9 @@
 package io.github.mohtasimijaz.routinefitness.ui.screens
 
+import io.github.mohtasimijaz.routinefitness.ui.photos.RfPhoto
+import io.github.mohtasimijaz.routinefitness.ui.photos.Photos
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -81,6 +85,29 @@ fun MealScreen(
         val dayItems = checkNotNull(day).meals.items.mapIndexed { i, p -> swaps[i] ?: p }
         val next = MealSwapper.next(plan.profile, original, current, dayItems, position)
         val meal = current.meal
+
+        // A photo of the dish when there is a true match; it cross-fades when the meal is swapped.
+        Photos.meal(meal.id)?.let { firstPhoto ->
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Crossfade(targetState = Photos.meal(meal.id) ?: firstPhoto, animationSpec = tween(350), label = "mealPhoto") { photo ->
+                    RfPhoto(
+                        res = photo,
+                        contentDescription = stringResource(meal.nameRes),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(210.dp)
+                            .clip(RoundedCornerShape(24.dp)),
+                        alignment = Alignment.Center,
+                    )
+                }
+                Text(
+                    text = stringResource(R.string.meal_photo_note),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = colors.inkSecondary,
+                    modifier = Modifier.padding(horizontal = 4.dp),
+                )
+            }
+        }
 
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(

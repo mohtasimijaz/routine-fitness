@@ -1,5 +1,7 @@
 package io.github.mohtasimijaz.routinefitness.ui.player
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.Crossfade
 import io.github.mohtasimijaz.routinefitness.i18n.keepLeftToRight
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
@@ -367,12 +369,15 @@ private fun PictureCard(item: PlayerItem, onHowTo: () -> Unit) {
             ),
         contentAlignment = Alignment.Center,
     ) {
-        ExercisePicture(
-            exercise = item.exercise,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(vertical = 6.dp),
-        )
+        // A soft cross-fade when moving to the next (or previous) exercise.
+        Crossfade(targetState = item.exercise, animationSpec = tween(durationMillis = 300), label = "exercise") { exercise ->
+            ExercisePicture(
+                exercise = exercise,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(vertical = 6.dp),
+            )
+        }
         Pill(
             text = stringResource(item.part.labelRes()),
             background = colors.surface,

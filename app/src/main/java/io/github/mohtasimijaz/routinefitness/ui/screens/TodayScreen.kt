@@ -1,6 +1,11 @@
 package io.github.mohtasimijaz.routinefitness.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import io.github.mohtasimijaz.routinefitness.ui.photos.RfPhoto
+import io.github.mohtasimijaz.routinefitness.ui.photos.Photos
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -196,6 +201,7 @@ fun TodayScreen(
                             onClick = { onOpenMeal(day.date, index) },
                             eaten = if (canTick) index in checks.mealsEaten else null,
                             onEatenChange = { onMealEaten(day.date, index, it) },
+                            showPhoto = true,
                         )
                     }
                 }
@@ -228,103 +234,119 @@ private fun TodayHero(
     val title = if (workout != null) stringResource(workout.dayType.labelRes()) else stringResource(R.string.today_rest_title)
     val next = if (workout == null) plan.nextWorkoutAfter(day.date) else null
 
-    Column(
+    // A real photo of today's training behind a brick-red tint: the text side stays solid for
+    // easy reading, the photo shows through on the other side.
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val tint = listOf(colors.heroBackground.copy(alpha = 0.96f), colors.heroBackground.copy(alpha = 0.86f), colors.heroBackgroundEnd.copy(alpha = 0.42f))
+    Box(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
-            .background(colors.heroBrush)
-            .padding(20.dp),
+            .background(colors.heroBrush),
     ) {
-        Text(
-            text = stringResource(R.string.today_day_of, dayNumber, plan.days.size) + " · " +
-                stringResource(R.string.today_week_of, day.weekNumber, plan.weekCount),
-            style = MaterialTheme.typography.labelMedium,
-            color = colors.heroSubtle,
+        RfPhoto(
+            res = if (workout != null) Photos.workoutDay(workout.dayType) else Photos.restDay,
+            contentDescription = null,
+            modifier = Modifier.matchParentSize(),
+            alignment = Alignment.CenterEnd,
         )
-        Spacer(Modifier.height(6.dp))
-        Text(
-            text = if (name.isBlank()) title else stringResource(R.string.today_hero_title_named, title, name),
-            style = MaterialTheme.typography.headlineSmall,
-            color = colors.heroContent,
-            modifier = Modifier.semantics { heading() },
-        )
-        Spacer(Modifier.height(6.dp))
-        Text(text = coachText(line, streak), style = MaterialTheme.typography.bodyMedium, color = colors.heroSubtle)
+        Box(Modifier.matchParentSize().background(Brush.horizontalGradient(if (rtl) tint.reversed() else tint)))
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(20.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.today_day_of, dayNumber, plan.days.size) + " · " +
+                    stringResource(R.string.today_week_of, day.weekNumber, plan.weekCount),
+                style = MaterialTheme.typography.labelMedium,
+                color = colors.heroSubtle,
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = if (name.isBlank()) title else stringResource(R.string.today_hero_title_named, title, name),
+                style = MaterialTheme.typography.headlineSmall,
+                color = colors.heroContent,
+                modifier = Modifier.semantics { heading() },
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(text = coachText(line, streak), style = MaterialTheme.typography.bodyMedium, color = colors.heroSubtle)
 
-        // Details as small chips on their own line, well apart from the button.
-        val chips = buildList {
-            if (workout != null) {
-                if (session != null && finishedAt != null) {
-                    val minutes = ((finishedAt - session.startedAtMillis) / 60_000).toInt().coerceAtLeast(1)
-                    add(RfIcons.Check to stringResource(R.string.workout_done_meta, minutes))
+            // Details as small chips on their own line, well apart from the button.
+            val chips = buildList {
+                if (workout != null) {
+                    if (session != null && finishedAt != null) {
+                        val minutes = ((finishedAt - session.startedAtMillis) / 60_000).toInt().coerceAtLeast(1)
+                        add(RfIcons.Check to stringResource(R.string.workout_done_meta, minutes))
+                    } else {
+                        add(RfIcons.Workout to stringResource(R.string.workout_exercise_count, workout.main.size))
+                        add(RfIcons.Clock to stringResource(R.string.plan_workout_minutes, workout.estimatedMinutes))
+                        if (plan.profile.place == TrainingPlace.Both) add(null to stringResource(workout.venue.labelRes()))
+                    }
                 } else {
-                    add(RfIcons.Workout to stringResource(R.string.workout_exercise_count, workout.main.size))
-                    add(RfIcons.Clock to stringResource(R.string.plan_workout_minutes, workout.estimatedMinutes))
-                    if (plan.profile.place == TrainingPlace.Both) add(null to stringResource(workout.venue.labelRes()))
+                    next?.workout?.let {
+                        add(RfIcons.Plan to stringResource(R.string.today_next_workout, next.date.dayOfWeek.fullName(locale), stringResource(it.dayType.labelRes())))
+                    }
                 }
-            } else {
-                next?.workout?.let {
-                    add(RfIcons.Plan to stringResource(R.string.today_next_workout, next.date.dayOfWeek.fullName(locale), stringResource(it.dayType.labelRes())))
+                if (plan.isRecoveryWeek(day.weekNumber)) add(null to stringResource(R.string.today_recovery_week))
+            }
+            if (chips.isNotEmpty()) {
+                Spacer(Modifier.height(14.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    chips.forEach { (icon, text) -> HeroChip(icon, text) }
                 }
             }
-            if (plan.isRecoveryWeek(day.weekNumber)) add(null to stringResource(R.string.today_recovery_week))
-        }
-        if (chips.isNotEmpty()) {
-            Spacer(Modifier.height(14.dp))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                chips.forEach { (icon, text) -> HeroChip(icon, text) }
-            }
-        }
 
-        val buttonText = when {
-            workout == null -> if (next != null) stringResource(R.string.action_see_next_workout) else null
-            finishedAt != null -> stringResource(R.string.action_see_workout)
-            session != null -> stringResource(R.string.action_continue_workout)
-            else -> stringResource(R.string.action_start_workout)
-        }
-        if (buttonText != null) {
-            Spacer(Modifier.height(18.dp))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Button(
-                    onClick = {
-                        when {
-                            workout == null -> next?.let { onOpenWorkout(it.date) }
-                            finishedAt != null -> onOpenWorkout(day.date)
-                            else -> onStartWorkout(day.date)
-                        }
-                    },
-                    modifier = Modifier.heightIn(min = 48.dp),
-                    shape = RoundedCornerShape(14.dp),
-                    contentPadding = PaddingValues(start = 16.dp, end = 20.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = colors.heroButton,
-                        contentColor = colors.heroButtonContent,
-                    ),
-                ) {
-                    val playing = workout != null && finishedAt == null
-                    Icon(
-                        imageVector = if (playing) RfIcons.Play else RfIcons.ArrowForward,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(text = buttonText, style = MaterialTheme.typography.labelLarge)
-                }
-                if (workout != null && finishedAt == null) {
-                    TextButton(onClick = { onOpenWorkout(day.date) }) {
-                        Text(
-                            text = stringResource(R.string.action_exercises),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = colors.heroContent,
-                            maxLines = 1,
-                        )
-                        Spacer(Modifier.width(4.dp))
+            val buttonText = when {
+                workout == null -> if (next != null) stringResource(R.string.action_see_next_workout) else null
+                finishedAt != null -> stringResource(R.string.action_see_workout)
+                session != null -> stringResource(R.string.action_continue_workout)
+                else -> stringResource(R.string.action_start_workout)
+            }
+            if (buttonText != null) {
+                Spacer(Modifier.height(18.dp))
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Button(
+                        onClick = {
+                            when {
+                                workout == null -> next?.let { onOpenWorkout(it.date) }
+                                finishedAt != null -> onOpenWorkout(day.date)
+                                else -> onStartWorkout(day.date)
+                            }
+                        },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                        shape = RoundedCornerShape(14.dp),
+                        contentPadding = PaddingValues(start = 16.dp, end = 20.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = colors.heroButton,
+                            contentColor = colors.heroButtonContent,
+                        ),
+                    ) {
+                        val playing = workout != null && finishedAt == null
                         Icon(
-                            imageVector = RfIcons.ChevronForward,
+                            imageVector = if (playing) RfIcons.Play else RfIcons.ArrowForward,
                             contentDescription = null,
-                            tint = colors.heroContent,
                             modifier = Modifier.size(18.dp),
                         )
+                        Spacer(Modifier.width(8.dp))
+                        Text(text = buttonText, style = MaterialTheme.typography.labelLarge)
+                    }
+                    if (workout != null && finishedAt == null) {
+                        TextButton(onClick = { onOpenWorkout(day.date) }) {
+                            Text(
+                                text = stringResource(R.string.action_exercises),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = colors.heroContent,
+                                maxLines = 1,
+                            )
+                            Spacer(Modifier.width(4.dp))
+                            Icon(
+                                imageVector = RfIcons.ChevronForward,
+                                contentDescription = null,
+                                tint = colors.heroContent,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
                     }
                 }
             }

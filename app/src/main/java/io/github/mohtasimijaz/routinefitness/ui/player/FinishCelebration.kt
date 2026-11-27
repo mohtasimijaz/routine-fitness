@@ -1,5 +1,9 @@
 package io.github.mohtasimijaz.routinefitness.ui.player
 
+import kotlinx.coroutines.delay
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.Spring
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
@@ -217,9 +221,20 @@ private fun BadgeCard(badge: Badge, more: List<Badge>) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        // The new medal springs in just after the screen opens.
+        val pop = remember { Animatable(0f) }
+        LaunchedEffect(Unit) {
+            delay(250)
+            pop.animateTo(1f, spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessLow))
+        }
         Box(
             modifier = Modifier
                 .size(64.dp)
+                .graphicsLayer {
+                    scaleX = 0.4f + 0.6f * pop.value
+                    scaleY = 0.4f + 0.6f * pop.value
+                    rotationZ = (1f - pop.value) * -25f
+                }
                 .background(colors.heroButton, CircleShape),
             contentAlignment = Alignment.Center,
         ) {

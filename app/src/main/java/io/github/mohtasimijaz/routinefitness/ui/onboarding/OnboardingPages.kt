@@ -1,5 +1,8 @@
 package io.github.mohtasimijaz.routinefitness.ui.onboarding
 
+import io.github.mohtasimijaz.routinefitness.ui.photos.RfPhoto
+import io.github.mohtasimijaz.routinefitness.ui.photos.Photos
+import io.github.mohtasimijaz.routinefitness.ui.photos.PhotoCache
 import io.github.mohtasimijaz.routinefitness.domain.plan.NutritionCalculator
 import java.util.Locale
 import io.github.mohtasimijaz.routinefitness.i18n.keepLeftToRight
@@ -604,10 +607,14 @@ private fun GoalPage(draft: OnboardingDraft, onDraftChange: (OnboardingDraft) ->
                     description = stringResource(
                         if (goal == Goal.StayFit && draft.isUnderweight) R.string.goal_stay_fit_desc_underweight else goal.descriptionRes(),
                     ),
-                    icon = when (goal) {
-                        Goal.LoseWeight -> RfIcons.TrendDown
-                        Goal.BuildMuscle -> RfIcons.Workout
-                        Goal.StayFit -> RfIcons.Heart
+                    // A real photo for each goal instead of an icon.
+                    leading = {
+                        RfPhoto(
+                            res = Photos.goal(goal),
+                            contentDescription = null,
+                            modifier = Modifier.size(60.dp).clip(RoundedCornerShape(16.dp)),
+                            widthPx = PhotoCache.THUMB_WIDTH,
+                        )
                     },
                     selected = draft.goal == goal,
                     onClick = { onDraftChange(draft.copy(goal = goal)) },

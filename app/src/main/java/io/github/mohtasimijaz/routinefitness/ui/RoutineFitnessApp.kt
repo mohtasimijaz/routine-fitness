@@ -76,6 +76,7 @@ import io.github.mohtasimijaz.routinefitness.ui.screens.DietScreen
 import io.github.mohtasimijaz.routinefitness.ui.screens.PlanScreen
 import io.github.mohtasimijaz.routinefitness.ui.screens.ProgressScreen
 import io.github.mohtasimijaz.routinefitness.ui.screens.SettingsScreen
+import io.github.mohtasimijaz.routinefitness.ui.screens.PhotoCreditsScreen
 import io.github.mohtasimijaz.routinefitness.ui.screens.TodayScreen
 import io.github.mohtasimijaz.routinefitness.ui.screens.TodayActivity
 import io.github.mohtasimijaz.routinefitness.data.log.DailyCheck
@@ -91,6 +92,7 @@ private object Routes {
     const val DIET = "diet"
     const val PROGRESS = "progress"
     const val SETTINGS = "settings"
+    const val PHOTO_CREDITS = "photo_credits"
     const val EDIT_PROFILE = "edit_profile"
     const val NEW_PLAN = "new_plan"
     const val WORKOUT = "workout/{day}"
@@ -413,7 +415,11 @@ fun RoutineFitnessApp(
                         navController.popBackStack()
                     },
                     onBack = { navController.popBackStack() },
+                    onOpenPhotoCredits = { navController.navigate(Routes.PHOTO_CREDITS) },
                 )
+            }
+            composable(Routes.PHOTO_CREDITS) {
+                PhotoCreditsScreen(onBack = { navController.popBackStack() })
             }
             composable(Routes.EDIT_PROFILE) {
                 OnboardingFlow(

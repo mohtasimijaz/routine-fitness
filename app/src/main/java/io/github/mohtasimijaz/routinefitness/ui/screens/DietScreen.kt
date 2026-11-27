@@ -138,6 +138,7 @@ fun DietScreen(
                         showMacros = true,
                         swapped = isSwapped(day.date, index),
                         onClick = { onOpenMeal(day.date, index) },
+                        showPhoto = true,
                     )
                 }
             }

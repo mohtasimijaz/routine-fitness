@@ -39,6 +39,8 @@ import io.github.mohtasimijaz.routinefitness.ui.components.ScreenHorizontalPaddi
 import io.github.mohtasimijaz.routinefitness.ui.icons.RfIcons
 import io.github.mohtasimijaz.routinefitness.ui.onboarding.labelRes
 import io.github.mohtasimijaz.routinefitness.ui.picture.ExercisePicture
+import io.github.mohtasimijaz.routinefitness.ui.photos.Photos
+import io.github.mohtasimijaz.routinefitness.ui.photos.RfPhoto
 import io.github.mohtasimijaz.routinefitness.ui.plan.Pill
 import io.github.mohtasimijaz.routinefitness.ui.plan.SectionTitle
 import io.github.mohtasimijaz.routinefitness.ui.theme.EnglishTypography
@@ -54,18 +56,24 @@ fun ExerciseScreen(exerciseId: String, onBack: () -> Unit) {
             .fillMaxSize()
             .verticalScroll(rememberScrollState()),
     ) {
+        val photo = Photos.exercise(exercise.id)
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(300.dp)
                 .background(colors.illustrationBackground),
         ) {
-            ExercisePicture(
-                exercise = exercise,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(top = 40.dp, bottom = 8.dp),
-            )
+            if (photo != null) {
+                // A real photo of the exercise; the moving drawing follows below.
+                RfPhoto(photo, contentDescription = stringResource(exercise.nameRes), modifier = Modifier.fillMaxSize())
+            } else {
+                ExercisePicture(
+                    exercise = exercise,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = 40.dp, bottom = 8.dp),
+                )
+            }
             RfIconButton(
                 icon = RfIcons.Back,
                 contentDescription = stringResource(R.string.cd_back),
@@ -87,6 +95,21 @@ fun ExerciseScreen(exerciseId: String, onBack: () -> Unit) {
                 modifier = Modifier.semantics { heading() },
             )
             Chips(exercise)
+            if (photo != null) {
+                // With a photo on top, the moving drawing still shows the whole movement step by step.
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SectionTitle(title = stringResource(R.string.exercise_how_it_moves))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(220.dp)
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(colors.illustrationBackground),
+                    ) {
+                        ExercisePicture(exercise = exercise, modifier = Modifier.fillMaxSize().padding(vertical = 8.dp))
+                    }
+                }
+            }
             ExerciseGuide.forExercise(exercise.id)?.let { guide ->
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     SectionTitle(title = stringResource(R.string.exercise_how_to))
